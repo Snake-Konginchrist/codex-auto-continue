@@ -1,0 +1,20 @@
+# 构建产物
+/target/
+node_modules/
+dist/
+*.tsbuildinfo
+apps/desktop/src-tauri/gen/
+apps/desktop/src-tauri/binaries/
+
+# 第三方参考源码，仅供本地研究
+/references/*
+!/references/README.md
+!/references/README.zh-CN.md
+
+# 本地环境
+.DS_Store
+.idea/
+.vscode/
+*.log
+.env*
+.claude/

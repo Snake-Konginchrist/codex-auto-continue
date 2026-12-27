@@ -1,0 +1,28 @@
+/** 桌面壳提供的能力。界面只依赖本接口，不直接接触 Tauri。 */
+
+import type { ServiceRequest } from "@cac/shared";
+
+export interface Backend {
+  /** 向后台服务发送请求。 */
+  call<T>(request: ServiceRequest): Promise<T>;
+  /** 启动后台服务，已在运行时没有影响。 */
+  startService(): Promise<void>;
+  getAutostart(): Promise<boolean>;
+  setAutostart(enabled: boolean): Promise<void>;
+}
+
+/** 桌面壳返回的错误。 */
+export interface BackendError {
+  kind: "not_running" | "failed";
+  message: string;
+}
+
+export function toBackendError(error: unknown): BackendError {
+  if (typeof error === "object" && error !== null && "kind" in error && "message" in error) {
+    return {
+      kind: error.kind === "not_running" ? "not_running" : "failed",
+      message: String(error.message),
+    };
+  }
+  return { kind: "failed", message: String(error) };
+}

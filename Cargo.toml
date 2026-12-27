@@ -1,0 +1,67 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/recovery",
+    "crates/application",
+    "crates/storage",
+    "crates/ipc",
+    "crates/config",
+    "crates/platform",
+    "crates/adapters/codex",
+    "apps/cli",
+    "apps/daemon",
+    "apps/desktop/src-tauri",
+    "tests",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.90"
+license = "MIT"
+repository = "https://github.com/Snake-Konginchrist/codex-auto-continue"
+
+[workspace.dependencies]
+cac-domain = { path = "crates/domain" }
+cac-recovery = { path = "crates/recovery" }
+cac-application = { path = "crates/application" }
+cac-storage = { path = "crates/storage" }
+cac-ipc = { path = "crates/ipc" }
+cac-config = { path = "crates/config" }
+cac-platform = { path = "crates/platform" }
+cac-adapter-codex = { path = "crates/adapters/codex" }
+cac-integration-tests = { path = "tests" }
+
+async-trait = "0.1.95"
+chrono = { version = "0.4.46", default-features = false, features = ["clock", "serde", "std"] }
+clap = { version = "4.6.10", features = ["derive"] }
+directories = "6.0.0"
+interprocess = { version = "2.4.11", features = ["tokio"] }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+sqlx = { version = "0.9.1", default-features = false, features = ["runtime-tokio", "sqlite", "migrate", "macros"] }
+tempfile = "3"
+thiserror = "2.0.24"
+tokio = { version = "1.55.0", features = ["macros", "rt-multi-thread", "time", "sync", "process", "io-util", "signal", "net"] }
+toml = "1.2.3"
+tracing = "0.1.45"
+tracing-subscriber = { version = "0.3.24", features = ["env-filter"] }
+uuid = { version = "1.30.0", features = ["v4"] }
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+# 主业务代码禁止随意崩溃；测试代码在各自的模块中显式放行。
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+[profile.release]
+lto = "thin"
+
+# 过程宏在编译期间以动态库形式加载。macOS 27 的 strip 会使部分动态库无法加载，
+# 而这些文件并不会被分发，因此不对它们做精简。
+[profile.release.build-override]
+strip = "none"

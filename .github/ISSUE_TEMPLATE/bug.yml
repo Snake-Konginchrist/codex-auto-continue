@@ -1,0 +1,22 @@
+name: Bug report / 问题反馈
+description: Something does not work / 某项功能不正常
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened, and what did you expect? / 发生了什么，你期望的结果是什么？
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Output of `codex-auto-continue status`
+      render: text
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: Output of `codex-auto-continue log`
+      description: Remove anything private. / 请删去隐私内容。
+      render: text
+  - type: input
+    attributes:
+      label: Operating system / 操作系统
+    validations: { required: true }

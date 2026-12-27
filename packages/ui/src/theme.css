@@ -1,0 +1,30 @@
+/* 主题变量。命名遵循 shadcn/ui 约定，便于后续直接添加官方组件。 */
+
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#f4f6f5, #101513);
+  --card: light-dark(#ffffff, #18201d);
+  --foreground: light-dark(#16201b, #e4ebe7);
+  --muted: light-dark(#e8edea, #222c28);
+  --muted-foreground: light-dark(#5a6962, #93a39b);
+  --border: light-dark(#d9e0dc, #2a3531);
+  --primary: light-dark(#0f6b4c, #3fbf8f);
+  --primary-foreground: light-dark(#ffffff, #07150f);
+  --waiting: light-dark(#8f5a00, #e3ab4b);
+  --destructive: light-dark(#b3361e, #f0846c);
+  --ring: light-dark(#0f6b4c, #3fbf8f);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-waiting: var(--waiting);
+  --color-destructive: var(--destructive);
+  --color-ring: var(--ring);
+}

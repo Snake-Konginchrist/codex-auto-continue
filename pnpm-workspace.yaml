@@ -1,0 +1,7 @@
+packages:
+  - apps/desktop
+  - packages/*
+
+# 仅允许确实需要的依赖执行安装脚本。
+onlyBuiltDependencies:
+  - esbuild

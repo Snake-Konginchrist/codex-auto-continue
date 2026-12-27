@@ -1,0 +1,17 @@
+[package]
+name = "cac-integration-tests"
+description = "End to end tests against a real Codex and a mock model server"
+publish = false
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+cac-adapter-codex.workspace = true
+cac-domain.workspace = true
+cac-platform.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+tokio.workspace = true

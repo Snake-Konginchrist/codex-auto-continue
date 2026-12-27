@@ -1,0 +1,9 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreBinaries": ["rustc"],
+  "workspaces": {
+    ".": { "entry": ["scripts/*.mjs"] },
+    "apps/desktop": { "entry": ["src/main.tsx"] },
+    "packages/*": {}
+  }
+}
