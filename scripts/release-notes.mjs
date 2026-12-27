@@ -14,6 +14,7 @@ const INSTALLERS = [
   ["macOS (Intel)", "x64.dmg"],
   ["Windows (x64)", "x64-setup.exe"],
   ["Linux (x64, Debian and Ubuntu)", "amd64.deb"],
+  ["Linux (x64, Fedora and openSUSE)", "x86_64.rpm"],
   ["Linux (x64, other)", "amd64.AppImage"],
 ];
 

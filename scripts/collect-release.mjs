@@ -44,6 +44,7 @@ const ASSETS = [
     platform: "linux-x86_64",
   },
   { from: "linux-x64/deb", ext: ".deb", suffix: "amd64.deb", platform: "linux-x86_64-deb" },
+  { from: "linux-x64/rpm", ext: ".rpm", suffix: "x86_64.rpm", platform: "linux-x86_64-rpm" },
 ];
 
 const [source, output] = process.argv.slice(2);

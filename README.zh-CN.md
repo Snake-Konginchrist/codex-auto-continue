@@ -29,12 +29,12 @@
 请先确认 Codex 已安装并登录，然后从
 [Releases](https://github.com/Snake-Konginchrist/codex-auto-continue/releases/latest) 下载对应系统的文件。
 
-| 系统                | 文件                            |
-| ------------------- | ------------------------------- |
-| macOS（Apple 芯片） | `aarch64.dmg`                   |
-| macOS（Intel）      | `x64.dmg`                       |
-| Windows             | `x64-setup.exe`                 |
-| Linux               | `amd64.deb` 或 `amd64.AppImage` |
+| 系统                | 文件                                          |
+| ------------------- | --------------------------------------------- |
+| macOS（Apple 芯片） | `aarch64.dmg`                                 |
+| macOS（Intel）      | `x64.dmg`                                     |
+| Windows             | `x64-setup.exe`                               |
+| Linux               | `amd64.deb`、`x86_64.rpm` 或 `amd64.AppImage` |
 
 目前只有 Apple 芯片版本实际打开并使用过，欢迎[反馈](CONTRIBUTING.zh-CN.md)其他版本的情况。
 

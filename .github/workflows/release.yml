@@ -89,6 +89,7 @@ jobs:
           path: |
             target/${{ matrix.target }}/release/bundle/*/*.dmg
             target/${{ matrix.target }}/release/bundle/*/*.deb
+            target/${{ matrix.target }}/release/bundle/*/*.rpm
             target/${{ matrix.target }}/release/bundle/*/*.AppImage
             target/${{ matrix.target }}/release/bundle/*/*-setup.exe
             target/${{ matrix.target }}/release/bundle/*/*.app.tar.gz

@@ -35,12 +35,12 @@ It never approves commands for you, buys credits or switches accounts.
 Codex must be installed and signed in. Download the file for your system from
 [Releases](https://github.com/Snake-Konginchrist/codex-auto-continue/releases/latest).
 
-| System                | File                            |
-| --------------------- | ------------------------------- |
-| macOS (Apple silicon) | `aarch64.dmg`                   |
-| macOS (Intel)         | `x64.dmg`                       |
-| Windows               | `x64-setup.exe`                 |
-| Linux                 | `amd64.deb` or `amd64.AppImage` |
+| System                | File                                          |
+| --------------------- | --------------------------------------------- |
+| macOS (Apple silicon) | `aarch64.dmg`                                 |
+| macOS (Intel)         | `x64.dmg`                                     |
+| Windows               | `x64-setup.exe`                               |
+| Linux                 | `amd64.deb`, `x86_64.rpm` or `amd64.AppImage` |
 
 Only the version for Apple silicon has been opened and used so far. Please
 [report](CONTRIBUTING.md) how the others work for you.

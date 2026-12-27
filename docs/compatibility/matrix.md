@@ -16,7 +16,7 @@ As of version 0.1.0, December 2026.
 The [CI results](https://github.com/Snake-Konginchrist/codex-auto-continue/actions/workflows/ci.yml)
 show the current state.
 
-On Linux, prefer the `deb` package. The programs in an AppImage are only available while it is open, so the
+On Linux, prefer the `deb` or `rpm` package. The programs in an AppImage are only available while it is open, so the
 background service and start at login may not work after you close the app.
 
 In-app updates have been rehearsed on macOS with test builds. They were not tried on Linux or Windows.
