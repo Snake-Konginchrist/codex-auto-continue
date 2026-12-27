@@ -8,6 +8,10 @@ updates:
     directory: /
     schedule: { interval: monthly }
     groups: { npm: { patterns: ["*"] } }
+    # typescript-eslint 目前只支持 TypeScript 6.0，升级会使代码检查无法运行。
+    ignore:
+      - dependency-name: typescript
+        versions: [">=6.1"]
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: monthly }
