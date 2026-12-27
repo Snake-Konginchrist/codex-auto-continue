@@ -32,10 +32,28 @@ It never approves commands for you, buys credits or switches accounts.
 
 ## Install
 
-There are no prebuilt downloads yet. To build from source you need [Rust](https://rustup.rs) 1.90 or
-later, Node.js 22.12 or later, [pnpm](https://pnpm.io), and the
-[Tauri system packages](https://v2.tauri.app/start/prerequisites/). Codex must be installed and
-signed in.
+Codex must be installed and signed in. Download the file for your system from
+[Releases](https://github.com/Snake-Konginchrist/codex-auto-continue/releases/latest).
+
+| System                | File                            |
+| --------------------- | ------------------------------- |
+| macOS (Apple silicon) | `aarch64.dmg`                   |
+| macOS (Intel)         | `x64.dmg`                       |
+| Windows               | `x64-setup.exe`                 |
+| Linux                 | `amd64.deb` or `amd64.AppImage` |
+
+Only the version for Apple silicon has been opened and used so far. Please
+[report](CONTRIBUTING.md) how the others work for you.
+
+The app is not notarized by Apple or signed for Windows, so your system warns you the first time:
+
+- **macOS:** try to open the app, then choose **Open Anyway** under **System Settings > Privacy & Security**.
+- **Windows:** choose **More info**, then **Run anyway**.
+
+### Build from source
+
+You need [Rust](https://rustup.rs) 1.90 or later, Node.js 22.12 or later, [pnpm](https://pnpm.io), and the
+[Tauri system packages](https://v2.tauri.app/start/prerequisites/).
 
 ```bash
 git clone https://github.com/Snake-Konginchrist/codex-auto-continue.git
@@ -57,6 +75,9 @@ Turn on **Start at login** in Settings to keep it running after a restart. **Wat
 session** covers the last 7 days and is off by default, because resuming uses your Codex allowance.
 
 ## Use the command line
+
+The desktop app includes the `codex-auto-continue` program. On macOS it is in
+`/Applications/Codex Auto Continue.app/Contents/MacOS`.
 
 ```bash
 codex-auto-continue start

@@ -26,9 +26,27 @@
 
 ## 安装
 
-目前还没有现成的安装包，需要从源码构建。请先准备 [Rust](https://rustup.rs) 1.90 以上、Node.js 22.12
-以上、[pnpm](https://pnpm.io)，以及 [Tauri 的系统依赖](https://v2.tauri.app/start/prerequisites/)，
-并确认 Codex 已安装和登录。
+请先确认 Codex 已安装并登录，然后从
+[Releases](https://github.com/Snake-Konginchrist/codex-auto-continue/releases/latest) 下载对应系统的文件。
+
+| 系统                | 文件                            |
+| ------------------- | ------------------------------- |
+| macOS（Apple 芯片） | `aarch64.dmg`                   |
+| macOS（Intel）      | `x64.dmg`                       |
+| Windows             | `x64-setup.exe`                 |
+| Linux               | `amd64.deb` 或 `amd64.AppImage` |
+
+目前只有 Apple 芯片版本实际打开并使用过，欢迎[反馈](CONTRIBUTING.zh-CN.md)其他版本的情况。
+
+应用没有经过 Apple 公证，也没有 Windows 签名，因此首次打开时系统会发出警告：
+
+- **macOS：** 先尝试打开一次，然后在**系统设置 > 隐私与安全性**中点击**仍要打开**。
+- **Windows：** 点击**更多信息**，再点击**仍要运行**。
+
+### 从源码构建
+
+需要 [Rust](https://rustup.rs) 1.90 以上、Node.js 22.12 以上、[pnpm](https://pnpm.io)，以及
+[Tauri 的系统依赖](https://v2.tauri.app/start/prerequisites/)。
 
 ```bash
 git clone https://github.com/Snake-Konginchrist/codex-auto-continue.git
@@ -47,6 +65,9 @@ pnpm bundle
 如果希望重启电脑后仍然有效，请在设置中开启**登录时启动**。**监视所有中断的会话**只包括最近 7 天的会话，并且默认关闭，因为恢复会消耗你的 Codex 额度。
 
 ## 使用命令行
+
+桌面端已包含 `codex-auto-continue` 程序，在 macOS 上位于
+`/Applications/Codex Auto Continue.app/Contents/MacOS`。
 
 ```bash
 codex-auto-continue start

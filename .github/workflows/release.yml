@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 24 }
+        with: { node-version: 26 }
       - run: node scripts/release-notes.mjs "$TAG"
         env:
           TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
@@ -45,7 +45,7 @@ jobs:
           sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
       - uses: pnpm/action-setup@v6
       - uses: actions/setup-node@v7
-        with: { node-version: 24, cache: pnpm }
+        with: { node-version: 26, cache: pnpm }
       - uses: dtolnay/rust-toolchain@stable
         with: { targets: "${{ matrix.target }}" }
       - run: pnpm install --frozen-lockfile
@@ -72,7 +72,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
-        with: { node-version: 24 }
+        with: { node-version: 26 }
       - uses: actions/download-artifact@v8
         with: { path: installers }
       - env:
