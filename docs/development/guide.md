@@ -61,9 +61,13 @@ Set `RUST_LOG=debug` for a more detailed `daemon.log`.
 
 ## Release
 
-1. Update the version in `Cargo.toml`, the `package.json` files, `tauri.conf.json` and both changelogs.
-2. Push a tag such as `v0.1.0`. The release workflow builds installers and creates a draft release.
+1. Update the version in `Cargo.toml`, and add a section with the version and date to both changelogs.
+2. Push a tag such as `v0.1.0`. The release workflow checks that the versions match, runs all of CI, and
+   builds the installers. If every system succeeds, it creates one draft with the notes from the changelog.
 3. Test the installers, then publish the draft.
+
+To run the workflow again for the same tag, delete its draft first. Starting the workflow by hand from a
+branch builds the installers without creating a release.
 
 The macOS app has a local (ad hoc) signature, which keeps the bundle intact but does not identify the
 developer. It is not notarized, and the Windows installer is not signed, so both systems show a warning.

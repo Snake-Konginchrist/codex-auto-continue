@@ -4,12 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  # 发布流程会先调用这里的全部检查。
+  workflow_call:
 
 permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # 被发布流程调用时，工作流名称是调用者的名称，因此不会与普通推送互相取消。
+  group: ci-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:

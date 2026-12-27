@@ -10,10 +10,24 @@ permissions:
   contents: read
 
 jobs:
+  version:
+    name: Check the version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - run: node scripts/release-notes.mjs "$TAG"
+        env:
+          TAG: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+
+  checks:
+    name: Checks
+    uses: ./.github/workflows/ci.yml
+
   bundle:
     name: Bundle for ${{ matrix.name }}
-    permissions:
-      contents: write
+    needs: [version, checks]
     strategy:
       fail-fast: false
       matrix:
@@ -46,13 +60,31 @@ jobs:
             target/${{ matrix.target }}/release/bundle/**/*.deb
             target/${{ matrix.target }}/release/bundle/**/*.AppImage
             target/${{ matrix.target }}/release/bundle/**/*-setup.exe
-      - if: startsWith(github.ref, 'refs/tags/')
-        shell: bash
-        env:
+
+  # 只有这里创建发布：全部平台都成功后执行一次，避免出现多个草稿或缺少安装包。
+  draft:
+    name: Create the draft release
+    if: github.ref_type == 'tag'
+    needs: bundle
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24 }
+      - uses: actions/download-artifact@v8
+        with: { path: installers }
+      - env:
           GH_TOKEN: ${{ github.token }}
-        # 多个平台并行执行，草稿可能已由其他任务创建。
+          TAG: ${{ github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" --draft --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md" || true
-          find "target/${{ matrix.target }}/release/bundle" -type f \
-            \( -name '*.dmg' -o -name '*.deb' -o -name '*.AppImage' -o -name '*-setup.exe' \) -print0 |
-            xargs -0 gh release upload "$GITHUB_REF_NAME" --clobber
+          node scripts/release-notes.mjs "$TAG" > notes.md
+          # GitHub 允许同一标签存在多个草稿，因此重新运行时必须先确认没有旧的发布。
+          existing=$(gh release list --limit 100 --json tagName --jq '.[].tagName')
+          if grep -Fxq "$TAG" <<< "$existing"; then
+            echo "::error::A release for $TAG already exists. Delete it before running this again."
+            exit 1
+          fi
+          find installers -type f -print0 |
+            xargs -0 gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md
