@@ -1,7 +1,7 @@
 import { Button, cn, Input } from "@cac/ui";
 import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
-import { useMessages } from "../../i18n";
 import { useService } from "../../stores/service";
 import {
   buildRows,
@@ -16,7 +16,7 @@ import { SessionItem } from "./SessionItem";
 const FILTERS: Filter[] = ["interrupted", "watching", "all"];
 
 export function SessionsPage() {
-  const t = useMessages();
+  const { t } = useTranslation();
   const sessions = useService((state) => state.sessions);
   const tasks = useService((state) => state.tasks);
   const [filter, setFilter] = useState<Filter>("interrupted");
@@ -25,14 +25,14 @@ export function SessionsPage() {
   const rows = useMemo(() => buildRows(sessions, tasks), [sessions, tasks]);
   const visible = rows.filter((row) => matchesFilter(row, filter) && matchesSearch(row, query));
   const empty = {
-    interrupted: t.sessions.emptyInterrupted,
-    watching: t.sessions.emptyWatching,
-    all: t.sessions.emptyAll,
+    interrupted: t("sessions.emptyInterrupted"),
+    watching: t("sessions.emptyWatching"),
+    all: t("sessions.emptyAll"),
   }[filter];
 
   return (
     <>
-      <header className="flex items-center gap-3 border-b border-border px-5 py-3">
+      <header className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3">
         <div role="tablist" className="flex gap-1">
           {FILTERS.map((id) => (
             <button
@@ -46,7 +46,7 @@ export function SessionsPage() {
                 filter === id ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted/60",
               )}
             >
-              {t.filters[id]}
+              {t(`filters.${id}`)}
               <span className="ml-1.5 text-muted-foreground tabular-nums">
                 {rows.filter((row) => matchesFilter(row, id)).length}
               </span>
@@ -55,9 +55,9 @@ export function SessionsPage() {
         </div>
         <Input
           type="search"
-          className="ml-auto max-w-56"
-          placeholder={t.sessions.search}
-          aria-label={t.sessions.search}
+          className="ml-auto w-auto max-w-56 min-w-28 flex-1"
+          placeholder={t("sessions.search")}
+          aria-label={t("sessions.search")}
           value={query}
           onChange={(event) => setQuery(event.target.value)}
         />
@@ -81,7 +81,7 @@ export function SessionsPage() {
 }
 
 function WatchAllButton({ rows }: { rows: SessionRow[] }) {
-  const t = useMessages();
+  const { t } = useTranslation();
   const act = useService((state) => state.act);
   const unwatched = rows.filter((row) => row.task === null);
   const watchAll = async () => {
@@ -91,7 +91,7 @@ function WatchAllButton({ rows }: { rows: SessionRow[] }) {
   };
   return (
     <Button variant="outline" disabled={unwatched.length === 0} onClick={() => void watchAll()}>
-      {t.sessions.watchAll}
+      {t("sessions.watchAll")}
     </Button>
   );
 }

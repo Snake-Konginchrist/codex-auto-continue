@@ -11,6 +11,10 @@
 
 Windows、Linux 以及其他 Codex 版本的测试结果尤其有帮助。
 
+## 改进翻译
+
+大部分语言由 AI 翻译，需要母语者校对，方法见[翻译](docs/development/guide.zh-CN.md#翻译)。
+
 ## 提交修改
 
 1. 除了简单的修复，请先开 Issue 讨论方案。

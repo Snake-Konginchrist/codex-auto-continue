@@ -74,6 +74,9 @@ session you want resumed. You can then close the window: the service keeps worki
 Turn on **Start at login** in Settings to keep it running after a restart. **Watch every interrupted
 session** covers the last 7 days and is off by default, because resuming uses your Codex allowance.
 
+The app is available in English, Simplified and Traditional Chinese, Japanese, Korean, German, French and
+Spanish. It follows your system, and you can change the language in Settings.
+
 ## Use the command line
 
 The desktop app includes the `codex-auto-continue` program. On macOS it is in

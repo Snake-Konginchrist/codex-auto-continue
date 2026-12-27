@@ -7,7 +7,7 @@
 ## 技术栈
 
 - 核心：Rust（edition 2024）、Tokio、SQLite（通过 SQLx）、Clap、Serde、tracing
-- 桌面端：Tauri 2、React、严格模式的 TypeScript、Vite、Tailwind CSS、shadcn/ui 约定、Zustand
+- 桌面端：Tauri 2、React、严格模式的 TypeScript、Vite、Tailwind CSS、shadcn/ui 约定、Zustand、i18next
 - 工程：Cargo workspace、pnpm workspace、GitHub Actions
 
 在 `typescript-eslint` 支持更新的版本之前，TypeScript 保持在 6.0。
@@ -54,7 +54,8 @@
 - **每个手写源文件不超过 300 行**，包括空行和注释，建议 100 至 200 行。按职责拆分，不得靠压缩代码规避，由
   `pnpm check:lines` 检查。
 - **注释使用简体中文，命名使用英文。** 每个模块和公开接口都要有文档注释，说明设计原因、边界条件和并发约定，不要逐行翻译代码。
-- 后台服务与命令行的输出使用英文。桌面端的中英文文案位于 `apps/desktop/src/i18n`，必须同时更新。
+- 后台服务与命令行的输出使用英文。桌面端使用 i18next，每种语言对应
+  `apps/desktop/src/i18n/locales` 中的一个 JSON 文件。不要在组件中直接书写界面文字，修改时必须同时更新所有语言，测试会检查遗漏。
 - 测试以外禁止使用 `unwrap`、`expect` 和 `panic`，前端禁止使用 `any`，可恢复的错误要有明确的类型。
 
 ## 参考项目

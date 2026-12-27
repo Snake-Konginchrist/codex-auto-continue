@@ -1,0 +1,116 @@
+{
+  "nav": {
+    "sessions": "Sessions",
+    "activity": "Activity",
+    "settings": "Settings"
+  },
+  "usage": {
+    "title": "Codex usage",
+    "resetsIn": "resets in",
+    "allowed": "Available",
+    "exhausted": "Used up",
+    "unknown": "No usage data"
+  },
+  "service": {
+    "connecting": "Connecting to the background service…",
+    "stopped": "The background service is not running",
+    "stoppedHint": "Interrupted sessions are not resumed while it is stopped.",
+    "start": "Start service",
+    "problem": "Cannot reach Codex: {{error}}",
+    "recoveryOn": "Automatic recovery is on",
+    "recoveryOff": "Automatic recovery is off"
+  },
+  "filters": {
+    "interrupted": "Interrupted",
+    "watching": "Watching",
+    "all": "All"
+  },
+  "sessions": {
+    "search": "Search sessions",
+    "emptyInterrupted": "No interrupted sessions. Anything that stops with an error shows up here.",
+    "emptyWatching": "Nothing is being watched. Choose sessions from the other tabs.",
+    "emptyAll": "No sessions match.",
+    "watch": "Watch",
+    "unwatch": "Stop watching",
+    "recover": "Resume now",
+    "pause": "Pause",
+    "unpause": "Watch again",
+    "watchAll": "Watch all",
+    "nextCheck": "next check in {{time}}",
+    "checking": "checking now"
+  },
+  "state": {
+    "watching": "Watching",
+    "waiting_quota": "Waiting for usage",
+    "waiting_retry": "Waiting to retry",
+    "resuming": "Resuming",
+    "running": "Running",
+    "paused": "Paused",
+    "needs_attention": "Needs you"
+  },
+  "goal": {
+    "active": "Goal active",
+    "paused": "Goal paused",
+    "blocked": "Goal blocked",
+    "usage_limited": "Goal waiting for usage",
+    "budget_limited": "Goal out of budget",
+    "complete": "Goal complete"
+  },
+  "failure": {
+    "quota_exhausted": "Usage limit reached",
+    "rate_limited": "Rate limited",
+    "network": "Network failure",
+    "server_error": "Server error",
+    "host_terminated": "Codex process exited",
+    "spend_limit": "Spend limit reached",
+    "authentication": "Signed out or not allowed",
+    "context_window": "Conversation too long",
+    "policy_blocked": "Blocked by policy",
+    "invalid_request": "Invalid request",
+    "unknown": "Unknown error"
+  },
+  "events": {
+    "empty": "No activity yet.",
+    "watched": "Added to watching",
+    "auto_watched": "Interrupted session found and added",
+    "unwatched": "Removed from watching",
+    "paused": "Paused",
+    "unpaused": "Watching again",
+    "continued_elsewhere": "Session moved on by itself",
+    "running": "Running again",
+    "handoff_timed_out": "Codex did not respond, request withdrawn",
+    "stopped_by_user": "Stopped by you, not resuming",
+    "recovered": "Recovered",
+    "interrupted": "Interrupted: {{reason}}",
+    "not_recoverable": "Needs you: {{reason}}",
+    "goal_requested": "Native goal reactivated, {{channel}}",
+    "message_requested": "Message sent, {{channel}}",
+    "owned": "running in the background service",
+    "handed_off": "handed to the Codex that has it open",
+    "resume_failed": "Resume failed: {{reason}}",
+    "gave_up_one": "Gave up after {{count}} attempt",
+    "gave_up_other": "Gave up after {{count}} attempts"
+  },
+  "settings": {
+    "enabled": "Resume sessions automatically",
+    "enabledHint": "When off, sessions are still watched but nothing is resumed.",
+    "autoEnroll": "Watch every interrupted session",
+    "autoEnrollHint": "Covers the last 7 days unless configured otherwise. Resuming uses your Codex allowance.",
+    "autostart": "Start at login",
+    "autostartHint": "Keeps the background service running without this window.",
+    "message": "Message that continues a session",
+    "messageHint": "Native goals continue on their own when the session is not open elsewhere.",
+    "maxConcurrent": "Sessions resumed at the same time",
+    "maxAttempts": "Attempts before asking you",
+    "codexPath": "Codex executable",
+    "codexPathHint": "Leave empty to find it automatically.",
+    "language": "Language"
+  },
+  "tray": {
+    "open": "Open Codex Auto Continue",
+    "quit": "Quit (keep resuming in background)"
+  },
+  "common": {
+    "dismiss": "Dismiss"
+  }
+}

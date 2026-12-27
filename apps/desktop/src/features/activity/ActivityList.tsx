@@ -1,12 +1,12 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
-import { useLanguage, useMessages } from "../../i18n";
 import { useService } from "../../stores/service";
 import { describeEvent } from "./describe";
 
 export function ActivityList() {
-  const t = useMessages();
-  const language = useLanguage((state) => state.language);
+  const { t, i18n } = useTranslation();
+  const language = i18n.language;
   const events = useService((state) => state.events);
   const sessions = useService((state) => state.sessions);
   const tasks = useService((state) => state.tasks);
@@ -25,7 +25,7 @@ export function ActivityList() {
   );
 
   if (events.length === 0) {
-    return <p className="m-auto text-muted-foreground">{t.events.empty}</p>;
+    return <p className="m-auto text-muted-foreground">{t("events.empty")}</p>;
   }
   return (
     <ol className="min-h-0 flex-1 divide-y divide-border overflow-y-auto px-5 py-2">

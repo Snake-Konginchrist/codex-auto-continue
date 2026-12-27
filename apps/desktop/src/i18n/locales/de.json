@@ -1,0 +1,106 @@
+{
+  "nav": { "sessions": "Sitzungen", "activity": "Verlauf", "settings": "Einstellungen" },
+  "usage": {
+    "title": "Codex-Nutzung",
+    "resetsIn": "Zurückgesetzt in",
+    "allowed": "Verfügbar",
+    "exhausted": "Aufgebraucht",
+    "unknown": "Keine Nutzungsdaten"
+  },
+  "service": {
+    "connecting": "Verbindung zum Hintergrunddienst wird hergestellt …",
+    "stopped": "Der Hintergrunddienst läuft nicht",
+    "stoppedHint": "Solange er angehalten ist, werden keine Sitzungen fortgesetzt.",
+    "start": "Dienst starten",
+    "problem": "Codex ist nicht erreichbar: {{error}}",
+    "recoveryOn": "Automatisches Fortsetzen ist an",
+    "recoveryOff": "Automatisches Fortsetzen ist aus"
+  },
+  "filters": { "interrupted": "Unterbrochen", "watching": "Beobachtet", "all": "Alle" },
+  "sessions": {
+    "search": "Sitzungen suchen",
+    "emptyInterrupted": "Keine unterbrochenen Sitzungen. Sitzungen, die mit einem Fehler enden, erscheinen hier.",
+    "emptyWatching": "Es wird nichts beobachtet. Wähle Sitzungen in den anderen Tabs aus.",
+    "emptyAll": "Keine passenden Sitzungen.",
+    "watch": "Beobachten",
+    "unwatch": "Nicht mehr beobachten",
+    "recover": "Jetzt fortsetzen",
+    "pause": "Pausieren",
+    "unpause": "Wieder beobachten",
+    "watchAll": "Alle beobachten",
+    "nextCheck": "nächste Prüfung in {{time}}",
+    "checking": "wird geprüft"
+  },
+  "state": {
+    "watching": "Beobachtet",
+    "waiting_quota": "Wartet auf Kontingent",
+    "waiting_retry": "Wartet auf neuen Versuch",
+    "resuming": "Wird fortgesetzt",
+    "running": "Läuft",
+    "paused": "Pausiert",
+    "needs_attention": "Braucht dich"
+  },
+  "goal": {
+    "active": "Ziel aktiv",
+    "paused": "Ziel pausiert",
+    "blocked": "Ziel blockiert",
+    "usage_limited": "Ziel wartet auf Kontingent",
+    "budget_limited": "Budget des Ziels aufgebraucht",
+    "complete": "Ziel erreicht"
+  },
+  "failure": {
+    "quota_exhausted": "Nutzungslimit erreicht",
+    "rate_limited": "Zu viele Anfragen",
+    "network": "Netzwerkfehler",
+    "server_error": "Serverfehler",
+    "host_terminated": "Codex-Prozess beendet",
+    "spend_limit": "Ausgabenlimit erreicht",
+    "authentication": "Abgemeldet oder nicht berechtigt",
+    "context_window": "Unterhaltung zu lang",
+    "policy_blocked": "Durch Richtlinie blockiert",
+    "invalid_request": "Ungültige Anfrage",
+    "unknown": "Unbekannter Fehler"
+  },
+  "events": {
+    "empty": "Noch keine Einträge.",
+    "watched": "Wird jetzt beobachtet",
+    "auto_watched": "Unterbrochene Sitzung gefunden und hinzugefügt",
+    "unwatched": "Wird nicht mehr beobachtet",
+    "paused": "Pausiert",
+    "unpaused": "Wird wieder beobachtet",
+    "continued_elsewhere": "Die Sitzung ging von selbst weiter",
+    "running": "Läuft wieder",
+    "handoff_timed_out": "Codex hat nicht reagiert, Anfrage zurückgezogen",
+    "stopped_by_user": "Von dir angehalten, wird nicht fortgesetzt",
+    "recovered": "Erfolgreich fortgesetzt",
+    "interrupted": "Unterbrochen: {{reason}}",
+    "not_recoverable": "Braucht dich: {{reason}}",
+    "gave_up_one": "Nach {{count}} Versuch aufgegeben",
+    "gave_up_other": "Nach {{count}} Versuchen aufgegeben",
+    "goal_requested": "Natives Ziel wieder aktiviert, {{channel}}",
+    "message_requested": "Nachricht gesendet, {{channel}}",
+    "owned": "läuft im Hintergrunddienst",
+    "handed_off": "übergeben an das Codex, in dem die Sitzung geöffnet ist",
+    "resume_failed": "Fortsetzen fehlgeschlagen: {{reason}}"
+  },
+  "settings": {
+    "enabled": "Sitzungen automatisch fortsetzen",
+    "enabledHint": "Wenn aus, werden Sitzungen weiter beobachtet, aber nicht fortgesetzt.",
+    "autoEnroll": "Alle unterbrochenen Sitzungen beobachten",
+    "autoEnrollHint": "Umfasst standardmäßig die letzten 7 Tage. Fortsetzen verbraucht dein Codex-Kontingent.",
+    "autostart": "Bei der Anmeldung starten",
+    "autostartHint": "Der Hintergrunddienst läuft auch ohne dieses Fenster weiter.",
+    "message": "Nachricht zum Fortsetzen",
+    "messageHint": "Native Ziele laufen ohne Nachricht weiter, wenn die Sitzung nirgends sonst geöffnet ist.",
+    "maxConcurrent": "Gleichzeitig fortgesetzte Sitzungen",
+    "maxAttempts": "Versuche, bevor du gefragt wirst",
+    "codexPath": "Codex-Programmdatei",
+    "codexPathHint": "Leer lassen, um sie automatisch zu finden.",
+    "language": "Sprache"
+  },
+  "tray": {
+    "open": "Codex Auto Continue öffnen",
+    "quit": "Beenden (Fortsetzen läuft im Hintergrund weiter)"
+  },
+  "common": { "dismiss": "Schließen" }
+}

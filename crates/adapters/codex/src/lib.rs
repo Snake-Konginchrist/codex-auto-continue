@@ -9,6 +9,7 @@
 mod client;
 mod handoff;
 mod mapping;
+mod monitor;
 mod owned;
 mod protocol;
 mod rpc;

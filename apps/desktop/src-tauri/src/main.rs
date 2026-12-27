@@ -21,6 +21,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             commands::start_service,
             commands::get_autostart,
             commands::set_autostart,
+            commands::set_tray_labels,
         ])
         .build(tauri::generate_context!())?
         .run(window::show_on_reopen);

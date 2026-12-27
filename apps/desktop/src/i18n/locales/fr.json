@@ -1,0 +1,107 @@
+{
+  "nav": { "sessions": "Sessions", "activity": "Activité", "settings": "Réglages" },
+  "usage": {
+    "title": "Utilisation de Codex",
+    "resetsIn": "réinitialisation dans",
+    "allowed": "Disponible",
+    "exhausted": "Épuisé",
+    "unknown": "Aucune donnée d’utilisation"
+  },
+  "service": {
+    "connecting": "Connexion au service en arrière-plan…",
+    "stopped": "Le service en arrière-plan ne fonctionne pas",
+    "stoppedHint": "Tant qu’il est arrêté, les sessions interrompues ne reprennent pas.",
+    "start": "Démarrer le service",
+    "problem": "Impossible de joindre Codex : {{error}}",
+    "recoveryOn": "Reprise automatique activée",
+    "recoveryOff": "Reprise automatique désactivée"
+  },
+  "filters": { "interrupted": "Interrompues", "watching": "Surveillées", "all": "Toutes" },
+  "sessions": {
+    "search": "Rechercher",
+    "emptyInterrupted": "Aucune session interrompue. Les sessions arrêtées par une erreur apparaissent ici.",
+    "emptyWatching": "Aucune session surveillée. Choisissez-en dans les autres onglets.",
+    "emptyAll": "Aucune session correspondante.",
+    "watch": "Surveiller",
+    "unwatch": "Ne plus surveiller",
+    "recover": "Reprendre maintenant",
+    "pause": "Suspendre",
+    "unpause": "Surveiller à nouveau",
+    "watchAll": "Tout surveiller",
+    "nextCheck": "prochaine vérification dans {{time}}",
+    "checking": "vérification en cours"
+  },
+  "state": {
+    "watching": "Surveillée",
+    "waiting_quota": "En attente du quota",
+    "waiting_retry": "Nouvel essai à venir",
+    "resuming": "Reprise en cours",
+    "running": "En cours",
+    "paused": "Suspendue",
+    "needs_attention": "Action requise"
+  },
+  "goal": {
+    "active": "Objectif actif",
+    "paused": "Objectif suspendu",
+    "blocked": "Objectif bloqué",
+    "usage_limited": "Objectif en attente du quota",
+    "budget_limited": "Budget de l’objectif épuisé",
+    "complete": "Objectif atteint"
+  },
+  "failure": {
+    "quota_exhausted": "Limite d’utilisation atteinte",
+    "rate_limited": "Trop de requêtes",
+    "network": "Panne réseau",
+    "server_error": "Erreur du serveur",
+    "host_terminated": "Processus Codex terminé",
+    "spend_limit": "Limite de dépenses atteinte",
+    "authentication": "Déconnecté ou non autorisé",
+    "context_window": "Conversation trop longue",
+    "policy_blocked": "Bloqué par une règle",
+    "invalid_request": "Requête non valide",
+    "unknown": "Erreur inconnue"
+  },
+  "events": {
+    "empty": "Aucune activité pour l’instant.",
+    "watched": "Session désormais surveillée",
+    "auto_watched": "Session interrompue trouvée et ajoutée",
+    "unwatched": "Session retirée de la surveillance",
+    "paused": "Session suspendue",
+    "unpaused": "Session à nouveau surveillée",
+    "continued_elsewhere": "La session a avancé d’elle-même",
+    "running": "La session fonctionne à nouveau",
+    "handoff_timed_out": "Codex n’a pas répondu, demande retirée",
+    "stopped_by_user": "Arrêtée par vous, pas de reprise",
+    "recovered": "Reprise réussie",
+    "interrupted": "Interruption : {{reason}}",
+    "not_recoverable": "Action requise : {{reason}}",
+    "gave_up_one": "Abandon après {{count}} essai",
+    "gave_up_many": "Abandon après {{count}} d’essais",
+    "gave_up_other": "Abandon après {{count}} essais",
+    "goal_requested": "Objectif natif réactivé, {{channel}}",
+    "message_requested": "Message envoyé, {{channel}}",
+    "owned": "exécution par le service en arrière-plan",
+    "handed_off": "transmis au Codex où la session est ouverte",
+    "resume_failed": "Échec de la reprise : {{reason}}"
+  },
+  "settings": {
+    "enabled": "Reprendre les sessions automatiquement",
+    "enabledHint": "Si désactivé, les sessions restent surveillées mais ne reprennent pas.",
+    "autoEnroll": "Surveiller toutes les sessions interrompues",
+    "autoEnrollHint": "Par défaut, les 7 derniers jours. Chaque reprise consomme votre quota Codex.",
+    "autostart": "Lancer à l’ouverture de session",
+    "autostartHint": "Le service en arrière-plan fonctionne même sans cette fenêtre.",
+    "message": "Message de reprise",
+    "messageHint": "Un objectif natif reprend sans message si la session n’est pas ouverte ailleurs.",
+    "maxConcurrent": "Sessions reprises en même temps",
+    "maxAttempts": "Essais avant de vous solliciter",
+    "codexPath": "Exécutable Codex",
+    "codexPathHint": "Laissez vide pour le trouver automatiquement.",
+    "language": "Langue"
+  },
+  "tray": {
+    "open": "Ouvrir Codex Auto Continue",
+    "quit": "Quitter (les reprises continuent en arrière-plan)"
+  },
+  "common": { "dismiss": "Fermer" }
+}

@@ -7,7 +7,7 @@ Rules for everyone who changes this repository, people and coding agents alike.
 ## Technology
 
 - Core: Rust (edition 2024), Tokio, SQLite through SQLx, Clap, Serde, tracing
-- Desktop: Tauri 2, React, strict TypeScript, Vite, Tailwind CSS, shadcn/ui conventions, Zustand
+- Desktop: Tauri 2, React, strict TypeScript, Vite, Tailwind CSS, shadcn/ui conventions, Zustand, i18next
 - Tooling: Cargo workspace, pnpm workspace, GitHub Actions
 
 TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
@@ -57,8 +57,9 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
   to 200. Split by responsibility. Do not compress code to fit. `pnpm check:lines` enforces this.
 - **Comments are in Simplified Chinese; names are in English.** Each module and public item has a
   doc comment. Explain why, the edge cases and the concurrency rules, not what the line does.
-- Text shown by the service and the command line is English. The desktop app has English and Chinese
-  texts in `apps/desktop/src/i18n`, and both must be updated together.
+- Text shown by the service and the command line is English. The desktop app is translated
+  with i18next: one JSON file per language in `apps/desktop/src/i18n/locales`. Never put visible text in
+  a component, and update every language together. Tests check for missing texts.
 - No `unwrap`, `expect` or `panic` outside tests. No `any`. Recoverable errors have their own type.
 
 ## Reference projects

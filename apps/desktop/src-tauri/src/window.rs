@@ -2,11 +2,24 @@
 
 use tauri::menu::{Menu, MenuItem};
 use tauri::tray::TrayIconBuilder;
-use tauri::{AppHandle, Manager, RunEvent, Window, WindowEvent};
+use tauri::{AppHandle, Manager, RunEvent, Window, WindowEvent, Wry};
 
 const MAIN_WINDOW: &str = "main";
 const MENU_OPEN: &str = "open";
 const MENU_QUIT: &str = "quit";
+
+/// 托盘菜单项。保留它们以便切换语言时修改文案。
+pub struct TrayMenu {
+    open: MenuItem<Wry>,
+    quit: MenuItem<Wry>,
+}
+
+impl TrayMenu {
+    pub fn set_labels(&self, open: &str, quit: &str) -> tauri::Result<()> {
+        self.open.set_text(open)?;
+        self.quit.set_text(quit)
+    }
+}
 
 /// 创建托盘图标。退出只关闭本窗口程序，后台服务继续运行。
 pub fn create_tray(app: &AppHandle) -> tauri::Result<()> {
@@ -30,6 +43,7 @@ pub fn create_tray(app: &AppHandle) -> tauri::Result<()> {
         tray = tray.icon(icon.clone());
     }
     tray.build(app)?;
+    app.manage(TrayMenu { open, quit });
     Ok(())
 }
 

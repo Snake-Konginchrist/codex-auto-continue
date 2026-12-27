@@ -6,7 +6,7 @@ import { type Page, Sidebar } from "./components/Sidebar";
 import { ActivityList } from "./features/activity/ActivityList";
 import { SessionsPage } from "./features/sessions/SessionsPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
-import { useLanguage } from "./i18n";
+import { useTrayLabels } from "./i18n/use-tray-labels";
 import { useService } from "./stores/service";
 
 const REFRESH_MS = 2000;
@@ -25,12 +25,8 @@ function useServiceSync() {
 export function App() {
   const [page, setPage] = useState<Page>("sessions");
   const connected = useService((state) => state.status !== null && !state.connectionError);
-  const language = useLanguage((state) => state.language);
   useServiceSync();
-
-  useEffect(() => {
-    document.documentElement.lang = language === "zh" ? "zh-CN" : "en";
-  }, [language]);
+  useTrayLabels();
 
   return (
     <div className="flex h-full">

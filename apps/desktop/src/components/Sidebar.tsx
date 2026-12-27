@@ -1,8 +1,8 @@
 import { cn } from "@cac/ui";
 import { Activity, MessagesSquare, Settings } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 import { UsagePanel } from "../features/usage/UsagePanel";
-import { useMessages } from "../i18n";
 import { useService } from "../stores/service";
 
 export type Page = "sessions" | "activity" | "settings";
@@ -19,7 +19,7 @@ interface SidebarProps {
 }
 
 export function Sidebar({ page, onNavigate }: SidebarProps) {
-  const t = useMessages();
+  const { t } = useTranslation();
   const status = useService((state) => state.status);
   return (
     <aside className="flex w-60 shrink-0 flex-col gap-6 border-r border-border px-3 py-5">
@@ -37,7 +37,7 @@ export function Sidebar({ page, onNavigate }: SidebarProps) {
             )}
           >
             <Icon className="size-4" aria-hidden />
-            {t.nav[id]}
+            {t(`nav.${id}`)}
           </button>
         ))}
       </nav>
@@ -51,7 +51,7 @@ export function Sidebar({ page, onNavigate }: SidebarProps) {
                 status.enabled ? "bg-primary" : "bg-muted-foreground/50",
               )}
             />
-            {status.enabled ? t.service.recoveryOn : t.service.recoveryOff}
+            {status.enabled ? t("service.recoveryOn") : t("service.recoveryOff")}
           </p>
           {status.codex_version && <p>Codex {status.codex_version}</p>}
         </div>

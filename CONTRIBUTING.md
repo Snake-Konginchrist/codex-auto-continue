@@ -11,6 +11,11 @@ of `codex-auto-continue log`. Remove session titles you do not want to share.
 
 Results from Windows, from Linux and from other Codex versions are especially useful.
 
+## Improve a translation
+
+Most languages were translated with AI and need a native speaker to check them. See
+[Translations](docs/development/guide.md#translations).
+
 ## Send a change
 
 1. For anything larger than a fix, open an issue first so we can agree on the approach.

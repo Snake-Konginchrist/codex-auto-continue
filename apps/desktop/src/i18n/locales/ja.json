@@ -1,0 +1,105 @@
+{
+  "nav": { "sessions": "セッション", "activity": "履歴", "settings": "設定" },
+  "usage": {
+    "title": "Codex の使用量",
+    "resetsIn": "リセットまで",
+    "allowed": "利用可能",
+    "exhausted": "上限到達",
+    "unknown": "使用量の情報がありません"
+  },
+  "service": {
+    "connecting": "バックグラウンドサービスに接続しています…",
+    "stopped": "バックグラウンドサービスが動作していません",
+    "stoppedHint": "停止中は、中断したセッションは再開されません。",
+    "start": "サービスを開始",
+    "problem": "Codex に接続できません: {{error}}",
+    "recoveryOn": "自動再開はオンです",
+    "recoveryOff": "自動再開はオフです"
+  },
+  "filters": { "interrupted": "中断", "watching": "監視中", "all": "すべて" },
+  "sessions": {
+    "search": "セッションを検索",
+    "emptyInterrupted": "中断したセッションはありません。エラーで止まったセッションがここに表示されます。",
+    "emptyWatching": "監視中のセッションはありません。ほかのタブから選んでください。",
+    "emptyAll": "該当するセッションはありません。",
+    "watch": "監視する",
+    "unwatch": "監視をやめる",
+    "recover": "今すぐ再開",
+    "pause": "一時停止",
+    "unpause": "監視を再開",
+    "watchAll": "すべて監視",
+    "nextCheck": "次の確認まで {{time}}",
+    "checking": "確認中"
+  },
+  "state": {
+    "watching": "監視中",
+    "waiting_quota": "使用量の回復待ち",
+    "waiting_retry": "再試行待ち",
+    "resuming": "再開しています",
+    "running": "実行中",
+    "paused": "一時停止中",
+    "needs_attention": "対応が必要"
+  },
+  "goal": {
+    "active": "ゴール実行中",
+    "paused": "ゴール一時停止中",
+    "blocked": "ゴール停止中",
+    "usage_limited": "ゴールは使用量の回復待ち",
+    "budget_limited": "ゴールの予算切れ",
+    "complete": "ゴール達成"
+  },
+  "failure": {
+    "quota_exhausted": "使用量の上限に到達",
+    "rate_limited": "リクエストが多すぎます",
+    "network": "ネットワーク障害",
+    "server_error": "サーバーエラー",
+    "host_terminated": "Codex のプロセスが終了",
+    "spend_limit": "支出の上限に到達",
+    "authentication": "サインアウト済み、または権限なし",
+    "context_window": "会話が長すぎます",
+    "policy_blocked": "ポリシーによりブロック",
+    "invalid_request": "無効なリクエスト",
+    "unknown": "不明なエラー"
+  },
+  "events": {
+    "empty": "履歴はまだありません。",
+    "watched": "監視に追加しました",
+    "auto_watched": "中断したセッションを見つけて追加しました",
+    "unwatched": "監視から外しました",
+    "paused": "一時停止しました",
+    "unpaused": "監視を再開しました",
+    "continued_elsewhere": "セッションはすでに先へ進んでいます",
+    "running": "実行を再開しました",
+    "handoff_timed_out": "Codex が応答しないため、要求を取り消しました",
+    "stopped_by_user": "あなたが停止したため、再開しません",
+    "recovered": "再開に成功しました",
+    "interrupted": "中断: {{reason}}",
+    "not_recoverable": "対応が必要: {{reason}}",
+    "gave_up_other": "{{count}} 回試行したため、再開をやめました",
+    "goal_requested": "ネイティブゴールを再び有効にしました（{{channel}}）",
+    "message_requested": "メッセージを送信しました（{{channel}}）",
+    "owned": "バックグラウンドサービスで実行",
+    "handed_off": "このセッションを開いている Codex に依頼",
+    "resume_failed": "再開に失敗: {{reason}}"
+  },
+  "settings": {
+    "enabled": "セッションを自動で再開する",
+    "enabledHint": "オフの間も監視は続きますが、再開は行いません。",
+    "autoEnroll": "中断したセッションをすべて監視する",
+    "autoEnrollHint": "既定では過去 7 日間が対象です。再開すると Codex の使用量を消費します。",
+    "autostart": "ログイン時に起動する",
+    "autostartHint": "このウィンドウを開かなくても、バックグラウンドサービスが動作します。",
+    "message": "続行を伝えるメッセージ",
+    "messageHint": "ほかで開いていないセッションのネイティブゴールは、メッセージなしで続行します。",
+    "maxConcurrent": "同時に再開するセッション数",
+    "maxAttempts": "中止するまでの試行回数",
+    "codexPath": "Codex の実行ファイル",
+    "codexPathHint": "空欄の場合は自動で検索します。",
+    "language": "言語"
+  },
+  "tray": {
+    "open": "Codex Auto Continue を開く",
+    "quit": "終了（バックグラウンドでの再開は継続）"
+  },
+  "common": { "dismiss": "閉じる" }
+}

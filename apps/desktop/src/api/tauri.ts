@@ -7,4 +7,5 @@ export const tauriBackend: Backend = {
   startService: () => invoke("start_service"),
   getAutostart: () => invoke("get_autostart"),
   setAutostart: (enabled) => invoke("set_autostart", { enabled }),
+  setTrayLabels: ({ open, quit }) => invoke("set_tray_labels", { open, quit }),
 };

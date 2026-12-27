@@ -1,7 +1,5 @@
 //! 统一客户端接口的 Codex 实现。
 
-use std::sync::Arc;
-
 use async_trait::async_trait;
 use cac_domain::{
     AgentClient, AgentError, ResumeChannel, ResumeProgress, ResumeReceipt, ResumeRequest,
@@ -9,10 +7,10 @@ use cac_domain::{
 };
 use chrono::Utc;
 use serde_json::{Value, json};
-use tokio::sync::Mutex;
 
 use crate::handoff;
 use crate::mapping;
+use crate::monitor::MonitorConnection;
 use crate::owned::{OwnedRuns, StartError};
 use crate::protocol::{
     GoalGetResponse, Page, RateLimitsResponse, ThreadReadResponse, ThreadWire, TurnWire, method,
@@ -23,43 +21,15 @@ use crate::rpc::{CodexCommand, RpcClient};
 const SOURCE_KINDS: [&str; 4] = ["cli", "vscode", "exec", "appServer"];
 const PAGE_SIZE: usize = 100;
 
-/// 查找 Codex 可执行文件的函数。每次建立连接都会重新查找，以适应升级和配置变更。
-type Locator = Arc<dyn Fn() -> Option<CodexCommand> + Send + Sync>;
-
 /// Codex 客户端。
-///
-/// `monitor` 是一条长期连接，只用于读取状态和操作消息队列，从不加载会话，
-/// 因此不会占用任何会话的写锁。
 pub struct CodexClient {
-    locate: Locator,
-    monitor: Mutex<Option<Arc<RpcClient>>>,
+    monitor: MonitorConnection,
     owned: OwnedRuns,
 }
 
 impl CodexClient {
     pub fn new(locate: impl Fn() -> Option<CodexCommand> + Send + Sync + 'static) -> Self {
-        Self { locate: Arc::new(locate), monitor: Mutex::new(None), owned: OwnedRuns::default() }
-    }
-
-    fn command(&self) -> Result<CodexCommand, AgentError> {
-        (self.locate)().ok_or_else(|| {
-            AgentError::Unavailable(
-                "codex executable not found; install Codex or set codex_path".to_owned(),
-            )
-        })
-    }
-
-    /// 取得监视连接，断开时自动重连。
-    async fn monitor(&self) -> Result<Arc<RpcClient>, AgentError> {
-        let mut slot = self.monitor.lock().await;
-        if let Some(rpc) = slot.as_ref().filter(|rpc| !rpc.is_closed()) {
-            return Ok(Arc::clone(rpc));
-        }
-        // 监视连接不加载会话，通知没有用处，直接丢弃接收端。
-        let (rpc, _) = RpcClient::connect(&self.command()?).await?;
-        let rpc = Arc::new(rpc);
-        *slot = Some(Arc::clone(&rpc));
-        Ok(rpc)
+        Self { monitor: MonitorConnection::new(locate), owned: OwnedRuns::default() }
     }
 
     async fn read_summary(
@@ -76,17 +46,19 @@ impl CodexClient {
 #[async_trait]
 impl AgentClient for CodexClient {
     async fn version(&self) -> Result<String, AgentError> {
-        Ok(mapping::version(self.monitor().await?.user_agent()))
+        Ok(mapping::version(self.monitor.get().await?.user_agent()))
     }
 
     async fn usage(&self) -> Result<UsageSnapshot, AgentError> {
         let response: RateLimitsResponse =
-            self.monitor().await?.call(method::RATE_LIMITS_READ, Value::Null).await?;
+            self.monitor.get().await?.call(method::RATE_LIMITS_READ, Value::Null).await?;
         Ok(mapping::usage(response, Utc::now()))
     }
 
     async fn list_sessions(&self, limit: usize) -> Result<Vec<SessionSummary>, AgentError> {
-        let rpc = self.monitor().await?;
+        // 每轮扫描都从列出会话开始，在这里检查可以保证整轮使用同一个版本。
+        self.monitor.renew_if_updated().await;
+        let rpc = self.monitor.get().await?;
         let mut sessions = Vec::new();
         let mut cursor: Option<String> = None;
         while sessions.len() < limit {
@@ -109,7 +81,7 @@ impl AgentClient for CodexClient {
     }
 
     async fn inspect(&self, id: &SessionId) -> Result<SessionSnapshot, AgentError> {
-        let rpc = self.monitor().await?;
+        let rpc = self.monitor.get().await?;
         let summary = self.read_summary(&rpc, id).await?;
         let params = json!({ "threadId": id, "limit": 1, "itemsView": "notLoaded" });
         let turns: Page<TurnWire> = rpc.call(method::TURNS_LIST, params).await?;
@@ -128,13 +100,13 @@ impl AgentClient for CodexClient {
     }
 
     async fn resume(&self, request: ResumeRequest) -> Result<ResumeReceipt, AgentError> {
-        match self.owned.start(&self.command()?, &request).await {
+        match self.owned.start(&self.monitor.command()?, &request).await {
             Ok(receipt) => Ok(receipt),
             Err(StartError::Other(error)) => Err(error),
             Err(StartError::CannotLoad(reason)) => {
                 // 协议没有为“已被占用”提供专门的错误码。会话能正常读取却不能加载，
                 // 即可认定被其他进程持有，无需依赖错误文本。
-                let rpc = self.monitor().await?;
+                let rpc = self.monitor.get().await?;
                 self.read_summary(&rpc, &request.session_id).await?;
                 tracing::info!(session = %request.session_id, %reason, "会话被占用，改用消息队列");
                 handoff::start(&rpc, &request).await
@@ -150,7 +122,7 @@ impl AgentClient for CodexClient {
         if receipt.channel == ResumeChannel::Owned {
             return Ok(self.owned.progress(id));
         }
-        let rpc = self.monitor().await?;
+        let rpc = self.monitor.get().await?;
         if handoff::is_queued(&rpc, id, receipt).await? {
             return Ok(ResumeProgress::Pending);
         }
@@ -162,15 +134,13 @@ impl AgentClient for CodexClient {
             // 自有通道一经接受就已开始执行，不存在排队阶段。
             ResumeChannel::Owned => Ok(false),
             ResumeChannel::HandedOff => {
-                handoff::withdraw(self.monitor().await?.as_ref(), id, receipt).await
+                handoff::withdraw(self.monitor.get().await?.as_ref(), id, receipt).await
             }
         }
     }
 
     async fn shutdown(&self) {
         self.owned.shutdown().await;
-        if let Some(rpc) = self.monitor.lock().await.take().and_then(Arc::into_inner) {
-            rpc.close().await;
-        }
+        self.monitor.close().await;
     }
 }

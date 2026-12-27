@@ -49,6 +49,17 @@ The last two need Codex. Without it they are skipped, unless `REQUIRE_CODEX=1` i
 CI installs the latest Codex on every run, so it can start to fail without a change in this repository.
 The log shows which version was used.
 
+## Translations
+
+The texts are in `apps/desktop/src/i18n/locales`, one JSON file per language, in the format of
+[i18next](https://www.i18next.com). English is the reference: a wrong key fails the type check, and tests
+find missing texts, plural forms and placeholders.
+
+To add a language, copy `en.json`, translate it, and register it in `languages.ts` and `index.ts` next to it.
+
+Only English and Simplified Chinese are maintained by the project itself. The other languages were
+translated with AI and have not been checked by native speakers, so corrections are welcome.
+
 ## Files at run time
 
 The service keeps its settings, database, log and socket in one folder:

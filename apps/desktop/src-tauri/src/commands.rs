@@ -9,6 +9,7 @@ use tauri::State;
 use thiserror::Error;
 
 use crate::service;
+use crate::window::TrayMenu;
 
 #[derive(Debug, Error)]
 pub enum CommandError {
@@ -20,6 +21,8 @@ pub enum CommandError {
     Autostart(#[from] AutostartError),
     #[error("the background service did not start")]
     StartTimeout,
+    #[error(transparent)]
+    Tray(#[from] tauri::Error),
     #[error("the operation was cancelled")]
     Cancelled,
 }
@@ -60,4 +63,14 @@ pub async fn set_autostart(
     enabled: bool,
 ) -> Result<(), CommandError> {
     service::set_autostart(&client, enabled).await
+}
+
+/// 托盘菜单在界面加载之前就已创建，界面确定语言后再更新文案。
+#[tauri::command]
+pub async fn set_tray_labels(
+    menu: State<'_, TrayMenu>,
+    open: String,
+    quit: String,
+) -> Result<(), CommandError> {
+    Ok(menu.set_labels(&open, &quit)?)
 }

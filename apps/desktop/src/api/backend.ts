@@ -9,6 +9,13 @@ export interface Backend {
   startService(): Promise<void>;
   getAutostart(): Promise<boolean>;
   setAutostart(enabled: boolean): Promise<void>;
+  /** 设置托盘菜单的文案。 */
+  setTrayLabels(labels: TrayLabels): Promise<void>;
+}
+
+interface TrayLabels {
+  open: string;
+  quit: string;
 }
 
 /** 桌面壳返回的错误。 */

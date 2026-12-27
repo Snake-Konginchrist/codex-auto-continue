@@ -2,8 +2,8 @@ import { countdown, type Task, type TaskState } from "@cac/shared";
 import { Badge, type BadgeTone, Button } from "@cac/ui";
 import { Eye, Pause, Play, StepForward, X } from "lucide-react";
 import type { ReactNode } from "react";
+import { useTranslation } from "react-i18next";
 
-import { useMessages } from "../../i18n";
 import { useNow } from "../../stores/clock";
 import { useService } from "../../stores/service";
 import type { SessionRow } from "./model";
@@ -19,7 +19,7 @@ const STATE_TONE: Record<TaskState, BadgeTone> = {
 };
 
 export function SessionItem({ row }: { row: SessionRow }) {
-  const t = useMessages();
+  const { t } = useTranslation();
   const { task } = row;
   return (
     <li className="flex items-center gap-3 py-2 pr-2 pl-3.5">
@@ -28,35 +28,35 @@ export function SessionItem({ row }: { row: SessionRow }) {
           {row.title}
         </p>
         <p className="flex flex-wrap items-center gap-x-2 text-xs text-muted-foreground">
-          {row.failure && <span>{t.failure[row.failure]}</span>}
-          {row.goal && <span>{t.goal[row.goal]}</span>}
+          {row.failure && <span>{t(`failure.${row.failure}`)}</span>}
+          {row.goal && <span>{t(`goal.${row.goal}`)}</span>}
           {task && <NextCheck task={task} />}
           {task?.last_error && (
             <span className="text-destructive select-text">{task.last_error}</span>
           )}
         </p>
       </div>
-      {task && <Badge tone={STATE_TONE[task.state]}>{t.state[task.state]}</Badge>}
+      {task && <Badge tone={STATE_TONE[task.state]}>{t(`state.${task.state}`)}</Badge>}
       <SessionActions row={row} />
     </li>
   );
 }
 
 function NextCheck({ task }: { task: Task }) {
-  const t = useMessages();
+  const { t } = useTranslation();
   const now = useNow();
   if (!task.next_check_at) return null;
   return (
     <span className="tabular-nums">
       {Date.parse(task.next_check_at) <= now
-        ? t.sessions.checking
-        : `${t.sessions.nextCheck} ${countdown(task.next_check_at, now)}`}
+        ? t("sessions.checking")
+        : t("sessions.nextCheck", { time: countdown(task.next_check_at, now) })}
     </span>
   );
 }
 
 function SessionActions({ row }: { row: SessionRow }) {
-  const t = useMessages();
+  const { t } = useTranslation();
   const act = useService((state) => state.act);
   const run = (method: "watch" | "unwatch" | "pause" | "unpause" | "recover") => () =>
     void act({ method, params: { session_id: row.id } });
@@ -66,7 +66,7 @@ function SessionActions({ row }: { row: SessionRow }) {
     return (
       <Button variant="outline" onClick={run("watch")}>
         <Eye />
-        {t.sessions.watch}
+        {t("sessions.watch")}
       </Button>
     );
   }
@@ -75,20 +75,20 @@ function SessionActions({ row }: { row: SessionRow }) {
   return (
     <div className="flex">
       {row.failure && !inFlight && (
-        <IconAction label={t.sessions.recover} onClick={run("recover")}>
+        <IconAction label={t("sessions.recover")} onClick={run("recover")}>
           <StepForward />
         </IconAction>
       )}
       {stopped ? (
-        <IconAction label={t.sessions.unpause} onClick={run("unpause")}>
+        <IconAction label={t("sessions.unpause")} onClick={run("unpause")}>
           <Play />
         </IconAction>
       ) : (
-        <IconAction label={t.sessions.pause} onClick={run("pause")}>
+        <IconAction label={t("sessions.pause")} onClick={run("pause")}>
           <Pause />
         </IconAction>
       )}
-      <IconAction label={t.sessions.unwatch} onClick={run("unwatch")}>
+      <IconAction label={t("sessions.unwatch")} onClick={run("unwatch")}>
         <X />
       </IconAction>
     </div>

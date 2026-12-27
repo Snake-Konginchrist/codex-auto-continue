@@ -1,0 +1,102 @@
+{
+  "nav": { "sessions": "對話", "activity": "動態", "settings": "設定" },
+  "usage": {
+    "title": "Codex 額度",
+    "resetsIn": "重設倒數",
+    "allowed": "可用",
+    "exhausted": "已用完",
+    "unknown": "沒有額度資訊"
+  },
+  "service": {
+    "connecting": "正在連線背景服務…",
+    "stopped": "背景服務沒有執行",
+    "stoppedHint": "停止期間不會恢復任何中斷的對話。",
+    "start": "啟動服務",
+    "problem": "無法連線 Codex：{{error}}",
+    "recoveryOn": "自動恢復已開啟",
+    "recoveryOff": "自動恢復已關閉"
+  },
+  "filters": { "interrupted": "已中斷", "watching": "監看中", "all": "全部" },
+  "sessions": {
+    "search": "搜尋對話",
+    "emptyInterrupted": "沒有中斷的對話。因錯誤停下的對話會出現在這裡。",
+    "emptyWatching": "還沒有監看任何對話，可在其他分頁中選擇。",
+    "emptyAll": "沒有符合條件的對話。",
+    "watch": "監看",
+    "unwatch": "停止監看",
+    "recover": "立即恢復",
+    "pause": "暫停",
+    "unpause": "重新監看",
+    "watchAll": "全部監看",
+    "nextCheck": "下次檢查 {{time}}",
+    "checking": "正在檢查"
+  },
+  "state": {
+    "watching": "監看中",
+    "waiting_quota": "等待額度恢復",
+    "waiting_retry": "等待重試",
+    "resuming": "正在恢復",
+    "running": "執行中",
+    "paused": "已暫停",
+    "needs_attention": "需要處理"
+  },
+  "goal": {
+    "active": "目標進行中",
+    "paused": "目標已暫停",
+    "blocked": "目標受阻",
+    "usage_limited": "目標等待額度",
+    "budget_limited": "目標預算用盡",
+    "complete": "目標已完成"
+  },
+  "failure": {
+    "quota_exhausted": "額度用完",
+    "rate_limited": "請求過於頻繁",
+    "network": "網路故障",
+    "server_error": "伺服器錯誤",
+    "host_terminated": "Codex 程序結束",
+    "spend_limit": "達到消費上限",
+    "authentication": "登入失效或無權限",
+    "context_window": "對話過長",
+    "policy_blocked": "被政策攔截",
+    "invalid_request": "請求無效",
+    "unknown": "未知錯誤"
+  },
+  "events": {
+    "empty": "暫無動態。",
+    "watched": "已加入監看",
+    "auto_watched": "發現中斷的對話，已自動加入",
+    "unwatched": "已移出監看",
+    "paused": "已暫停",
+    "unpaused": "已重新監看",
+    "continued_elsewhere": "對話已有新的進展",
+    "running": "已繼續執行",
+    "handoff_timed_out": "Codex 沒有回應，已撤回請求",
+    "stopped_by_user": "已被你停止，不再恢復",
+    "recovered": "恢復成功",
+    "interrupted": "中斷：{{reason}}",
+    "not_recoverable": "需要處理：{{reason}}",
+    "gave_up_other": "已嘗試 {{count}} 次，停止恢復",
+    "goal_requested": "已重新啟用原生目標，{{channel}}",
+    "message_requested": "已傳送續跑訊息，{{channel}}",
+    "owned": "由背景服務執行",
+    "handed_off": "由開啟該對話的 Codex 執行",
+    "resume_failed": "恢復失敗：{{reason}}"
+  },
+  "settings": {
+    "enabled": "自動恢復對話",
+    "enabledHint": "關閉後仍會監看，但不會恢復任何對話。",
+    "autoEnroll": "監看所有中斷的對話",
+    "autoEnrollHint": "預設只包括最近 7 天的對話。恢復會消耗 Codex 額度。",
+    "autostart": "登入時啟動",
+    "autostartHint": "不開啟本視窗也能保持背景服務執行。",
+    "message": "續跑訊息",
+    "messageHint": "對話沒有在別處開啟時，原生目標會自行繼續，不需要訊息。",
+    "maxConcurrent": "同時恢復的對話數",
+    "maxAttempts": "放棄前的嘗試次數",
+    "codexPath": "Codex 執行檔",
+    "codexPathHint": "留空則自動尋找。",
+    "language": "語言"
+  },
+  "tray": { "open": "開啟 Codex Auto Continue", "quit": "結束（背景繼續恢復對話）" },
+  "common": { "dismiss": "關閉" }
+}

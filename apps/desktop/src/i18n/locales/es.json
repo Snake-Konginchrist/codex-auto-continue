@@ -1,0 +1,107 @@
+{
+  "nav": { "sessions": "Sesiones", "activity": "Actividad", "settings": "Ajustes" },
+  "usage": {
+    "title": "Uso de Codex",
+    "resetsIn": "se restablece en",
+    "allowed": "Disponible",
+    "exhausted": "Agotado",
+    "unknown": "Sin datos de uso"
+  },
+  "service": {
+    "connecting": "Conectando con el servicio en segundo plano…",
+    "stopped": "El servicio en segundo plano no está en marcha",
+    "stoppedHint": "Mientras esté detenido, no se reanudan las sesiones interrumpidas.",
+    "start": "Iniciar el servicio",
+    "problem": "No se puede conectar con Codex: {{error}}",
+    "recoveryOn": "Reanudación automática activada",
+    "recoveryOff": "Reanudación automática desactivada"
+  },
+  "filters": { "interrupted": "Interrumpidas", "watching": "Vigiladas", "all": "Todas" },
+  "sessions": {
+    "search": "Buscar sesiones",
+    "emptyInterrupted": "No hay sesiones interrumpidas. Las que se detienen por un error aparecen aquí.",
+    "emptyWatching": "No se vigila ninguna sesión. Elige alguna en las otras pestañas.",
+    "emptyAll": "Ninguna sesión coincide.",
+    "watch": "Vigilar",
+    "unwatch": "Dejar de vigilar",
+    "recover": "Reanudar ahora",
+    "pause": "Pausar",
+    "unpause": "Volver a vigilar",
+    "watchAll": "Vigilar todas",
+    "nextCheck": "próxima comprobación en {{time}}",
+    "checking": "comprobando"
+  },
+  "state": {
+    "watching": "Vigilada",
+    "waiting_quota": "Esperando cuota",
+    "waiting_retry": "Esperando para reintentar",
+    "resuming": "Reanudando",
+    "running": "En curso",
+    "paused": "En pausa",
+    "needs_attention": "Requiere tu atención"
+  },
+  "goal": {
+    "active": "Objetivo activo",
+    "paused": "Objetivo en pausa",
+    "blocked": "Objetivo bloqueado",
+    "usage_limited": "Objetivo a la espera de cuota",
+    "budget_limited": "Presupuesto del objetivo agotado",
+    "complete": "Objetivo cumplido"
+  },
+  "failure": {
+    "quota_exhausted": "Límite de uso alcanzado",
+    "rate_limited": "Demasiadas solicitudes",
+    "network": "Fallo de red",
+    "server_error": "Error del servidor",
+    "host_terminated": "El proceso de Codex terminó",
+    "spend_limit": "Límite de gasto alcanzado",
+    "authentication": "Sesión cerrada o sin permiso",
+    "context_window": "Conversación demasiado larga",
+    "policy_blocked": "Bloqueado por una política",
+    "invalid_request": "Solicitud no válida",
+    "unknown": "Error desconocido"
+  },
+  "events": {
+    "empty": "Todavía no hay actividad.",
+    "watched": "Se empezó a vigilar",
+    "auto_watched": "Sesión interrumpida encontrada y añadida",
+    "unwatched": "Se dejó de vigilar",
+    "paused": "En pausa",
+    "unpaused": "Se vigila de nuevo",
+    "continued_elsewhere": "La sesión avanzó por su cuenta",
+    "running": "En marcha de nuevo",
+    "handoff_timed_out": "Codex no respondió; solicitud retirada",
+    "stopped_by_user": "La detuviste tú; no se reanuda",
+    "recovered": "Reanudación completada",
+    "interrupted": "Interrumpida: {{reason}}",
+    "not_recoverable": "Requiere tu atención: {{reason}}",
+    "gave_up_one": "Se abandonó tras {{count}} intento",
+    "gave_up_many": "Se abandonó tras {{count}} de intentos",
+    "gave_up_other": "Se abandonó tras {{count}} intentos",
+    "goal_requested": "Objetivo nativo reactivado, {{channel}}",
+    "message_requested": "Mensaje enviado, {{channel}}",
+    "owned": "en ejecución en el servicio en segundo plano",
+    "handed_off": "entregado al Codex que la tiene abierta",
+    "resume_failed": "No se pudo reanudar: {{reason}}"
+  },
+  "settings": {
+    "enabled": "Reanudar sesiones automáticamente",
+    "enabledHint": "Si se desactiva, las sesiones se siguen vigilando, pero no se reanudan.",
+    "autoEnroll": "Vigilar todas las sesiones interrumpidas",
+    "autoEnrollHint": "Por defecto, las de los últimos 7 días. Reanudar consume tu cuota de Codex.",
+    "autostart": "Iniciar al abrir sesión",
+    "autostartHint": "El servicio en segundo plano sigue en marcha sin esta ventana.",
+    "message": "Mensaje para continuar",
+    "messageHint": "Los objetivos nativos continúan sin mensaje si la sesión no está abierta en otro lugar.",
+    "maxConcurrent": "Sesiones reanudadas a la vez",
+    "maxAttempts": "Intentos antes de avisarte",
+    "codexPath": "Ejecutable de Codex",
+    "codexPathHint": "Déjalo vacío para encontrarlo automáticamente.",
+    "language": "Idioma"
+  },
+  "tray": {
+    "open": "Abrir Codex Auto Continue",
+    "quit": "Salir (se sigue reanudando en segundo plano)"
+  },
+  "common": { "dismiss": "Cerrar" }
+}

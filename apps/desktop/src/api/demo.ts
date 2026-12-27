@@ -170,4 +170,5 @@ export const demoBackend: Backend = {
   startService: () => Promise.resolve(),
   getAutostart: () => Promise.resolve(false),
   setAutostart: () => Promise.resolve(),
+  setTrayLabels: () => Promise.resolve(),
 };
