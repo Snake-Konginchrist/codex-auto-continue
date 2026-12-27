@@ -9,6 +9,16 @@
 import { readFileSync } from "node:fs";
 
 const CHANGELOGS = ["CHANGELOG.md", "CHANGELOG.zh-CN.md"];
+const REPOSITORY = "https://github.com/Snake-Konginchrist/codex-auto-continue";
+
+// 发布页统一使用英文；文件名与 Tauri 的产物一致，空格已由发布流程替换为点。
+const INSTALLERS = [
+  ["macOS (Apple silicon)", "aarch64.dmg"],
+  ["macOS (Intel)", "x64.dmg"],
+  ["Windows (x64)", "x64-setup.exe"],
+  ["Linux (x64, Debian and Ubuntu)", "amd64.deb"],
+  ["Linux (x64, other)", "amd64.AppImage"],
+];
 
 function fail(message) {
   console.error(message);
@@ -25,6 +35,24 @@ function section(file, version) {
   return body.join("\n").trim();
 }
 
+/** 安装包下载表与首次打开的说明。 */
+function downloads(version) {
+  const rows = INSTALLERS.map(([system, suffix]) => {
+    const file = `Codex.Auto.Continue_${version}_${suffix}`;
+    return `| ${system} | [${file}](${REPOSITORY}/releases/download/v${version}/${file}) |`;
+  });
+  return `## Downloads
+
+| System | File |
+| --- | --- |
+${rows.join("\n")}
+
+The installers are not notarized by Apple or signed for Windows, so your system warns you the first time.
+See [how to open them](${REPOSITORY}/blob/v${version}/README.md#install) and
+[what has been tested](${REPOSITORY}/blob/v${version}/docs/compatibility/matrix.md).
+Checksums are in \`SHA256SUMS\`.`;
+}
+
 const version = /^\[workspace\.package\][^[]*?^version = "([^"]+)"/ms.exec(
   readFileSync("Cargo.toml", "utf8"),
 )?.[1];
@@ -34,4 +62,5 @@ const tag = process.argv[2];
 if (tag && tag !== `v${version}`) fail(`Tag ${tag} does not match version ${version}`);
 
 const [notes] = CHANGELOGS.map((file) => section(file, version));
-console.log(notes);
+const changelog = `**Full changelog**: ${REPOSITORY}/blob/v${version}/CHANGELOG.md`;
+console.log([notes, downloads(version), changelog].join("\n\n"));

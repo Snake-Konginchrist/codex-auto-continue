@@ -55,11 +55,12 @@ jobs:
         with:
           name: ${{ matrix.name }}
           if-no-files-found: error
+          # 只取一层目录：appimage/tools 中是打包工具，不能随安装包发布。
           path: |
-            target/${{ matrix.target }}/release/bundle/**/*.dmg
-            target/${{ matrix.target }}/release/bundle/**/*.deb
-            target/${{ matrix.target }}/release/bundle/**/*.AppImage
-            target/${{ matrix.target }}/release/bundle/**/*-setup.exe
+            target/${{ matrix.target }}/release/bundle/*/*.dmg
+            target/${{ matrix.target }}/release/bundle/*/*.deb
+            target/${{ matrix.target }}/release/bundle/*/*.AppImage
+            target/${{ matrix.target }}/release/bundle/*/*-setup.exe
 
   # 只有这里创建发布：全部平台都成功后执行一次，避免出现多个草稿或缺少安装包。
   draft:
@@ -86,5 +87,12 @@ jobs:
             echo "::error::A release for $TAG already exists. Delete it before running this again."
             exit 1
           fi
-          find installers -type f -print0 |
-            xargs -0 gh release create "$TAG" --draft --verify-tag --title "$TAG" --notes-file notes.md
+          # GitHub 会把文件名中的空格换成点；提前改名，使校验和文件中的名称与下载到的一致。
+          mkdir files
+          find installers -type f -print0 | while IFS= read -r -d '' file; do
+            name=$(basename "$file")
+            mv "$file" "files/${name// /.}"
+          done
+          (cd files && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .)
+          gh release create "$TAG" files/* --draft --verify-tag \
+            --title "Codex Auto Continue $TAG" --notes-file notes.md
