@@ -56,10 +56,12 @@ jobs:
       - run: pnpm sidecar
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
+      # 用户的 Codex 会自动更新，因此始终用最新版测试，以便尽早发现不兼容。
       # Windows 上尚未验证通过 npm 安装的 Codex，相关测试会自动跳过。
       - if: runner.os != 'Windows'
         run: |
-          npm install --global @openai/codex@0.180.0
+          npm install --global @openai/codex@latest
+          codex --version
           echo "REQUIRE_CODEX=1" >> "$GITHUB_ENV"
       - run: cargo test --workspace
 

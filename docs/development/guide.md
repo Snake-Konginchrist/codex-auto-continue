@@ -46,6 +46,9 @@ unused Rust dependencies with `cargo machete`.
 The last two need Codex. Without it they are skipped, unless `REQUIRE_CODEX=1` is set. They take about
 15 seconds, use a temporary `CODEX_HOME` and cost no allowance.
 
+CI installs the latest Codex on every run, so it can start to fail without a change in this repository.
+The log shows which version was used.
+
 ## Files at run time
 
 The service keeps its settings, database, log and socket in one folder:
