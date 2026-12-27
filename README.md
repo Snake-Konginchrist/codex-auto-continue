@@ -1,0 +1,128 @@
+# Codex Auto Continue
+
+[简体中文](README.zh-CN.md)
+
+[![CI](https://github.com/Snake-Konginchrist/codex-auto-continue/actions/workflows/ci.yml/badge.svg)](https://github.com/Snake-Konginchrist/codex-auto-continue/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+Codex stops when you hit a usage limit, lose the network, or the server fails. Codex Auto Continue
+waits until the work can go on, then resumes the same session. It works with the Codex CLI and with
+Codex in ChatGPT Desktop, and it can put a stopped `/goal` back into its autonomous loop.
+
+![Interrupted sessions grouped by project, with a countdown to the next check](docs/images/sessions.jpg)
+
+> This is an early release and not an OpenAI product. It has been run on macOS with Codex 0.180.0.
+> See [what has and has not been tested](docs/compatibility/matrix.md).
+
+## What it does
+
+- **Finds the real reason a session stopped.** It reads the structured error code that Codex
+  stores, not the text on screen.
+- **Waits for the server's verdict.** Work resumes when Codex reports that included usage is
+  allowed again. A reset time that has passed is not enough.
+- **Resumes the original session**, whether it is closed or still open in ChatGPT Desktop or a
+  terminal. It needs no accessibility permission and never types into a window.
+- **Restores native goals.** A goal stopped by an error becomes active again and keeps running turn
+  after turn, across several usage windows if it has to.
+- **Handles many sessions**, with priorities and a limit on how many run at once.
+
+It leaves a session alone when you stopped it yourself, when a goal is paused or complete, or when
+the cause is a spend limit, a sign-in problem, a policy block or a conversation that is too long.
+It never approves commands for you, buys credits or switches accounts.
+
+## Install
+
+There are no prebuilt downloads yet. To build from source you need [Rust](https://rustup.rs) 1.90 or
+later, Node.js 22.12 or later, [pnpm](https://pnpm.io), and the
+[Tauri system packages](https://v2.tauri.app/start/prerequisites/). Codex must be installed and
+signed in.
+
+```bash
+git clone https://github.com/Snake-Konginchrist/codex-auto-continue.git
+cd codex-auto-continue
+pnpm install
+pnpm bundle
+```
+
+The installers are written to `target/release/bundle`. If you only want the command line, run
+`cargo build --release -p codex-auto-continue -p codex-auto-continue-daemon` and keep the two
+programs in the same folder.
+
+## Use the desktop app
+
+Open the app and it starts the background service. Under **Interrupted**, choose **Watch** for each
+session you want resumed. You can then close the window: the service keeps working.
+
+Turn on **Start at login** in Settings to keep it running after a restart. **Watch every interrupted
+session** covers the last 7 days and is off by default, because resuming uses your Codex allowance.
+
+## Use the command line
+
+```bash
+codex-auto-continue start
+codex-auto-continue sessions --interrupted
+codex-auto-continue watch 01a2b89f-2411-73b1
+codex-auto-continue status
+```
+
+| Command                                    | Purpose                                         |
+| ------------------------------------------ | ----------------------------------------------- |
+| `start`, `stop`                            | Control the background service                  |
+| `status`                                   | Codex version, usage windows and reset times    |
+| `sessions`, `tasks`                        | List recent sessions, or the ones being watched |
+| `watch`, `unwatch`, `pause`, `unpause`     | Choose what is resumed                          |
+| `recover <id>`                             | Check now instead of waiting                    |
+| `set <id> --message <text> --priority <n>` | Options for one session                         |
+| `log`                                      | What happened, and when                         |
+| `config [key value]`                       | Show or change settings                         |
+| `autostart enable`                         | Run at login                                    |
+
+Session IDs can be shortened as long as they stay unique. Add `--json` for output that scripts can
+read.
+
+## Goals and messages are different
+
+| Session                          | Not open anywhere                                | Open in ChatGPT Desktop or a terminal                                  |
+| -------------------------------- | ------------------------------------------------ | ---------------------------------------------------------------------- |
+| Has a goal that an error stopped | The goal is reactivated and runs with no message | The goal is reactivated and one message wakes the app that has it open |
+| No goal, or a goal you ended     | One message continues it for one turn            | One message is queued, and that app runs it                            |
+
+The message is `继续` ("continue") by default. Change it with
+`codex-auto-continue config resume_message "Continue"`.
+
+## Limits you should know about
+
+- A session that is open elsewhere is picked up within about 10 seconds. If that app does not react
+  within 3 minutes, the request is withdrawn and tried again later.
+- While the background service runs a session itself, you cannot open that session in Codex. It is
+  released as soon as the work stops.
+- Commands that need your approval are declined in sessions the service runs. Sessions open in an
+  app still ask you there.
+- Codex reports "stopped by the user" and "Codex crashed" in the same way. Both are left alone,
+  unless the background service itself was running the session.
+- Message queues are an experimental Codex interface and may change.
+
+## Privacy
+
+Everything stays on your computer. There is no telemetry and no network port. The local database
+holds session titles, folders and states, never message contents. Details are in the
+[security policy](SECURITY.md).
+
+## Documentation
+
+- [Architecture](docs/architecture/overview.md)
+- [How recovery was researched and verified](docs/research/findings.md)
+- [Related projects](docs/research/related-projects.md)
+- [Compatibility](docs/compatibility/matrix.md)
+- [Development guide](docs/development/guide.md) and [contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+## Thanks
+
+[CodexReset](https://github.com/boyso/codex-reset) inspired this project. The code here is written
+independently. Other projects that helped are listed under
+[related projects](docs/research/related-projects.md).
+
+## License
+
+[MIT](LICENSE)

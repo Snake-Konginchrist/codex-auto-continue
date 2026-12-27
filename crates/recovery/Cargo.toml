@@ -1,0 +1,15 @@
+[package]
+name = "cac-recovery"
+description = "Pure recovery policy: classification, planning and backoff"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+cac-domain.workspace = true
+chrono.workspace = true
+
+[lints]
+workspace = true

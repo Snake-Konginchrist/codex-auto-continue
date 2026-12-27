@@ -1,0 +1,61 @@
+import { cn } from "@cac/ui";
+import { Activity, MessagesSquare, Settings } from "lucide-react";
+
+import { UsagePanel } from "../features/usage/UsagePanel";
+import { useMessages } from "../i18n";
+import { useService } from "../stores/service";
+
+export type Page = "sessions" | "activity" | "settings";
+
+const PAGES = [
+  { id: "sessions", icon: MessagesSquare },
+  { id: "activity", icon: Activity },
+  { id: "settings", icon: Settings },
+] as const;
+
+interface SidebarProps {
+  page: Page;
+  onNavigate: (page: Page) => void;
+}
+
+export function Sidebar({ page, onNavigate }: SidebarProps) {
+  const t = useMessages();
+  const status = useService((state) => state.status);
+  return (
+    <aside className="flex w-60 shrink-0 flex-col gap-6 border-r border-border px-3 py-5">
+      <UsagePanel usage={status?.usage ?? null} />
+      <nav className="flex flex-col gap-0.5">
+        {PAGES.map(({ id, icon: Icon }) => (
+          <button
+            key={id}
+            type="button"
+            aria-current={page === id ? "page" : undefined}
+            onClick={() => onNavigate(id)}
+            className={cn(
+              "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring",
+              page === id ? "bg-muted font-medium" : "text-muted-foreground hover:bg-muted/60",
+            )}
+          >
+            <Icon className="size-4" aria-hidden />
+            {t.nav[id]}
+          </button>
+        ))}
+      </nav>
+      {status && (
+        <div className="mt-auto space-y-1 px-2.5 text-xs text-muted-foreground">
+          <p className="flex items-center gap-2">
+            <span
+              aria-hidden
+              className={cn(
+                "size-1.5 rounded-full",
+                status.enabled ? "bg-primary" : "bg-muted-foreground/50",
+              )}
+            />
+            {status.enabled ? t.service.recoveryOn : t.service.recoveryOff}
+          </p>
+          {status.codex_version && <p>Codex {status.codex_version}</p>}
+        </div>
+      )}
+    </aside>
+  );
+}

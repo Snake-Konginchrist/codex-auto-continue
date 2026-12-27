@@ -1,0 +1,11 @@
+name: Feature request / 功能建议
+description: Suggest an improvement / 提出改进建议
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: What are you trying to do? / 你想解决什么问题？
+    validations: { required: true }
+  - type: textarea
+    attributes:
+      label: How would you like it to work? / 你希望它如何工作？

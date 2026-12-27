@@ -1,0 +1,24 @@
+[package]
+name = "cac-application"
+description = "Use cases: discovery, scheduling and recovery execution"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+cac-domain.workspace = true
+cac-recovery.workspace = true
+chrono.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+cac-storage.workspace = true
+async-trait.workspace = true
+tempfile.workspace = true

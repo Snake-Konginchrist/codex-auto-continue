@@ -1,0 +1,31 @@
+[package]
+name = "codex-auto-continue-daemon"
+description = "Background service of Codex Auto Continue"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-trait.workspace = true
+cac-adapter-codex.workspace = true
+cac-application.workspace = true
+cac-config.workspace = true
+cac-domain.workspace = true
+cac-ipc.workspace = true
+cac-platform.workspace = true
+cac-storage.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+cac-integration-tests.workspace = true
+tempfile.workspace = true
+
+[lints]
+workspace = true
