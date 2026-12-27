@@ -57,7 +57,8 @@ fn install_dirs() -> Vec<PathBuf> {
     home_dirs(&[
         r".codex\packages\standalone\current\bin",
         r"AppData\Roaming\npm",
-        r"AppData\Local\Programs\codex",
+        // 官方安装脚本 install.ps1 的默认目录。
+        r"AppData\Local\Programs\OpenAI\Codex\bin",
     ])
 }
 

@@ -62,4 +62,5 @@ Set `RUST_LOG=debug` for a more detailed `daemon.log`.
 2. Push a tag such as `v0.1.0`. The release workflow builds installers and creates a draft release.
 3. Test the installers, then publish the draft.
 
-The installers are not signed yet, so macOS and Windows show a warning.
+The macOS app has a local (ad hoc) signature, which keeps the bundle intact but does not identify the
+developer. It is not notarized, and the Windows installer is not signed, so both systems show a warning.
