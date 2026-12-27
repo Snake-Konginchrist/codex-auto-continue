@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "Sesiones", "activity": "Actividad", "settings": "Ajustes" },
+  "nav": {
+    "sessions": "Sesiones",
+    "activity": "Actividad",
+    "settings": "Ajustes"
+  },
   "usage": {
     "title": "Uso de Codex",
     "resetsIn": "se restablece en",
@@ -16,7 +20,11 @@
     "recoveryOn": "Reanudación automática activada",
     "recoveryOff": "Reanudación automática desactivada"
   },
-  "filters": { "interrupted": "Interrumpidas", "watching": "Vigiladas", "all": "Todas" },
+  "filters": {
+    "interrupted": "Interrumpidas",
+    "watching": "Vigiladas",
+    "all": "Todas"
+  },
   "sessions": {
     "search": "Buscar sesiones",
     "emptyInterrupted": "No hay sesiones interrumpidas. Las que se detienen por un error aparecen aquí.",
@@ -99,9 +107,23 @@
     "codexPathHint": "Déjalo vacío para encontrarlo automáticamente.",
     "language": "Idioma"
   },
+  "update": {
+    "available": "La versión {{version}} está disponible",
+    "install": "Actualizar y reiniciar",
+    "installHint": "Las sesiones en curso se detienen un momento y luego continúan.",
+    "installing": "Actualizando…",
+    "current": "Versión {{version}}",
+    "check": "Buscar actualizaciones",
+    "checkHint": "Las actualizaciones se buscan automáticamente.",
+    "checking": "Buscando…",
+    "latest": "Tienes la última versión.",
+    "failed": "No se pudo actualizar: {{error}}"
+  },
   "tray": {
     "open": "Abrir Codex Auto Continue",
     "quit": "Salir (se sigue reanudando en segundo plano)"
   },
-  "common": { "dismiss": "Cerrar" }
+  "common": {
+    "dismiss": "Cerrar"
+  }
 }

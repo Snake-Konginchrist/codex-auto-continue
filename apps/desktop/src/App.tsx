@@ -6,6 +6,8 @@ import { type Page, Sidebar } from "./components/Sidebar";
 import { ActivityList } from "./features/activity/ActivityList";
 import { SessionsPage } from "./features/sessions/SessionsPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
+import { UpdateBanner } from "./features/update/UpdateBanner";
+import { useUpdateCheck } from "./features/update/use-update-check";
 import { useTrayLabels } from "./i18n/use-tray-labels";
 import { useService } from "./stores/service";
 
@@ -27,11 +29,13 @@ export function App() {
   const connected = useService((state) => state.status !== null && !state.connectionError);
   useServiceSync();
   useTrayLabels();
+  useUpdateCheck();
 
   return (
     <div className="flex h-full">
       <Sidebar page={page} onNavigate={setPage} />
       <main className="flex min-w-0 flex-1 flex-col">
+        <UpdateBanner />
         <ErrorBanner />
         {connected ? <PageContent page={page} /> : <ServiceNotice />}
       </main>

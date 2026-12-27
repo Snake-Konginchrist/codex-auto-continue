@@ -171,4 +171,7 @@ export const demoBackend: Backend = {
   getAutostart: () => Promise.resolve(false),
   setAutostart: () => Promise.resolve(),
   setTrayLabels: () => Promise.resolve(),
+  getAppVersion: () => Promise.resolve("0.1.0"),
+  checkUpdate: () => Promise.resolve("0.2.0"),
+  installUpdate: () => Promise.reject(new Error("not available in the demo")),
 };

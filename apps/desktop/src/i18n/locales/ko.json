@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "세션", "activity": "활동", "settings": "설정" },
+  "nav": {
+    "sessions": "세션",
+    "activity": "활동",
+    "settings": "설정"
+  },
   "usage": {
     "title": "Codex 사용량",
     "resetsIn": "초기화까지",
@@ -16,7 +20,11 @@
     "recoveryOn": "자동 재개 켜짐",
     "recoveryOff": "자동 재개 꺼짐"
   },
-  "filters": { "interrupted": "중단됨", "watching": "감시 중", "all": "전체" },
+  "filters": {
+    "interrupted": "중단됨",
+    "watching": "감시 중",
+    "all": "전체"
+  },
   "sessions": {
     "search": "세션 검색",
     "emptyInterrupted": "중단된 세션이 없습니다. 오류로 멈춘 세션이 여기에 표시됩니다.",
@@ -97,6 +105,23 @@
     "codexPathHint": "비워 두면 자동으로 찾습니다.",
     "language": "언어"
   },
-  "tray": { "open": "Codex Auto Continue 열기", "quit": "종료(백그라운드 재개는 계속)" },
-  "common": { "dismiss": "닫기" }
+  "update": {
+    "available": "새 버전 {{version}} 사용 가능",
+    "install": "업데이트 후 다시 시작",
+    "installHint": "실행 중인 세션은 잠시 멈췄다가 계속됩니다.",
+    "installing": "업데이트하는 중…",
+    "current": "버전 {{version}}",
+    "check": "업데이트 확인",
+    "checkHint": "업데이트는 자동으로 확인합니다.",
+    "checking": "확인하는 중…",
+    "latest": "최신 버전입니다.",
+    "failed": "업데이트 실패: {{error}}"
+  },
+  "tray": {
+    "open": "Codex Auto Continue 열기",
+    "quit": "종료(백그라운드 재개는 계속)"
+  },
+  "common": {
+    "dismiss": "닫기"
+  }
 }

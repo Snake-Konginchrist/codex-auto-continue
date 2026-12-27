@@ -1,3 +1,4 @@
+import { getVersion } from "@tauri-apps/api/app";
 import { invoke } from "@tauri-apps/api/core";
 
 import type { Backend } from "./backend";
@@ -8,4 +9,8 @@ export const tauriBackend: Backend = {
   getAutostart: () => invoke("get_autostart"),
   setAutostart: (enabled) => invoke("set_autostart", { enabled }),
   setTrayLabels: ({ open, quit }) => invoke("set_tray_labels", { open, quit }),
+  getAppVersion: () => getVersion(),
+  checkUpdate: async () =>
+    (await invoke<{ version: string } | null>("check_update"))?.version ?? null,
+  installUpdate: () => invoke("install_update"),
 };

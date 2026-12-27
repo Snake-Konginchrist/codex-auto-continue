@@ -105,6 +105,18 @@
     "codexPathHint": "留空则自动查找。",
     "language": "语言"
   },
+  "update": {
+    "available": "新版本 {{version}} 可用",
+    "install": "更新并重启",
+    "installHint": "正在执行的会话会短暂中断，之后继续。",
+    "installing": "正在更新…",
+    "current": "版本 {{version}}",
+    "check": "检查更新",
+    "checkHint": "应用会自动检查更新。",
+    "checking": "正在检查…",
+    "latest": "已是最新版本。",
+    "failed": "更新失败：{{error}}"
+  },
   "tray": {
     "open": "打开 Codex Auto Continue",
     "quit": "退出（后台继续恢复会话）"

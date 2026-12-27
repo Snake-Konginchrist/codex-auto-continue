@@ -74,5 +74,15 @@ CI 每次都会安装最新版 Codex，因此即使本仓库没有改动，也�
 
 如需为同一标签重新运行，请先删除已有的草稿。在分支上手动运行该流程只会构建安装包，不会创建发布。
 
-macOS 应用使用本地（ad hoc）签名，可以保证应用包完整，但不能证明开发者身份，也没有经过公证。Windows 安装包没有签名。
-因此两个系统都会显示警告。
+已安装的应用从最新的公开发布中读取 `latest.json`，因此草稿公开后才会发现新版本。
+
+发布流程需要以下仓库密钥：
+
+| 密钥                                                              | 用途                          |
+| ----------------------------------------------------------------- | ----------------------------- |
+| `TAURI_SIGNING_PRIVATE_KEY`、`TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | 为更新签名                    |
+| `APPLE_CERTIFICATE`、`APPLE_CERTIFICATE_PASSWORD`                 | Developer ID Application 证书 |
+| `APPLE_API_ISSUER`、`APPLE_API_KEY`、`APPLE_API_KEY_P8`           | 公证                          |
+
+用于校验更新的公钥位于 `tauri.conf.json`。如果私钥丢失，已安装的应用将无法再更新。本地构建不需要这些密钥，只会使用
+ad hoc 签名，也不生成更新文件。Windows 安装包没有签名。

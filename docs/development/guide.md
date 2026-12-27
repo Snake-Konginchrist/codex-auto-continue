@@ -80,5 +80,17 @@ Set `RUST_LOG=debug` for a more detailed `daemon.log`.
 To run the workflow again for the same tag, delete its draft first. Starting the workflow by hand from a
 branch builds the installers without creating a release.
 
-The macOS app has a local (ad hoc) signature, which keeps the bundle intact but does not identify the
-developer. It is not notarized, and the Windows installer is not signed, so both systems show a warning.
+Installed apps find the new version once the draft is published, because they read `latest.json` from the
+latest public release.
+
+The workflow needs these repository secrets:
+
+| Secret                                                            | Purpose                              |
+| ----------------------------------------------------------------- | ------------------------------------ |
+| `TAURI_SIGNING_PRIVATE_KEY`, `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` | Sign updates                         |
+| `APPLE_CERTIFICATE`, `APPLE_CERTIFICATE_PASSWORD`                 | Developer ID Application certificate |
+| `APPLE_API_ISSUER`, `APPLE_API_KEY`, `APPLE_API_KEY_P8`           | Notarization                         |
+
+The public key that verifies updates is in `tauri.conf.json`. If the private key is lost, installed apps can
+no longer be updated. Local builds do not need any of these: they get an ad hoc signature and no update
+files. The Windows installer is not signed.

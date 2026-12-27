@@ -1,9 +1,11 @@
 import { Select, Switch } from "@cac/ui";
 import { useTranslation } from "react-i18next";
 
+import { SettingRow } from "../../components/SettingRow";
 import { LANGUAGES } from "../../i18n/languages";
 import { useService } from "../../stores/service";
-import { NumberField, SettingRow, TextField } from "./fields";
+import { UpdateRow } from "../update/UpdateRow";
+import { NumberField, TextField } from "./fields";
 import { useAutostart } from "./use-autostart";
 
 export function SettingsPage() {
@@ -90,6 +92,7 @@ export function SettingsPage() {
           ))}
         </Select>
       </SettingRow>
+      <UpdateRow />
     </div>
   );
 }

@@ -45,10 +45,11 @@ Codex must be installed and signed in. Download the file for your system from
 Only the version for Apple silicon has been opened and used so far. Please
 [report](CONTRIBUTING.md) how the others work for you.
 
-The app is not notarized by Apple or signed for Windows, so your system warns you the first time:
+The macOS app is signed and notarized. The Windows installer is not signed yet, so Windows warns you the
+first time: choose **More info**, then **Run anyway**.
 
-- **macOS:** try to open the app, then choose **Open Anyway** under **System Settings > Privacy & Security**.
-- **Windows:** choose **More info**, then **Run anyway**.
+The app looks for new versions and installs them when you agree. Automatic recovery stops for a moment
+while it restarts.
 
 ### Build from source
 
@@ -128,7 +129,8 @@ The message is `继续` ("continue") by default. Change it with
 
 ## Privacy
 
-Everything stays on your computer. There is no telemetry and no network port. The local database
+Your sessions stay on your computer. There is no telemetry and no network port. The desktop app contacts
+GitHub to look for new versions. The local database
 holds session titles, folders and states, never message contents. Details are in the
 [security policy](SECURITY.md).
 

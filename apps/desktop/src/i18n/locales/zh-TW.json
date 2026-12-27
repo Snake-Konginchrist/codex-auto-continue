@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "對話", "activity": "動態", "settings": "設定" },
+  "nav": {
+    "sessions": "對話",
+    "activity": "動態",
+    "settings": "設定"
+  },
   "usage": {
     "title": "Codex 額度",
     "resetsIn": "重設倒數",
@@ -16,7 +20,11 @@
     "recoveryOn": "自動恢復已開啟",
     "recoveryOff": "自動恢復已關閉"
   },
-  "filters": { "interrupted": "已中斷", "watching": "監看中", "all": "全部" },
+  "filters": {
+    "interrupted": "已中斷",
+    "watching": "監看中",
+    "all": "全部"
+  },
   "sessions": {
     "search": "搜尋對話",
     "emptyInterrupted": "沒有中斷的對話。因錯誤停下的對話會出現在這裡。",
@@ -97,6 +105,23 @@
     "codexPathHint": "留空則自動尋找。",
     "language": "語言"
   },
-  "tray": { "open": "開啟 Codex Auto Continue", "quit": "結束（背景繼續恢復對話）" },
-  "common": { "dismiss": "關閉" }
+  "update": {
+    "available": "新版本 {{version}} 可用",
+    "install": "更新並重新啟動",
+    "installHint": "執行中的對話會短暫中斷，之後繼續。",
+    "installing": "正在更新…",
+    "current": "版本 {{version}}",
+    "check": "檢查更新",
+    "checkHint": "應用程式會自動檢查更新。",
+    "checking": "正在檢查…",
+    "latest": "已是最新版本。",
+    "failed": "更新失敗：{{error}}"
+  },
+  "tray": {
+    "open": "開啟 Codex Auto Continue",
+    "quit": "結束（背景繼續恢復對話）"
+  },
+  "common": {
+    "dismiss": "關閉"
+  }
 }

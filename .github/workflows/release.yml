@@ -50,7 +50,37 @@ jobs:
         with: { targets: "${{ matrix.target }}" }
       - run: pnpm install --frozen-lockfile
       - run: pnpm sidecar --release --target ${{ matrix.target }}
-      - run: pnpm --filter @cac/desktop tauri build --target ${{ matrix.target }}
+      # 公证密钥只能以文件形式提供。
+      - if: runner.os == 'macOS'
+        env:
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+          APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+        run: |
+          key="$RUNNER_TEMP/AuthKey_$APPLE_API_KEY.p8"
+          (umask 077 && printf '%s\n' "$APPLE_API_KEY_P8" > "$key")
+          echo "APPLE_API_KEY_PATH=$key" >> "$GITHUB_ENV"
+      # Tauri 会把证书导入临时钥匙串，完成签名、公证，并为更新包签名。
+      # APPLE_ 开头的变量只在 macOS 上使用；身份名称用于防止误用其他类型的证书。
+      - run: >-
+          pnpm --filter @cac/desktop tauri build --target ${{ matrix.target }}
+          --config src-tauri/tauri.release.conf.json
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          APPLE_SIGNING_IDENTITY: Developer ID Application
+          APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
+          APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
+          APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+          APPLE_API_KEY: ${{ secrets.APPLE_API_KEY }}
+      - if: runner.os == 'macOS'
+        name: Verify the signature and the notarization
+        run: |
+          app="target/${{ matrix.target }}/release/bundle/macos/Codex Auto Continue.app"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          xcrun stapler validate "$app"
+          spctl --assess --type execute --verbose=2 "$app"
+      - if: always() && runner.os == 'macOS'
+        run: rm -f "$APPLE_API_KEY_PATH"
       - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.name }}
@@ -61,6 +91,8 @@ jobs:
             target/${{ matrix.target }}/release/bundle/*/*.deb
             target/${{ matrix.target }}/release/bundle/*/*.AppImage
             target/${{ matrix.target }}/release/bundle/*/*-setup.exe
+            target/${{ matrix.target }}/release/bundle/*/*.app.tar.gz
+            target/${{ matrix.target }}/release/bundle/*/*.sig
 
   # 只有这里创建发布：全部平台都成功后执行一次，避免出现多个草稿或缺少安装包。
   draft:
@@ -87,12 +119,6 @@ jobs:
             echo "::error::A release for $TAG already exists. Delete it before running this again."
             exit 1
           fi
-          # GitHub 会把文件名中的空格换成点；提前改名，使校验和文件中的名称与下载到的一致。
-          mkdir files
-          find installers -type f -print0 | while IFS= read -r -d '' file; do
-            name=$(basename "$file")
-            mv "$file" "files/${name// /.}"
-          done
-          (cd files && sha256sum -- * > ../SHA256SUMS && mv ../SHA256SUMS .)
+          node scripts/collect-release.mjs installers files
           gh release create "$TAG" files/* --draft --verify-tag \
             --title "Codex Auto Continue $TAG" --notes-file notes.md

@@ -106,6 +106,18 @@
     "codexPathHint": "Leave empty to find it automatically.",
     "language": "Language"
   },
+  "update": {
+    "available": "Version {{version}} is available",
+    "install": "Update and restart",
+    "installHint": "Running sessions pause briefly and continue afterwards.",
+    "installing": "Updating…",
+    "current": "Version {{version}}",
+    "check": "Check for updates",
+    "checkHint": "Updates are looked for automatically.",
+    "checking": "Checking…",
+    "latest": "You have the latest version.",
+    "failed": "Update failed: {{error}}"
+  },
   "tray": {
     "open": "Open Codex Auto Continue",
     "quit": "Quit (keep resuming in background)"

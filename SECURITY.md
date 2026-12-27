@@ -13,6 +13,8 @@ Only the latest release receives fixes.
 
 - **Local only.** The service opens no network port. Programs talk to it through a Unix socket or a
   Windows named pipe that only your user account can open.
+- **Updates are verified.** The desktop app gets updates from GitHub Releases, and installs them only if
+  they carry the signature of this project and you agree.
 - **Your sign-in stays with Codex.** This project never reads or stores Codex credentials. Every
   request goes through the Codex program you installed.
 - **No approvals on your behalf.** When the service runs a session, requests for approval are

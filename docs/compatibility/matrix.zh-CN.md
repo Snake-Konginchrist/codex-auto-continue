@@ -15,6 +15,10 @@
 
 当前状态以 [CI 结果](https://github.com/Snake-Konginchrist/codex-auto-continue/actions/workflows/ci.yml)为准。
 
+在 Linux 上建议使用 `deb` 安装包。AppImage 中的程序只在应用打开期间可用，因此关闭应用后，后台服务和登录时启动可能无法工作。
+
+应用内更新已在 macOS 上用测试版本演练过，尚未在 Linux 和 Windows 上试用。
+
 ## Codex
 
 | Codex                                  | 状态                                                      |

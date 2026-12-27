@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "セッション", "activity": "履歴", "settings": "設定" },
+  "nav": {
+    "sessions": "セッション",
+    "activity": "履歴",
+    "settings": "設定"
+  },
   "usage": {
     "title": "Codex の使用量",
     "resetsIn": "リセットまで",
@@ -16,7 +20,11 @@
     "recoveryOn": "自動再開はオンです",
     "recoveryOff": "自動再開はオフです"
   },
-  "filters": { "interrupted": "中断", "watching": "監視中", "all": "すべて" },
+  "filters": {
+    "interrupted": "中断",
+    "watching": "監視中",
+    "all": "すべて"
+  },
   "sessions": {
     "search": "セッションを検索",
     "emptyInterrupted": "中断したセッションはありません。エラーで止まったセッションがここに表示されます。",
@@ -97,9 +105,23 @@
     "codexPathHint": "空欄の場合は自動で検索します。",
     "language": "言語"
   },
+  "update": {
+    "available": "バージョン {{version}} を利用できます",
+    "install": "更新して再起動",
+    "installHint": "実行中のセッションは一時的に止まり、その後続行します。",
+    "installing": "更新しています…",
+    "current": "バージョン {{version}}",
+    "check": "更新を確認",
+    "checkHint": "更新は自動で確認されます。",
+    "checking": "確認しています…",
+    "latest": "最新バージョンです。",
+    "failed": "更新に失敗: {{error}}"
+  },
   "tray": {
     "open": "Codex Auto Continue を開く",
     "quit": "終了（バックグラウンドでの再開は継続）"
   },
-  "common": { "dismiss": "閉じる" }
+  "common": {
+    "dismiss": "閉じる"
+  }
 }

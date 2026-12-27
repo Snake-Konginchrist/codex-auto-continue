@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "Sessions", "activity": "Activité", "settings": "Réglages" },
+  "nav": {
+    "sessions": "Sessions",
+    "activity": "Activité",
+    "settings": "Réglages"
+  },
   "usage": {
     "title": "Utilisation de Codex",
     "resetsIn": "réinitialisation dans",
@@ -16,7 +20,11 @@
     "recoveryOn": "Reprise automatique activée",
     "recoveryOff": "Reprise automatique désactivée"
   },
-  "filters": { "interrupted": "Interrompues", "watching": "Surveillées", "all": "Toutes" },
+  "filters": {
+    "interrupted": "Interrompues",
+    "watching": "Surveillées",
+    "all": "Toutes"
+  },
   "sessions": {
     "search": "Rechercher",
     "emptyInterrupted": "Aucune session interrompue. Les sessions arrêtées par une erreur apparaissent ici.",
@@ -99,9 +107,23 @@
     "codexPathHint": "Laissez vide pour le trouver automatiquement.",
     "language": "Langue"
   },
+  "update": {
+    "available": "La version {{version}} est disponible",
+    "install": "Mettre à jour et relancer",
+    "installHint": "Les sessions en cours s’arrêtent brièvement puis continuent.",
+    "installing": "Mise à jour…",
+    "current": "Version {{version}}",
+    "check": "Rechercher des mises à jour",
+    "checkHint": "Les mises à jour sont recherchées automatiquement.",
+    "checking": "Recherche…",
+    "latest": "Vous avez la dernière version.",
+    "failed": "Échec de la mise à jour : {{error}}"
+  },
   "tray": {
     "open": "Ouvrir Codex Auto Continue",
     "quit": "Quitter (les reprises continuent en arrière-plan)"
   },
-  "common": { "dismiss": "Fermer" }
+  "common": {
+    "dismiss": "Fermer"
+  }
 }

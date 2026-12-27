@@ -1,5 +1,9 @@
 {
-  "nav": { "sessions": "Sitzungen", "activity": "Verlauf", "settings": "Einstellungen" },
+  "nav": {
+    "sessions": "Sitzungen",
+    "activity": "Verlauf",
+    "settings": "Einstellungen"
+  },
   "usage": {
     "title": "Codex-Nutzung",
     "resetsIn": "Zurückgesetzt in",
@@ -16,7 +20,11 @@
     "recoveryOn": "Automatisches Fortsetzen ist an",
     "recoveryOff": "Automatisches Fortsetzen ist aus"
   },
-  "filters": { "interrupted": "Unterbrochen", "watching": "Beobachtet", "all": "Alle" },
+  "filters": {
+    "interrupted": "Unterbrochen",
+    "watching": "Beobachtet",
+    "all": "Alle"
+  },
   "sessions": {
     "search": "Sitzungen suchen",
     "emptyInterrupted": "Keine unterbrochenen Sitzungen. Sitzungen, die mit einem Fehler enden, erscheinen hier.",
@@ -98,9 +106,23 @@
     "codexPathHint": "Leer lassen, um sie automatisch zu finden.",
     "language": "Sprache"
   },
+  "update": {
+    "available": "Version {{version}} ist verfügbar",
+    "install": "Aktualisieren und neu starten",
+    "installHint": "Laufende Sitzungen pausieren kurz und gehen danach weiter.",
+    "installing": "Wird aktualisiert …",
+    "current": "Version {{version}}",
+    "check": "Nach Updates suchen",
+    "checkHint": "Nach Updates wird automatisch gesucht.",
+    "checking": "Wird gesucht …",
+    "latest": "Du hast die neueste Version.",
+    "failed": "Aktualisierung fehlgeschlagen: {{error}}"
+  },
   "tray": {
     "open": "Codex Auto Continue öffnen",
     "quit": "Beenden (Fortsetzen läuft im Hintergrund weiter)"
   },
-  "common": { "dismiss": "Schließen" }
+  "common": {
+    "dismiss": "Schließen"
+  }
 }

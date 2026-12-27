@@ -23,6 +23,12 @@ pub enum CommandError {
     StartTimeout,
     #[error(transparent)]
     Tray(#[from] tauri::Error),
+    #[error(transparent)]
+    Update(#[from] tauri_plugin_updater::Error),
+    #[error("there is no update to install")]
+    NoUpdate,
+    #[error("the background service did not stop")]
+    StopTimeout,
     #[error("the operation was cancelled")]
     Cancelled,
 }

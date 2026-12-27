@@ -5,6 +5,7 @@
 
 mod commands;
 mod service;
+mod update;
 mod window;
 
 use cac_ipc::IpcClient;
@@ -13,6 +14,8 @@ use cac_platform::AppPaths;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let paths = AppPaths::resolve()?;
     tauri::Builder::default()
+        .plugin(tauri_plugin_updater::Builder::new().build())
+        .manage(update::PendingUpdate::default())
         .manage(IpcClient::new(paths.ipc_endpoint()))
         .setup(|app| Ok(window::create_tray(app.handle())?))
         .on_window_event(window::hide_on_close)
@@ -22,6 +25,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             commands::get_autostart,
             commands::set_autostart,
             commands::set_tray_labels,
+            update::check_update,
+            update::install_update,
         ])
         .build(tauri::generate_context!())?
         .run(window::show_on_reopen);
