@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "Sesiones",
     "activity": "Actividad",
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "about": "Acerca de"
   },
   "usage": {
     "title": "Uso de Codex",
@@ -168,5 +169,15 @@
     "recovered": "Reanudadas",
     "unresolved": "Sin reanudar",
     "mostCommon": "Causa más frecuente"
+  },
+  "about": {
+    "description": "Reanuda las sesiones de Codex interrumpidas cuando el trabajo puede continuar.",
+    "author": "Creado por {{name}}",
+    "license": "Gratuito y de código abierto con licencia MIT",
+    "feedback": "Informar de un problema o sugerir una función",
+    "website": "Sitio web del autor",
+    "github": "El autor en GitHub",
+    "source": "Código fuente",
+    "open": "Abrir"
   }
 }

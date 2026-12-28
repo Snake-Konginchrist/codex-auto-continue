@@ -21,6 +21,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Keep the computer awake while sessions wait or run.
 - Priority and message for each session in the desktop app.
 - Results of the last 30 days in the desktop app and with `codex-auto-continue stats`.
+- An About page with the author, the source code, and where to report problems.
 
 ### Changed
 

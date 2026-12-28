@@ -1,7 +1,23 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "default",
-  "description": "主窗口只需要核心能力，不开放文件系统与命令执行",
+  "description": "主窗口只需要核心能力，以及打开“关于”页中的链接，不开放文件系统与命令执行",
   "windows": ["main"],
-  "permissions": ["core:default"]
+  "permissions": [
+    "core:default",
+    {
+      "identifier": "opener:allow-open-url",
+      "allow": [
+        {
+          "url": "https://github.com/Snake-Konginchrist"
+        },
+        {
+          "url": "https://github.com/Snake-Konginchrist/*"
+        },
+        {
+          "url": "https://snakekongin.com"
+        }
+      ]
+    }
+  ]
 }

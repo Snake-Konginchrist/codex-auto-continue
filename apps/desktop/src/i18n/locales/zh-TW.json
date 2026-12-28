@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "對話",
     "activity": "動態",
-    "settings": "設定"
+    "settings": "設定",
+    "about": "關於"
   },
   "usage": {
     "title": "Codex 額度",
@@ -166,5 +167,15 @@
     "recovered": "恢復成功",
     "unresolved": "未能恢復",
     "mostCommon": "最常見的原因"
+  },
+  "about": {
+    "description": "在可以繼續時，自動恢復中斷的 Codex 工作階段。",
+    "author": "作者：{{name}}",
+    "license": "免費開源，採用 MIT 授權",
+    "feedback": "回報問題或提出建議",
+    "website": "作者網站",
+    "github": "作者的 GitHub",
+    "source": "專案原始碼",
+    "open": "開啟"
   }
 }

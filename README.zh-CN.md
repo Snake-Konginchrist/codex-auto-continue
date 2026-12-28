@@ -8,7 +8,7 @@
 额度用完、网络中断或服务端出错时，Codex 会停下来。Codex Auto Continue 会等到可以继续时，自动恢复原来的
 会话。它同时支持 Codex CLI 和 ChatGPT 桌面端中的 Codex，还能让停下的 `/goal` 重新进入自主执行状态。
 
-![按项目分组的中断会话，并显示下次检查的倒计时](docs/images/sessions.jpg)
+![按项目分组的中断会话，其中一个展开了单独的选项](docs/images/sessions.zh-CN.jpg)
 
 > 这是早期版本，也不是 OpenAI 的产品。目前已在 macOS 与 Codex 0.180.0 上实际运行，
 > 详见[哪些已经测试、哪些还没有](docs/compatibility/matrix.zh-CN.md)。
@@ -141,6 +141,11 @@ codex-auto-continue config reserve_percent 20
 - [兼容性](docs/compatibility/matrix.zh-CN.md)
 - [开发指南](docs/development/guide.zh-CN.md)与[参与贡献](CONTRIBUTING.zh-CN.md)
 - [更新日志](CHANGELOG.zh-CN.md)
+
+## 作者
+
+斯黄（[Snake-Konginchrist](https://github.com/Snake-Konginchrist)），个人网站 [snakekongin.com](https://snakekongin.com)。
+问题和建议请提交到 [Issues](https://github.com/Snake-Konginchrist/codex-auto-continue/issues)，应用的**关于**页中也有这些链接。
 
 ## 致谢
 

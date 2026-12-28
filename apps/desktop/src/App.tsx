@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { ErrorBanner } from "./components/ErrorBanner";
 import { ServiceNotice } from "./components/ServiceNotice";
 import { type Page, Sidebar } from "./components/Sidebar";
+import { AboutPage } from "./features/about/AboutPage";
 import { ActivityList } from "./features/activity/ActivityList";
 import { SessionsPage } from "./features/sessions/SessionsPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
@@ -41,7 +42,7 @@ export function App() {
       <main className="flex min-w-0 flex-1 flex-col">
         <UpdateBanner />
         <ErrorBanner />
-        {connected ? <PageContent page={page} /> : <ServiceNotice />}
+        {connected || page === "about" ? <PageContent page={page} /> : <ServiceNotice />}
       </main>
     </div>
   );
@@ -55,5 +56,7 @@ function PageContent({ page }: { page: Page }) {
       return <ActivityList />;
     case "settings":
       return <SettingsPage />;
+    case "about":
+      return <AboutPage />;
   }
 }

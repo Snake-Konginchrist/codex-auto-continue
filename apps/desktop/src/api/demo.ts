@@ -117,7 +117,7 @@ function status() {
   });
   return {
     protocol: 1,
-    version: "0.1.0",
+    version: "0.2.0",
     enabled: settings.enabled,
     codex_version: "0.180.0",
     usage: {
@@ -196,7 +196,8 @@ export const demoBackend: Backend = {
   setAutostart: () => Promise.resolve(),
   setTrayLabels: () => Promise.resolve(),
   showNotification: () => Promise.resolve(),
-  getAppVersion: () => Promise.resolve("0.1.0"),
-  checkUpdate: () => Promise.resolve("0.2.0"),
+  openLink: () => Promise.resolve(),
+  getAppVersion: () => Promise.resolve("0.2.0"),
+  checkUpdate: () => Promise.resolve("0.3.0"),
   installUpdate: () => Promise.reject(new Error("not available in the demo")),
 };

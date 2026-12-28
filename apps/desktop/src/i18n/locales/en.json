@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "Sessions",
     "activity": "Activity",
-    "settings": "Settings"
+    "settings": "Settings",
+    "about": "About"
   },
   "usage": {
     "title": "Codex usage",
@@ -167,5 +168,15 @@
     "recovered": "Recovered",
     "unresolved": "Not recovered",
     "mostCommon": "Most common cause"
+  },
+  "about": {
+    "description": "Resumes interrupted Codex sessions when the work can go on.",
+    "author": "Made by {{name}}",
+    "license": "Free and open source under the MIT license",
+    "feedback": "Report a problem or suggest a feature",
+    "website": "Author's website",
+    "github": "Author on GitHub",
+    "source": "Source code",
+    "open": "Open"
   }
 }

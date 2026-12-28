@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "Sitzungen",
     "activity": "Verlauf",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "about": "Über"
   },
   "usage": {
     "title": "Codex-Nutzung",
@@ -167,5 +168,15 @@
     "recovered": "Fortgesetzt",
     "unresolved": "Nicht fortgesetzt",
     "mostCommon": "Häufigste Ursache"
+  },
+  "about": {
+    "description": "Setzt unterbrochene Codex-Sitzungen fort, sobald es weitergehen kann.",
+    "author": "Entwickelt von {{name}}",
+    "license": "Kostenlos und quelloffen unter der MIT-Lizenz",
+    "feedback": "Problem melden oder Funktion vorschlagen",
+    "website": "Website des Autors",
+    "github": "Autor auf GitHub",
+    "source": "Quellcode",
+    "open": "Öffnen"
   }
 }

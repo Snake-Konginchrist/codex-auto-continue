@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "세션",
     "activity": "활동",
-    "settings": "설정"
+    "settings": "설정",
+    "about": "정보"
   },
   "usage": {
     "title": "Codex 사용량",
@@ -166,5 +167,15 @@
     "recovered": "재개 성공",
     "unresolved": "재개 실패",
     "mostCommon": "가장 흔한 원인"
+  },
+  "about": {
+    "description": "중단된 Codex 세션을 계속할 수 있을 때 재개합니다.",
+    "author": "제작자: {{name}}",
+    "license": "MIT 라이선스의 무료 오픈 소스",
+    "feedback": "문제 신고 또는 기능 제안",
+    "website": "제작자 웹사이트",
+    "github": "제작자 GitHub",
+    "source": "소스 코드",
+    "open": "열기"
   }
 }

@@ -28,6 +28,9 @@
     "targets": ["app", "dmg", "nsis", "deb", "rpm", "appimage"],
     "category": "DeveloperTool",
     "license": "MIT",
+    "publisher": "Snake-Konginchrist",
+    "copyright": "Copyright (c) 2026 Snake-Konginchrist",
+    "homepage": "https://github.com/Snake-Konginchrist/codex-auto-continue",
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

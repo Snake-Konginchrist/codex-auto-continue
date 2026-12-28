@@ -79,6 +79,9 @@ scripts, never depend on them and never copy their code.
 English is the default. Every document has a Chinese version with the suffix `.zh-CN.md`. Update both.
 State plainly what has not been tested.
 
+Update the documentation in the same change as the feature. When the interface changes, also take the
+screenshots in `docs/images` again, in both languages and only with the demo data that `pnpm dev` shows.
+
 ## Before you commit
 
 ```bash

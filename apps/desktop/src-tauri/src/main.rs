@@ -14,6 +14,7 @@ use cac_platform::AppPaths;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let paths = AppPaths::resolve()?;
     tauri::Builder::default()
+        .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(update::PendingUpdate::default())
         .manage(IpcClient::new(paths.ipc_endpoint()))

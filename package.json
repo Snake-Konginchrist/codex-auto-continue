@@ -2,6 +2,7 @@
   "name": "codex-auto-continue",
   "private": true,
   "license": "MIT",
+  "author": "Snake-Konginchrist (https://snakekongin.com)",
   "type": "module",
   "packageManager": "pnpm@12.31.0",
   "engines": {

@@ -1,16 +1,17 @@
 import { cn } from "@cac/ui";
-import { Activity, MessagesSquare, Settings } from "lucide-react";
+import { Activity, Info, MessagesSquare, Settings } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { UsagePanel } from "../features/usage/UsagePanel";
 import { useService } from "../stores/service";
 
-export type Page = "sessions" | "activity" | "settings";
+export type Page = "sessions" | "activity" | "settings" | "about";
 
 const PAGES = [
   { id: "sessions", icon: MessagesSquare },
   { id: "activity", icon: Activity },
   { id: "settings", icon: Settings },
+  { id: "about", icon: Info },
 ] as const;
 
 interface SidebarProps {

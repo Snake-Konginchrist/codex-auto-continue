@@ -13,6 +13,8 @@ export interface Backend {
   setTrayLabels(labels: TrayLabels): Promise<void>;
   /** 显示系统通知。 */
   showNotification(title: string, body: string): Promise<void>;
+  /** 在浏览器中打开链接，只允许预先登记的地址。 */
+  openLink(url: string): Promise<void>;
   getAppVersion(): Promise<string>;
   /** 查询新版本，没有时返回空。 */
   checkUpdate(): Promise<string | null>;

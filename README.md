@@ -9,7 +9,7 @@ Codex stops when you hit a usage limit, lose the network, or the server fails. C
 waits until the work can go on, then resumes the same session. It works with the Codex CLI and with
 Codex in ChatGPT Desktop, and it can put a stopped `/goal` back into its autonomous loop.
 
-![Interrupted sessions grouped by project, with a countdown to the next check](docs/images/sessions.jpg)
+![Interrupted sessions grouped by project, with the options of one session open](docs/images/sessions.jpg)
 
 > This is an early release and not an OpenAI product. It has been run on macOS with Codex 0.180.0.
 > See [what has and has not been tested](docs/compatibility/matrix.md).
@@ -166,6 +166,12 @@ in the [security policy](SECURITY.md).
 - [Compatibility](docs/compatibility/matrix.md)
 - [Development guide](docs/development/guide.md) and [contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
+
+## Author
+
+Made by 斯黄 ([Snake-Konginchrist](https://github.com/Snake-Konginchrist)), [snakekongin.com](https://snakekongin.com).
+Report problems and suggest features in [Issues](https://github.com/Snake-Konginchrist/codex-auto-continue/issues).
+The **About** page of the app has the same links.
 
 ## Thanks
 

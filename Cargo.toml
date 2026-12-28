@@ -21,6 +21,7 @@ version = "0.2.0"
 edition = "2024"
 rust-version = "1.90"
 license = "MIT"
+authors = ["Snake-Konginchrist"]
 repository = "https://github.com/Snake-Konginchrist/codex-auto-continue"
 
 [workspace.dependencies]

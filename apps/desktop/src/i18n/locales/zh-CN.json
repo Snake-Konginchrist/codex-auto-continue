@@ -2,7 +2,8 @@
   "nav": {
     "sessions": "会话",
     "activity": "动态",
-    "settings": "设置"
+    "settings": "设置",
+    "about": "关于"
   },
   "usage": {
     "title": "Codex 额度",
@@ -166,5 +167,15 @@
     "recovered": "恢复成功",
     "unresolved": "未能恢复",
     "mostCommon": "最常见的原因"
+  },
+  "about": {
+    "description": "在可以继续时，自动恢复中断的 Codex 会话。",
+    "author": "作者：{{name}}",
+    "license": "免费开源，采用 MIT 许可证",
+    "feedback": "反馈问题或提出建议",
+    "website": "作者网站",
+    "github": "作者的 GitHub",
+    "source": "项目源码",
+    "open": "打开"
   }
 }
