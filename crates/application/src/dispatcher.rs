@@ -1,7 +1,8 @@
 //! 派发阶段：恢复条件满足后，在并发上限内发起恢复。
 
 use cac_domain::{
-    EventKind, FailureCategory, ResumeMode, ResumeRequest, Settings, Task, TaskState, UsageSnapshot,
+    EventKind, FailureCategory, Hold, ResumeMode, ResumeRequest, Settings, Task, TaskState,
+    UsageSnapshot,
 };
 use cac_recovery::{Assessment, assess, choose_mode, next_quota_check, quota_is_ready};
 use chrono::TimeDelta;
@@ -10,8 +11,8 @@ use crate::engine::Engine;
 use crate::error::EngineError;
 
 impl Engine {
-    /// 处理所有已到检查时间的任务。
-    pub(crate) async fn dispatch(&self) -> Result<(), EngineError> {
+    /// 处理所有已到检查时间的任务。暂缓期间任务保持到期状态，只处理用户手动要求的恢复。
+    pub(crate) async fn dispatch(&self, hold: Option<Hold>) -> Result<(), EngineError> {
         let settings = self.settings().await;
         if !settings.enabled {
             return Ok(());
@@ -25,14 +26,20 @@ impl Engine {
             .into_iter()
             .filter(|task| task.state.is_waiting())
             .filter(|task| task.next_check_at.is_none_or(|at| at <= now))
+            .filter(|task| hold.is_none() || task.manual)
             .collect();
         if due.is_empty() {
             return Ok(());
         }
         // 所有任务共用同一个账户额度，查询一次即可。
         let usage = self.usage(TimeDelta::seconds(5)).await.ok();
+        // 刚查询到的额度可能已低于保留比例。
+        let hold = self.update_hold().await;
         for task in due {
             if !self.quota_permits(&task, usage.as_ref(), &settings).await? {
+                continue;
+            }
+            if hold.is_some() && !task.manual {
                 continue;
             }
             // 名额用完后任务保持到期状态，等下一次调度继续处理。

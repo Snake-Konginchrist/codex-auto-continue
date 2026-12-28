@@ -36,6 +36,14 @@ impl UsageSnapshot {
         Self { allowed: None, windows: Vec::new(), plan: None, fetched_at: now }
     }
 
+    /// 读取之后是否有窗口到了重置时间。此时百分比与重置时间都已过期。
+    pub fn is_outdated(&self, now: DateTime<Utc>) -> bool {
+        self.windows
+            .iter()
+            .filter_map(|window| window.resets_at)
+            .any(|reset| self.fetched_at < reset && reset <= now)
+    }
+
     /// 所有已耗尽窗口中最晚的重置时间。必须等全部窗口恢复才有意义。
     pub fn latest_exhausted_reset(&self) -> Option<DateTime<Utc>> {
         self.windows

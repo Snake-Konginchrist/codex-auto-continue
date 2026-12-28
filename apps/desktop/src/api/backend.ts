@@ -11,6 +11,8 @@ export interface Backend {
   setAutostart(enabled: boolean): Promise<void>;
   /** 设置托盘菜单的文案。 */
   setTrayLabels(labels: TrayLabels): Promise<void>;
+  /** 显示系统通知。 */
+  showNotification(title: string, body: string): Promise<void>;
   getAppVersion(): Promise<string>;
   /** 查询新版本，没有时返回空。 */
   checkUpdate(): Promise<string | null>;

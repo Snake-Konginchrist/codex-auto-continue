@@ -1,6 +1,6 @@
 //! 各子命令的执行。
 
-use cac_domain::{SessionId, SessionOverview, Settings, Task, TaskEvent};
+use cac_domain::{RecoveryStats, SessionId, SessionOverview, Settings, Task, TaskEvent};
 use cac_ipc::{IpcClient, Request, StatusReply, TaskPatch};
 use cac_platform::AppPaths;
 use serde_json::Value;
@@ -58,6 +58,15 @@ pub async fn run(cli: Cli) -> Result<(), CliError> {
         Command::Log { limit } => {
             let events: Vec<TaskEvent> = client.call(&Request::Events { limit }).await?;
             output::show(json, &events, |events| output::events(events))
+        }
+        Command::Stats => {
+            let stats: RecoveryStats = client.call(&Request::Stats).await?;
+            output::show(json, &stats, output::stats)
+        }
+        Command::TestNotification => {
+            client.call::<Value>(&Request::TestNotification).await?;
+            println!("The test notification was sent.");
+            Ok(())
         }
         Command::Config { key, value } => config(&client, json, key.zip(value)).await,
     }

@@ -1,0 +1,50 @@
+{
+  "en": {
+    "recovered": "Codex finished the resumed session",
+    "needs_attention": "A Codex session needs your attention",
+    "gave_up": "Stopped trying to resume a Codex session",
+    "test": "Notifications are working"
+  },
+  "zh-CN": {
+    "recovered": "Codex 会话已恢复并执行完毕",
+    "needs_attention": "有 Codex 会话需要你处理",
+    "gave_up": "多次尝试后仍无法恢复 Codex 会话",
+    "test": "通知设置成功"
+  },
+  "zh-TW": {
+    "recovered": "Codex 工作階段已恢復並執行完畢",
+    "needs_attention": "有 Codex 工作階段需要你處理",
+    "gave_up": "多次嘗試後仍無法恢復 Codex 工作階段",
+    "test": "通知設定成功"
+  },
+  "ja": {
+    "recovered": "再開した Codex セッションが完了しました",
+    "needs_attention": "対応が必要な Codex セッションがあります",
+    "gave_up": "Codex セッションの再開を中止しました",
+    "test": "通知は正常に動作しています"
+  },
+  "ko": {
+    "recovered": "재개한 Codex 세션이 완료되었습니다",
+    "needs_attention": "확인이 필요한 Codex 세션이 있습니다",
+    "gave_up": "Codex 세션 재개를 중단했습니다",
+    "test": "알림이 정상적으로 작동합니다"
+  },
+  "de": {
+    "recovered": "Codex hat die fortgesetzte Sitzung beendet",
+    "needs_attention": "Eine Codex-Sitzung benötigt deine Aufmerksamkeit",
+    "gave_up": "Fortsetzen einer Codex-Sitzung aufgegeben",
+    "test": "Benachrichtigungen funktionieren"
+  },
+  "fr": {
+    "recovered": "Codex a terminé la session reprise",
+    "needs_attention": "Une session Codex requiert votre attention",
+    "gave_up": "Abandon de la reprise d’une session Codex",
+    "test": "Les notifications fonctionnent"
+  },
+  "es": {
+    "recovered": "Codex terminó la sesión reanudada",
+    "needs_attention": "Una sesión de Codex requiere tu atención",
+    "gave_up": "Se dejó de intentar reanudar una sesión de Codex",
+    "test": "Las notificaciones funcionan"
+  }
+}

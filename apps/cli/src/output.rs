@@ -1,6 +1,6 @@
 //! 终端输出格式。
 
-use cac_domain::{SessionOverview, Settings, Task, TaskEvent};
+use cac_domain::{RecoveryStats, SessionOverview, Settings, Task, TaskEvent};
 use cac_ipc::StatusReply;
 use chrono::{DateTime, Local, Utc};
 use serde::Serialize;
@@ -35,6 +35,9 @@ pub fn status(status: &StatusReply) {
             let reset = window.resets_at.map_or_else(|| "unknown".to_owned(), time);
             println!("  {length:<7} {:>3}% used, resets {reset}", window.used_percent);
         }
+    }
+    if let Some(hold) = status.hold {
+        println!("on hold   {hold}");
     }
     if let Some(error) = &status.last_error {
         println!("problem   {error}");
@@ -81,6 +84,13 @@ pub fn events(events: &[TaskEvent]) {
             short(event.session_id.as_str()),
             event.kind
         );
+    }
+}
+
+pub fn stats(stats: &RecoveryStats) {
+    println!("Last 30 days: {} recovered, {} unresolved", stats.recovered, stats.unresolved);
+    for item in &stats.interruptions {
+        println!("  {:>4}  {}", item.count, item.category);
     }
 }
 

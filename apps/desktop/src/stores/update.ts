@@ -12,6 +12,8 @@ interface UpdateState {
   phase: UpdatePhase;
   /** 可以安装的新版本。 */
   available: string | null;
+  /** 已经通知过的版本。 */
+  notified: string | null;
   error: string | null;
   check: () => Promise<void>;
   install: () => Promise<void>;
@@ -20,6 +22,7 @@ interface UpdateState {
 export const useUpdate = create<UpdateState>()((set, get) => ({
   phase: "idle",
   available: null,
+  notified: null,
   error: null,
 
   check: async () => {

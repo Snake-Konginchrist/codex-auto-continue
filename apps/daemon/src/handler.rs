@@ -8,6 +8,7 @@ use cac_application::{Engine, EngineError, TaskOptions};
 use cac_config::ConfigError;
 use cac_domain::Settings;
 use cac_ipc::{PROTOCOL_VERSION, Reply, Request, RequestHandler, StatusReply};
+use cac_notify::{NotificationCenter, NotifyError};
 use serde::Serialize;
 use serde_json::Value;
 use thiserror::Error;
@@ -19,27 +20,21 @@ enum HandlerError {
     Engine(#[from] EngineError),
     #[error(transparent)]
     Config(#[from] ConfigError),
+    #[error(transparent)]
+    Notify(#[from] NotifyError),
     #[error("cannot encode the response: {0}")]
     Encode(#[from] serde_json::Error),
 }
 
 pub struct Handler {
-    engine: Arc<Engine>,
-    config_file: PathBuf,
-    codex_path: Arc<RwLock<Option<PathBuf>>>,
-    stop: Arc<watch::Sender<bool>>,
+    pub engine: Arc<Engine>,
+    pub notifications: Arc<NotificationCenter>,
+    pub config_file: PathBuf,
+    pub codex_path: Arc<RwLock<Option<PathBuf>>>,
+    pub stop: Arc<watch::Sender<bool>>,
 }
 
 impl Handler {
-    pub fn new(
-        engine: Arc<Engine>,
-        config_file: PathBuf,
-        codex_path: Arc<RwLock<Option<PathBuf>>>,
-        stop: Arc<watch::Sender<bool>>,
-    ) -> Self {
-        Self { engine, config_file, codex_path, stop }
-    }
-
     async fn dispatch(&self, request: Request) -> Result<Value, HandlerError> {
         let engine = &self.engine;
         match request {
@@ -55,6 +50,10 @@ impl Handler {
             Request::Configure { session_id, patch } => {
                 let options = TaskOptions { message: patch.message, priority: patch.priority };
                 encode(engine.configure(&session_id, options).await?)
+            }
+            Request::Stats => encode(engine.stats().await?),
+            Request::TestNotification => {
+                encode(self.notifications.test(&engine.settings().await).await?)
             }
             Request::GetSettings => encode(engine.settings().await),
             Request::SaveSettings { settings } => encode(self.save_settings(settings).await?),
@@ -76,6 +75,7 @@ impl Handler {
             usage: status.usage,
             last_error: status.last_error,
             last_scan_at: status.last_scan_at,
+            hold: status.hold,
         }
     }
 

@@ -11,7 +11,11 @@ impl Engine {
     /// 更新会话目录，并在开启自动监视时登记新发现的中断会话。
     pub(crate) async fn scan(&self) -> Result<(), EngineError> {
         let settings = self.settings().await;
-        let summaries = self.client.list_sessions(settings.discovery_limit).await?;
+        let switched = self.note_account().await;
+        let summaries = self.client.list_sessions().await?;
+        if switched {
+            self.recheck_quota().await?;
+        }
         let now = self.clock.now();
         for summary in &summaries {
             if self.catalog.read().await.is_fresh(summary, now) {

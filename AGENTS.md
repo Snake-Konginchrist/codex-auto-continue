@@ -14,21 +14,22 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
 
 ## Structure
 
-| Path                             | Responsibility                                             | May depend on         |
-| -------------------------------- | ---------------------------------------------------------- | --------------------- |
-| `crates/domain`                  | Models, task state machine, ports. No input or output      | nothing internal      |
-| `crates/recovery`                | Pure policy: classify, plan, time                          | domain                |
-| `crates/application`             | Use cases: monitor, track, dispatch, user commands         | domain, recovery      |
-| `crates/storage`                 | SQLite repository                                          | domain                |
-| `crates/config`                  | Settings file                                              | domain                |
-| `crates/ipc`                     | Local protocol, server and client                          | domain                |
-| `crates/platform`                | Paths, finding programs, start at login                    | nothing internal      |
-| `crates/adapters/codex`          | Codex app-server protocol                                  | domain                |
-| `apps/daemon`                    | Assembles everything. The only process with business logic | all crates            |
-| `apps/cli`                       | Command line client                                        | domain, ipc, platform |
-| `apps/desktop`                   | Desktop client                                             | ipc, platform         |
-| `packages/shared`, `packages/ui` | Shared front-end types, helpers and components             | nothing in `apps`     |
-| `tests`                          | Integration tests with a real Codex                        | adapter, domain       |
+| Path                             | Responsibility                                                | May depend on         |
+| -------------------------------- | ------------------------------------------------------------- | --------------------- |
+| `crates/domain`                  | Models, task state machine, ports. No input or output         | nothing internal      |
+| `crates/recovery`                | Pure policy: classify, plan, time                             | domain                |
+| `crates/application`             | Use cases: monitor, track, dispatch, user commands            | domain, recovery      |
+| `crates/storage`                 | SQLite repository                                             | domain                |
+| `crates/config`                  | Settings file                                                 | domain                |
+| `crates/ipc`                     | Local protocol, server and client                             | domain                |
+| `crates/platform`                | Paths, finding programs, start at login, notifications, sleep | nothing internal      |
+| `crates/notify`                  | System notifications and pushes                               | domain, platform      |
+| `crates/adapters/codex`          | Codex app-server protocol                                     | domain                |
+| `apps/daemon`                    | Assembles everything. The only process with business logic    | all crates            |
+| `apps/cli`                       | Command line client                                           | domain, ipc, platform |
+| `apps/desktop`                   | Desktop client                                                | ipc, platform         |
+| `packages/shared`, `packages/ui` | Shared front-end types, helpers and components                | nothing in `apps`     |
+| `tests`                          | Integration tests with a real Codex                           | adapter, domain       |
 
 ## Design rules
 
@@ -40,6 +41,10 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
 5. Do not hard-code paths, client versions, window lengths or recovery messages in business logic.
 6. Do not create empty crates or abstractions for features that do not exist.
 7. The desktop app reaches Tauri only through `apps/desktop/src/api`.
+8. Every feature must work on macOS, Windows and Linux. Say plainly in the compatibility document what
+   was not tried.
+9. Push formats follow the official documentation of each service, linked in
+   `docs/guides/notifications.md`. Do not add a service without it.
 
 ## Behavior that must not change by accident
 
@@ -49,7 +54,7 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
   present.
 - Keep "native goal" and "message" recovery distinct in code, logs and interface.
 - Read the session again right before resuming it, and stop if it has moved on.
-- Never record message contents.
+- Never record message contents, and never send session titles or contents to a push service.
 
 ## Code style
 
@@ -57,7 +62,8 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
   to 200. Split by responsibility. Do not compress code to fit. `pnpm check:lines` enforces this.
 - **Comments are in Simplified Chinese; names are in English.** Each module and public item has a
   doc comment. Explain why, the edge cases and the concurrency rules, not what the line does.
-- Text shown by the service and the command line is English. The desktop app is translated
+- Text shown by the service and the command line is English. Notifications are the exception: their texts are
+  in `crates/notify/messages.json`, in every language of the app. The desktop app is translated
   with i18next: one JSON file per language in `apps/desktop/src/i18n/locales`. Never put visible text in
   a component, and update every language together. Tests check for missing texts.
 - No `unwrap`, `expect` or `panic` outside tests. No `any`. Recoverable errors have their own type.

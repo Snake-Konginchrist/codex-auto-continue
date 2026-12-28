@@ -37,7 +37,14 @@
     "unpause": "重新監看",
     "watchAll": "全部監看",
     "nextCheck": "下次檢查 {{time}}",
-    "checking": "正在檢查"
+    "checking": "正在檢查",
+    "options": "選項",
+    "priority": "優先順序",
+    "priorities": {
+      "high": "高",
+      "normal": "一般",
+      "low": "低"
+    }
   },
   "state": {
     "watching": "監看中",
@@ -103,7 +110,32 @@
     "maxAttempts": "放棄前的嘗試次數",
     "codexPath": "Codex 執行檔",
     "codexPathHint": "留空則自動尋找。",
-    "language": "語言"
+    "language": "語言",
+    "general": "一般",
+    "recovery": "恢復",
+    "windows": "額度視窗",
+    "notifications": "通知",
+    "activeHours": "只在指定時間恢復",
+    "activeHoursHint": "其他時間會一直等待，你手動恢復的除外。",
+    "activeFrom": "開始時間",
+    "activeTo": "結束時間",
+    "reserve": "為自己保留的額度（%）",
+    "reserveHint": "剩餘額度低於此比例時，不再恢復新的工作階段。0 表示不保留。",
+    "keepAwake": "防止電腦睡眠",
+    "keepAwakeHint": "僅在有工作階段等待或執行時生效，螢幕仍會正常關閉。",
+    "keepWindows": "保持額度視窗",
+    "keepWindowsHint": "視窗從第一次使用時才開始計時。開啟後會自動傳送一則極短的訊息，讓它提前開始，會消耗少量額度。",
+    "keepSession": "傳送到",
+    "keepSessionHint": "臨時對話不會留下記錄。請不要選擇正在使用的對話。",
+    "keepSessionTemporary": "臨時對話",
+    "notifyDesktop": "系統通知",
+    "notifyDesktopHint": "工作階段執行完畢、需要你處理或無法恢復時提醒。",
+    "pushUrl": "推播網址",
+    "pushUrlHint": "貼上 Bark、Telegram、Slack、Discord 等提供的網址。不會傳送對話內容。",
+    "test": "測試通知",
+    "testHint": "依上面的設定傳送。",
+    "testSend": "傳送",
+    "testSent": "已傳送。"
   },
   "update": {
     "available": "新版本 {{version}} 可用",
@@ -115,7 +147,8 @@
     "checkHint": "應用程式會自動檢查更新。",
     "checking": "正在檢查…",
     "latest": "已是最新版本。",
-    "failed": "更新失敗：{{error}}"
+    "failed": "更新失敗：{{error}}",
+    "openToInstall": "開啟應用程式即可安裝。"
   },
   "tray": {
     "open": "開啟 Codex Auto Continue",
@@ -123,5 +156,15 @@
   },
   "common": {
     "dismiss": "關閉"
+  },
+  "hold": {
+    "outside_hours": "等待允許恢復的時間",
+    "quota_reserve": "正在保留額度"
+  },
+  "stats": {
+    "period": "最近 30 天",
+    "recovered": "恢復成功",
+    "unresolved": "未能恢復",
+    "mostCommon": "最常見的原因"
   }
 }

@@ -33,7 +33,7 @@ async fn detects_quota_and_server_failures_from_structured_codes() {
     let outcome = lab.inspect(&id).await.last_turn.unwrap().outcome;
     assert_eq!(outcome, TurnOutcome::Failed(FailureCategory::ServerError));
 
-    let sessions = lab.client.list_sessions(10).await.unwrap();
+    let sessions = lab.client.list_sessions().await.unwrap();
     assert!(sessions.iter().any(|session| session.id.as_str() == id));
 }
 
@@ -136,4 +136,30 @@ async fn withdrawing_restores_the_goal_and_empties_the_queue() {
         assert_eq!(lab.inspect(&id).await.goal.unwrap().status, GoalStatus::UsageLimited);
         assert_eq!(lab.model.request_count(), before);
     }
+}
+
+#[tokio::test]
+async fn ephemeral_message_uses_the_model_but_leaves_no_session() {
+    let lab = lab!();
+    lab.model.behave(Behavior::Answer);
+    let before = lab.model.request_count();
+    lab.client.send_ephemeral("KEEP-MARKER").await.unwrap();
+    assert!(lab.model.saw_text(before, "KEEP-MARKER"));
+    assert!(lab.client.list_sessions().await.unwrap().is_empty());
+
+    lab.model.behave(Behavior::UsageLimit);
+    assert!(lab.client.send_ephemeral("KEEP-MARKER").await.is_err());
+    lab.client.shutdown().await;
+}
+
+#[tokio::test]
+async fn lists_every_session_across_pages() {
+    let lab = lab!();
+    lab.model.behave(Behavior::Answer);
+    let mut host = lab.host().await;
+    for _ in 0..105 {
+        host.new_session(&lab.workspace).await;
+    }
+    assert_eq!(lab.client.list_sessions().await.unwrap().len(), 105);
+    lab.client.shutdown().await;
 }

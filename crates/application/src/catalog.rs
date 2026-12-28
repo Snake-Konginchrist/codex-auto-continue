@@ -1,6 +1,6 @@
-//! 会话目录：缓存最近会话的状态，避免每次扫描都重新读取全部历史。
+//! 会话目录：缓存全部会话的状态，避免每次扫描都重新读取全部历史。
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use cac_domain::{SessionId, SessionSnapshot, SessionSummary};
 use chrono::{DateTime, TimeDelta, Utc};
@@ -30,16 +30,17 @@ impl Catalog {
         self.snapshots.insert(snapshot.summary.id.clone(), snapshot);
     }
 
-    /// 更新已在目录中的会话。不在扫描范围内的会话不加入，否则会被当作有效缓存。
+    /// 更新已在目录中的会话。列表中没有的会话不加入，否则会被当作有效缓存。
     pub fn refresh(&mut self, snapshot: &SessionSnapshot) {
         if let Some(known) = self.snapshots.get_mut(&snapshot.summary.id) {
             known.clone_from(snapshot);
         }
     }
 
-    /// 以最新的列表为准，移除已不在扫描范围内的会话。
+    /// 以最新的列表为准，移除已删除或归档的会话。
     pub fn retain(&mut self, order: Vec<SessionId>) {
-        self.snapshots.retain(|id, _| order.contains(id));
+        let listed: HashSet<&SessionId> = order.iter().collect();
+        self.snapshots.retain(|id, _| listed.contains(id));
         self.order = order;
     }
 

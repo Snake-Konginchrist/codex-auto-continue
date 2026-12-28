@@ -8,6 +8,8 @@ import { SessionsPage } from "./features/sessions/SessionsPage";
 import { SettingsPage } from "./features/settings/SettingsPage";
 import { UpdateBanner } from "./features/update/UpdateBanner";
 import { useUpdateCheck } from "./features/update/use-update-check";
+import { useUpdateNotice } from "./features/update/use-update-notice";
+import { useServiceLanguage } from "./i18n/use-service-language";
 import { useTrayLabels } from "./i18n/use-tray-labels";
 import { useService } from "./stores/service";
 
@@ -29,7 +31,9 @@ export function App() {
   const connected = useService((state) => state.status !== null && !state.connectionError);
   useServiceSync();
   useTrayLabels();
+  useServiceLanguage();
   useUpdateCheck();
+  useUpdateNotice();
 
   return (
     <div className="flex h-full">

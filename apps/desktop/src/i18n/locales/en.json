@@ -37,7 +37,14 @@
     "unpause": "Watch again",
     "watchAll": "Watch all",
     "nextCheck": "next check in {{time}}",
-    "checking": "checking now"
+    "checking": "checking now",
+    "options": "Options",
+    "priority": "Priority",
+    "priorities": {
+      "high": "High",
+      "normal": "Normal",
+      "low": "Low"
+    }
   },
   "state": {
     "watching": "Watching",
@@ -104,7 +111,32 @@
     "maxAttempts": "Attempts before asking you",
     "codexPath": "Codex executable",
     "codexPathHint": "Leave empty to find it automatically.",
-    "language": "Language"
+    "language": "Language",
+    "general": "General",
+    "recovery": "Recovery",
+    "windows": "Usage windows",
+    "notifications": "Notifications",
+    "activeHours": "Only resume at certain times",
+    "activeHoursHint": "Outside these hours sessions wait, unless you resume them yourself.",
+    "activeFrom": "From",
+    "activeTo": "Until",
+    "reserve": "Usage to keep for yourself (%)",
+    "reserveHint": "No new session is resumed when less than this remains. 0 turns it off.",
+    "keepAwake": "Keep the computer awake",
+    "keepAwakeHint": "Only while sessions are waiting or running. The screen can still turn off.",
+    "keepWindows": "Keep usage windows running",
+    "keepWindowsHint": "A window only starts counting on first use. This sends a very short message to start it early, which uses a little of your allowance.",
+    "keepSession": "Send it to",
+    "keepSessionHint": "A temporary conversation leaves no trace. Do not choose one you are working in.",
+    "keepSessionTemporary": "Temporary conversation",
+    "notifyDesktop": "System notifications",
+    "notifyDesktopHint": "When a session finishes, needs you, or could not be resumed.",
+    "pushUrl": "Push address",
+    "pushUrlHint": "Paste the address from Bark, Telegram, Slack, Discord and others. Conversation content is never sent.",
+    "test": "Test notification",
+    "testHint": "Uses the options above.",
+    "testSend": "Send",
+    "testSent": "Sent."
   },
   "update": {
     "available": "Version {{version}} is available",
@@ -116,7 +148,8 @@
     "checkHint": "Updates are looked for automatically.",
     "checking": "Checking…",
     "latest": "You have the latest version.",
-    "failed": "Update failed: {{error}}"
+    "failed": "Update failed: {{error}}",
+    "openToInstall": "Open the app to install it."
   },
   "tray": {
     "open": "Open Codex Auto Continue",
@@ -124,5 +157,15 @@
   },
   "common": {
     "dismiss": "Dismiss"
+  },
+  "hold": {
+    "outside_hours": "Waiting for the allowed hours",
+    "quota_reserve": "Keeping the reserved usage"
+  },
+  "stats": {
+    "period": "Last 30 days",
+    "recovered": "Recovered",
+    "unresolved": "Not recovered",
+    "mostCommon": "Most common cause"
   }
 }

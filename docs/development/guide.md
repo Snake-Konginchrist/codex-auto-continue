@@ -39,15 +39,20 @@ unused Rust dependencies with `cargo machete`.
 | ------------------------------ | -------------------------------------------------------------- |
 | Next to the code               | Small pure functions                                           |
 | `crates/recovery/tests`        | Recovery policy                                                |
+| `crates/notify/src`            | Push formats, with a local server                              |
 | `crates/application/tests`     | The engine, with a fake client and a clock that the test moves |
 | `tests/tests/recovery.rs`      | Real Codex processes with a mock model server                  |
 | `apps/daemon/tests/service.rs` | The whole service, including a restart in the middle of a goal |
 
 The last two need Codex. Without it they are skipped, unless `REQUIRE_CODEX=1` is set. They take about
-15 seconds, use a temporary `CODEX_HOME` and cost no allowance.
+30 seconds, use a temporary `CODEX_HOME` and cost no allowance.
 
 CI installs the latest Codex on every run, so it can start to fail without a change in this repository.
 The log shows which version was used.
+
+GitHub is short of macOS machines and cancels a job that has waited about 15 minutes, which makes the run
+fail. `rerun-lost-jobs.yml` starts such jobs again after 10 minutes, up to 6 times. It does nothing if any job
+really failed, so an error is never hidden.
 
 ## Translations
 
@@ -57,12 +62,15 @@ find missing texts, plural forms and placeholders.
 
 To add a language, copy `en.json`, translate it, and register it in `languages.ts` and `index.ts` next to it.
 
+Notifications are shown by the service, so their texts are in `crates/notify/messages.json`. Add the language
+there as well.
+
 Only English and Simplified Chinese are maintained by the project itself. The other languages were
 translated with AI and have not been checked by native speakers, so corrections are welcome.
 
 ## Files at run time
 
-The service keeps its settings, database, log and socket in one folder:
+The service keeps its settings (`config.toml`), database, log and socket in one folder:
 
 - macOS: `~/Library/Application Support/codex-auto-continue`
 - Linux: `~/.local/share/codex-auto-continue`
@@ -73,9 +81,11 @@ Set `RUST_LOG=debug` for a more detailed `daemon.log`.
 ## Release
 
 1. Update the version in `Cargo.toml`, and add a section with the version and date to both changelogs.
-2. Push a tag such as `v0.1.0`. The release workflow checks that the versions match, runs all of CI, and
-   builds the installers. If every system succeeds, it creates one draft with the notes from the changelog.
-3. Test the installers, then publish the draft.
+2. Push to `main` and wait until CI has passed.
+3. Push a tag such as `v0.2.0` for the same commit. The release workflow stops if the versions do not match or
+   if CI has not passed for that commit. It then builds the installers, both macOS versions on one machine. If
+   every system succeeds, it creates one draft with the notes from the changelog.
+4. Test the installers, then publish the draft.
 
 To run the workflow again for the same tag, delete its draft first. Starting the workflow by hand from a
 branch builds the installers without creating a release.

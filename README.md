@@ -24,7 +24,14 @@ Codex in ChatGPT Desktop, and it can put a stopped `/goal` back into its autonom
   terminal. It needs no accessibility permission and never types into a window.
 - **Restores native goals.** A goal stopped by an error becomes active again and keeps running turn
   after turn, across several usage windows if it has to.
-- **Handles many sessions**, with priorities and a limit on how many run at once.
+- **Handles many sessions.** It lists every Codex session on the computer. You can set priorities, a
+  message for each session, and a limit on how many run at once.
+- **Respects your plans.** Resume only during certain hours, and keep a share of the allowance for yourself.
+- **Tells you the result** with a system notification or a
+  [push to your phone](docs/guides/notifications.md).
+- **Keeps usage windows running**, if you turn it on. A window starts with its first use, so a very short
+  message starts the next one as soon as the last one ends, and the limit resets earlier when you need it.
+- **Keeps the computer awake** while sessions wait or run, if you turn it on.
 
 It leaves a session alone when you stopped it yourself, when a goal is paused or complete, or when
 the cause is a spend limit, a sign-in problem, a policy block or a conversation that is too long.
@@ -76,7 +83,11 @@ Turn on **Start at login** in Settings to keep it running after a restart. **Wat
 session** covers the last 7 days and is off by default, because resuming uses your Codex allowance.
 
 The app is available in English, Simplified and Traditional Chinese, Japanese, Korean, German, French and
-Spanish. It follows your system, and you can change the language in Settings.
+Spanish. It follows your system. The language is the first option in Settings.
+
+Other options are off until you choose them: the hours in which sessions may be resumed, the share of the
+allowance to keep, usage windows, keeping the computer awake and the push address. **Resume now** ignores the
+hours and the reserve, because you asked for it.
 
 ## Use the command line
 
@@ -90,20 +101,27 @@ codex-auto-continue watch 01a2b89f-2411-73b1
 codex-auto-continue status
 ```
 
-| Command                                    | Purpose                                         |
-| ------------------------------------------ | ----------------------------------------------- |
-| `start`, `stop`                            | Control the background service                  |
-| `status`                                   | Codex version, usage windows and reset times    |
-| `sessions`, `tasks`                        | List recent sessions, or the ones being watched |
-| `watch`, `unwatch`, `pause`, `unpause`     | Choose what is resumed                          |
-| `recover <id>`                             | Check now instead of waiting                    |
-| `set <id> --message <text> --priority <n>` | Options for one session                         |
-| `log`                                      | What happened, and when                         |
-| `config [key value]`                       | Show or change settings                         |
-| `autostart enable`                         | Run at login                                    |
+| Command                                    | Purpose                                      |
+| ------------------------------------------ | -------------------------------------------- |
+| `start`, `stop`                            | Control the background service               |
+| `status`                                   | Codex version, usage windows and reset times |
+| `sessions`, `tasks`                        | List all sessions, or the ones being watched |
+| `watch`, `unwatch`, `pause`, `unpause`     | Choose what is resumed                       |
+| `recover <id>`                             | Check now instead of waiting                 |
+| `set <id> --message <text> --priority <n>` | Options for one session                      |
+| `log`                                      | What happened, and when                      |
+| `stats`                                    | Results of the last 30 days                  |
+| `test-notification`                        | Check the notification settings              |
+| `config [key value]`                       | Show or change settings                      |
+| `autostart enable`                         | Run at login                                 |
 
 Session IDs can be shortened as long as they stay unique. Add `--json` for output that scripts can
-read.
+read. Every setting of the app can be changed here too:
+
+```bash
+codex-auto-continue config active_hours 22:00-08:00
+codex-auto-continue config reserve_percent 20
+```
 
 ## Goals and messages are different
 
@@ -125,17 +143,23 @@ The message is `继续` ("continue") by default. Change it with
   app still ask you there.
 - Codex reports "stopped by the user" and "Codex crashed" in the same way. Both are left alone,
   unless the background service itself was running the session.
+- Starting a usage window costs a small part of the allowance each time. By default it uses a temporary
+  conversation that leaves no trace in Codex; you can choose one of your own instead. It has not been tried
+  on an account with a 5-hour window yet.
+- Nothing happens while the computer sleeps. The option to keep it awake does not help when you close the
+  lid of a laptop.
 - Message queues are an experimental Codex interface and may change.
 
 ## Privacy
 
 Your sessions stay on your computer. There is no telemetry and no network port. The desktop app contacts
-GitHub to look for new versions. The local database
-holds session titles, folders and states, never message contents. Details are in the
-[security policy](SECURITY.md).
+GitHub to look for new versions. If you set a push address, results and project folder names go to the service
+you chose. The local database holds session titles, folders and states, never message contents. Details are
+in the [security policy](SECURITY.md).
 
 ## Documentation
 
+- [Notifications](docs/guides/notifications.md)
 - [Architecture](docs/architecture/overview.md)
 - [How recovery was researched and verified](docs/research/findings.md)
 - [Related projects](docs/research/related-projects.md)

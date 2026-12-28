@@ -8,6 +8,7 @@ members = [
     "crates/ipc",
     "crates/config",
     "crates/platform",
+    "crates/notify",
     "crates/adapters/codex",
     "apps/cli",
     "apps/daemon",
@@ -16,7 +17,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.1.0"
+version = "0.2.0"
 edition = "2024"
 rust-version = "1.90"
 license = "MIT"
@@ -29,6 +30,7 @@ cac-application = { path = "crates/application" }
 cac-storage = { path = "crates/storage" }
 cac-ipc = { path = "crates/ipc" }
 cac-config = { path = "crates/config" }
+cac-notify = { path = "crates/notify" }
 cac-platform = { path = "crates/platform" }
 cac-adapter-codex = { path = "crates/adapters/codex" }
 cac-integration-tests = { path = "tests" }

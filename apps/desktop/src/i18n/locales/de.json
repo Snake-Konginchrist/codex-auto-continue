@@ -37,7 +37,14 @@
     "unpause": "Wieder beobachten",
     "watchAll": "Alle beobachten",
     "nextCheck": "nächste Prüfung in {{time}}",
-    "checking": "wird geprüft"
+    "checking": "wird geprüft",
+    "options": "Optionen",
+    "priority": "Priorität",
+    "priorities": {
+      "high": "Hoch",
+      "normal": "Normal",
+      "low": "Niedrig"
+    }
   },
   "state": {
     "watching": "Beobachtet",
@@ -104,7 +111,32 @@
     "maxAttempts": "Versuche, bevor du gefragt wirst",
     "codexPath": "Codex-Programmdatei",
     "codexPathHint": "Leer lassen, um sie automatisch zu finden.",
-    "language": "Sprache"
+    "language": "Sprache",
+    "general": "Allgemein",
+    "recovery": "Fortsetzen",
+    "windows": "Nutzungsfenster",
+    "notifications": "Benachrichtigungen",
+    "activeHours": "Nur zu bestimmten Zeiten fortsetzen",
+    "activeHoursHint": "Außerhalb dieser Zeiten warten Sitzungen, außer du setzt sie selbst fort.",
+    "activeFrom": "Von",
+    "activeTo": "Bis",
+    "reserve": "Für dich reservierte Nutzung (%)",
+    "reserveHint": "Bleibt weniger übrig, wird keine neue Sitzung fortgesetzt. 0 schaltet dies aus.",
+    "keepAwake": "Computer wach halten",
+    "keepAwakeHint": "Nur solange Sitzungen warten oder laufen. Der Bildschirm darf sich ausschalten.",
+    "keepWindows": "Nutzungsfenster am Laufen halten",
+    "keepWindowsHint": "Ein Fenster beginnt erst mit der ersten Nutzung. Eine sehr kurze Nachricht startet es früher und verbraucht etwas Kontingent.",
+    "keepSession": "Senden an",
+    "keepSessionHint": "Eine temporäre Unterhaltung hinterlässt keine Spuren. Wähle keine, in der du arbeitest.",
+    "keepSessionTemporary": "Temporäre Unterhaltung",
+    "notifyDesktop": "Systembenachrichtigungen",
+    "notifyDesktopHint": "Wenn eine Sitzung fertig ist, dich braucht oder nicht fortgesetzt werden konnte.",
+    "pushUrl": "Push-Adresse",
+    "pushUrlHint": "Adresse von Bark, Telegram, Slack, Discord und anderen einfügen. Inhalte werden nie gesendet.",
+    "test": "Testbenachrichtigung",
+    "testHint": "Verwendet die Optionen oben.",
+    "testSend": "Senden",
+    "testSent": "Gesendet."
   },
   "update": {
     "available": "Version {{version}} ist verfügbar",
@@ -116,7 +148,8 @@
     "checkHint": "Nach Updates wird automatisch gesucht.",
     "checking": "Wird gesucht …",
     "latest": "Du hast die neueste Version.",
-    "failed": "Aktualisierung fehlgeschlagen: {{error}}"
+    "failed": "Aktualisierung fehlgeschlagen: {{error}}",
+    "openToInstall": "Zum Installieren die App öffnen."
   },
   "tray": {
     "open": "Codex Auto Continue öffnen",
@@ -124,5 +157,15 @@
   },
   "common": {
     "dismiss": "Schließen"
+  },
+  "hold": {
+    "outside_hours": "Wartet auf die erlaubte Zeit",
+    "quota_reserve": "Reservierte Nutzung bleibt frei"
+  },
+  "stats": {
+    "period": "Letzte 30 Tage",
+    "recovered": "Fortgesetzt",
+    "unresolved": "Nicht fortgesetzt",
+    "mostCommon": "Häufigste Ursache"
   }
 }

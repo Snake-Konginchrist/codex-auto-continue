@@ -29,6 +29,8 @@ pub enum CommandError {
     NoUpdate,
     #[error("the background service did not stop")]
     StopTimeout,
+    #[error("cannot show a notification: {0}")]
+    Notification(String),
     #[error("the operation was cancelled")]
     Cancelled,
 }
@@ -79,4 +81,11 @@ pub async fn set_tray_labels(
     quit: String,
 ) -> Result<(), CommandError> {
     Ok(menu.set_labels(&open, &quit)?)
+}
+
+#[tauri::command]
+pub async fn show_notification(title: String, body: String) -> Result<(), CommandError> {
+    tauri::async_runtime::spawn_blocking(move || cac_platform::show_notification(&title, &body))
+        .await?
+        .map_err(CommandError::Notification)
 }

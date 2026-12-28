@@ -3,15 +3,20 @@
 use std::sync::Arc;
 
 use cac_domain::{
-    AgentClient, AgentError, Clock, EventKind, SessionId, SessionOverview, SessionSnapshot,
-    Settings, Task, TaskEvent, TaskRepository, UsageSnapshot,
+    AgentClient, AgentError, Clock, EventKind, Hold, Notice, NoticeKind, Notifier, RecoveryStats,
+    SessionId, SessionOverview, SessionSnapshot, Settings, Task, TaskEvent, TaskRepository,
+    UsageSnapshot, WakeLock,
 };
-use cac_recovery::{Assessment, assess};
+use cac_recovery::{Assessment, assess, hold_reason};
 use chrono::{DateTime, TimeDelta, Utc};
 use tokio::sync::{Mutex, Notify, RwLock};
 
 use crate::catalog::Catalog;
 use crate::error::EngineError;
+use crate::keeper::Keeper;
+
+/// 恢复统计覆盖的天数。
+const STATS_DAYS: i64 = 30;
 
 /// 引擎的运行状态，供界面展示。
 #[derive(Debug, Clone, Default)]
@@ -21,6 +26,17 @@ pub struct EngineStatus {
     /// 最近一次与 Codex 通信失败的原因，恢复正常后清空。
     pub last_error: Option<String>,
     pub last_scan_at: Option<DateTime<Utc>>,
+    /// 按用户的设置暂缓自动恢复的原因。
+    pub hold: Option<Hold>,
+}
+
+/// 引擎所依赖的外部能力。
+pub struct Ports {
+    pub client: Arc<dyn AgentClient>,
+    pub repository: Arc<dyn TaskRepository>,
+    pub clock: Arc<dyn Clock>,
+    pub notifier: Arc<dyn Notifier>,
+    pub wake_lock: Arc<dyn WakeLock>,
 }
 
 /// 恢复引擎。
@@ -34,6 +50,11 @@ pub struct Engine {
     pub(crate) clock: Arc<dyn Clock>,
     pub(crate) catalog: RwLock<Catalog>,
     pub(crate) wake: Notify,
+    pub(crate) keeper: Mutex<Keeper>,
+    /// 上次扫描时的账号标记；外层为空表示还没有扫描过。
+    pub(crate) account: Mutex<Option<Option<u64>>>,
+    notifier: Arc<dyn Notifier>,
+    wake_lock: Arc<dyn WakeLock>,
     settings: RwLock<Settings>,
     status: RwLock<EngineStatus>,
     /// 保证“读取、比较、写入”三步不被其他写入打断。
@@ -41,18 +62,17 @@ pub struct Engine {
 }
 
 impl Engine {
-    pub fn new(
-        client: Arc<dyn AgentClient>,
-        repository: Arc<dyn TaskRepository>,
-        clock: Arc<dyn Clock>,
-        settings: Settings,
-    ) -> Self {
+    pub fn new(ports: Ports, settings: Settings) -> Self {
         Self {
-            client,
-            repository,
-            clock,
+            client: ports.client,
+            repository: ports.repository,
+            clock: ports.clock,
+            notifier: ports.notifier,
+            wake_lock: ports.wake_lock,
             catalog: RwLock::default(),
             wake: Notify::new(),
+            keeper: Mutex::default(),
+            account: Mutex::default(),
             settings: RwLock::new(settings),
             status: RwLock::default(),
             write_gate: Mutex::default(),
@@ -83,7 +103,13 @@ impl Engine {
         Ok(self.repository.recent_events(limit).await?)
     }
 
-    /// 最近的会话及其中断情况。
+    /// 最近一段时间的恢复统计。
+    pub async fn stats(&self) -> Result<RecoveryStats, EngineError> {
+        let events = self.repository.recent_events(u32::MAX).await?;
+        Ok(RecoveryStats::from_events(&events, self.clock.now() - TimeDelta::days(STATS_DAYS)))
+    }
+
+    /// 全部会话及其中断情况。
     pub async fn sessions(&self) -> Result<Vec<SessionOverview>, EngineError> {
         let watched: Vec<SessionId> =
             self.repository.list().await?.into_iter().map(|task| task.session_id).collect();
@@ -104,6 +130,7 @@ impl Engine {
 
     /// 停止所有由本进程承载的执行。
     pub async fn shutdown(&self) {
+        self.wake_lock.set(false);
         self.client.shutdown().await;
     }
 
@@ -122,7 +149,21 @@ impl Engine {
                 tracing::warn!(session = %task.session_id, %error, "检查任务失败");
             }
         }
-        self.dispatch().await
+        let hold = self.update_hold().await;
+        self.keep_windows_open(hold).await;
+        self.dispatch(hold).await?;
+        self.update_wake_lock().await
+    }
+
+    /// 仅在有事可等时阻止睡眠：正在执行，或等待额度与重试。
+    async fn update_wake_lock(&self) -> Result<(), EngineError> {
+        let settings = self.settings().await;
+        let busy = |task: &Task| task.state.is_in_flight() || task.state.is_waiting();
+        let active = settings.enabled
+            && settings.keep_awake
+            && self.repository.list().await?.iter().any(busy);
+        self.wake_lock.set(active);
+        Ok(())
     }
 
     /// 写回任务。若任务在处理期间被用户修改或删除，则放弃写入并返回 `false`。
@@ -176,6 +217,7 @@ impl Engine {
         let now = self.clock.now();
         if let Some(usage) = &self.status.read().await.usage
             && now - usage.fetched_at < max_age
+            && !usage.is_outdated(now)
         {
             return Ok(usage.clone());
         }
@@ -189,9 +231,26 @@ impl Engine {
         Ok(usage)
     }
 
-    /// 记录一条用户可见的日志。日志写入失败不应影响恢复流程。
+    pub(crate) async fn forget_usage(&self) {
+        self.status.write().await.usage = None;
+    }
+
+    /// 重新判断是否需要暂缓恢复，并公布给界面。
+    pub(crate) async fn update_hold(&self) -> Option<Hold> {
+        let settings = self.settings().await;
+        let mut status = self.status.write().await;
+        status.hold = hold_reason(&settings, self.clock.local_time(), status.usage.as_ref());
+        status.hold
+    }
+
+    /// 记录一条用户可见的日志，并在得出最终结果时通知用户。日志写入失败不应影响恢复流程。
     pub(crate) async fn log(&self, id: &SessionId, kind: EventKind) {
         tracing::info!(session = %id, "{kind}");
+        if let Some(notice) = NoticeKind::of(&kind)
+            && let Ok(Some(task)) = self.repository.find(id).await
+        {
+            self.notifier.notify(&self.settings().await, Notice::new(notice, &task));
+        }
         let event = TaskEvent { session_id: id.clone(), kind, created_at: self.clock.now() };
         if let Err(error) = self.repository.append_event(&event).await {
             tracing::warn!(%error, "写入日志失败");

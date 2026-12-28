@@ -14,21 +14,22 @@
 
 ## 目录与职责
 
-| 路径                             | 职责                                     | 允许依赖              |
-| -------------------------------- | ---------------------------------------- | --------------------- |
-| `crates/domain`                  | 领域模型、任务状态机、端口，不做输入输出 | 无内部依赖            |
-| `crates/recovery`                | 纯策略：分类、选择方式、计算时间         | domain                |
-| `crates/application`             | 用例：监视、跟踪、派发、用户命令         | domain、recovery      |
-| `crates/storage`                 | SQLite 仓库                              | domain                |
-| `crates/config`                  | 配置文件                                 | domain                |
-| `crates/ipc`                     | 本地协议、服务端与客户端                 | domain                |
-| `crates/platform`                | 路径、程序查找、开机自启                 | 无内部依赖            |
-| `crates/adapters/codex`          | Codex app-server 协议                    | domain                |
-| `apps/daemon`                    | 组装全部模块，是唯一持有业务逻辑的进程   | 全部 crate            |
-| `apps/cli`                       | 命令行客户端                             | domain、ipc、platform |
-| `apps/desktop`                   | 桌面客户端                               | ipc、platform         |
-| `packages/shared`、`packages/ui` | 前端共享的类型、工具与组件               | 不得依赖 `apps`       |
-| `tests`                          | 使用真实 Codex 的集成测试                | adapter、domain       |
+| 路径                             | 职责                                         | 允许依赖              |
+| -------------------------------- | -------------------------------------------- | --------------------- |
+| `crates/domain`                  | 领域模型、任务状态机、端口，不做输入输出     | 无内部依赖            |
+| `crates/recovery`                | 纯策略：分类、选择方式、计算时间             | domain                |
+| `crates/application`             | 用例：监视、跟踪、派发、用户命令             | domain、recovery      |
+| `crates/storage`                 | SQLite 仓库                                  | domain                |
+| `crates/config`                  | 配置文件                                     | domain                |
+| `crates/ipc`                     | 本地协议、服务端与客户端                     | domain                |
+| `crates/platform`                | 路径、程序查找、开机自启、系统通知、防止睡眠 | 无内部依赖            |
+| `crates/notify`                  | 系统通知与推送                               | domain、platform      |
+| `crates/adapters/codex`          | Codex app-server 协议                        | domain                |
+| `apps/daemon`                    | 组装全部模块，是唯一持有业务逻辑的进程       | 全部 crate            |
+| `apps/cli`                       | 命令行客户端                                 | domain、ipc、platform |
+| `apps/desktop`                   | 桌面客户端                                   | ipc、platform         |
+| `packages/shared`、`packages/ui` | 前端共享的类型、工具与组件                   | 不得依赖 `apps`       |
+| `tests`                          | 使用真实 Codex 的集成测试                    | adapter、domain       |
 
 ## 设计原则
 
@@ -39,6 +40,8 @@
 5. 不在业务逻辑中写死路径、客户端版本、额度周期或续跑消息。
 6. 不为尚不存在的功能创建空 crate 或抽象。
 7. 桌面端只能通过 `apps/desktop/src/api` 使用 Tauri。
+8. 每项功能都必须同时支持 macOS、Windows 和 Linux，没有试用过的部分要在兼容性文档中如实说明。
+9. 推送格式以各服务的官方文档为准，并在 `docs/guides/notifications.zh-CN.md` 中附上链接。没有官方文档的服务不要添加。
 
 ## 不得意外改变的行为
 
@@ -47,14 +50,14 @@
 - 以 `ordinaryUsageAllowed` 为准；有该字段时，不得根据百分比或重置时间推断额度已恢复。
 - 在代码、日志和界面中始终区分“恢复原生目标”与“发送消息”。
 - 恢复前必须重新读取会话，若已有新的进展则放弃。
-- 绝不记录对话内容。
+- 绝不记录对话内容，也绝不把会话标题或内容发送给推送服务。
 
 ## 代码规范
 
 - **每个手写源文件不超过 300 行**，包括空行和注释，建议 100 至 200 行。按职责拆分，不得靠压缩代码规避，由
   `pnpm check:lines` 检查。
 - **注释使用简体中文，命名使用英文。** 每个模块和公开接口都要有文档注释，说明设计原因、边界条件和并发约定，不要逐行翻译代码。
-- 后台服务与命令行的输出使用英文。桌面端使用 i18next，每种语言对应
+- 后台服务与命令行的输出使用英文。通知是例外，其文案位于 `crates/notify/messages.json`，包含应用支持的全部语言。桌面端使用 i18next，每种语言对应
   `apps/desktop/src/i18n/locales` 中的一个 JSON 文件。不要在组件中直接书写界面文字，修改时必须同时更新所有语言，测试会检查遗漏。
 - 测试以外禁止使用 `unwrap`、`expect` 和 `panic`，前端禁止使用 `any`，可恢复的错误要有明确的类型。
 

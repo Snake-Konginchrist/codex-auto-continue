@@ -28,6 +28,9 @@ pub struct Task {
     /// 触发本次恢复的那一轮执行。恢复前会再次核对，避免与用户的手动操作冲突。
     pub failed_turn_id: Option<String>,
     pub receipt: Option<ResumeReceipt>,
+    /// 由用户手动要求恢复，不受时间段与额度保留的限制。旧版数据中没有该字段。
+    #[serde(default)]
+    pub manual: bool,
     /// 单独设置的续跑消息，为空时使用全局设置。
     pub message: Option<String>,
     /// 数值越大越优先恢复。
@@ -54,6 +57,7 @@ impl Task {
             next_check_at: None,
             failed_turn_id: None,
             receipt: None,
+            manual: false,
             message: None,
             priority: 0,
             last_error: None,
@@ -89,6 +93,7 @@ impl Task {
     ) -> Result<(), DomainError> {
         self.transition(TaskState::Resuming, now)?;
         self.attempts += 1;
+        self.manual = false;
         self.next_check_at = None;
         self.receipt = Some(receipt);
         Ok(())
@@ -114,6 +119,7 @@ impl Task {
         self.next_check_at = None;
         self.failed_turn_id = None;
         self.receipt = None;
+        self.manual = false;
         self.last_error = None;
         Ok(())
     }

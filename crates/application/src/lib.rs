@@ -6,16 +6,18 @@
 //! 2. [`tracker`]：跟踪已发出的恢复请求，得出成功或失败的结论。
 //! 3. [`dispatcher`]：条件满足后发起恢复。
 
+mod account;
 mod catalog;
 mod commands;
 mod dispatcher;
 mod engine;
 mod error;
+mod keeper;
 mod monitor;
 mod scheduler;
 mod tracker;
 
 pub use commands::TaskOptions;
-pub use engine::{Engine, EngineStatus};
+pub use engine::{Engine, EngineStatus, Ports};
 pub use error::EngineError;
 pub use scheduler::run;

@@ -83,8 +83,15 @@ let settings: Settings = {
   backoff_base_secs: 30,
   backoff_max_secs: 1800,
   handoff_timeout_secs: 180,
-  discovery_limit: 100,
   codex_path: null,
+  active_hours: null,
+  reserve_percent: 0,
+  keep_windows_open: false,
+  keep_windows_session: null,
+  keep_awake: false,
+  notify_desktop: true,
+  push_url: null,
+  language: "en",
 };
 
 const events: TaskEvent[] = [
@@ -121,6 +128,7 @@ function status() {
     },
     last_error: null,
     last_scan_at: minutes(0),
+    hold: null,
   };
 }
 
@@ -141,6 +149,22 @@ function respond(request: ServiceRequest): unknown {
       return tasks;
     case "events":
       return events;
+    case "stats":
+      return {
+        recovered: 14,
+        unresolved: 1,
+        interruptions: [
+          { category: "quota_exhausted", count: 12 },
+          { category: "network", count: 4 },
+        ],
+      };
+    case "test_notification":
+      return null;
+    case "configure": {
+      const { session_id, patch } = request.params;
+      tasks = tasks.map((item) => (item.session_id === session_id ? { ...item, ...patch } : item));
+      return null;
+    }
     case "get_settings":
       return settings;
     case "save_settings":
@@ -171,6 +195,7 @@ export const demoBackend: Backend = {
   getAutostart: () => Promise.resolve(false),
   setAutostart: () => Promise.resolve(),
   setTrayLabels: () => Promise.resolve(),
+  showNotification: () => Promise.resolve(),
   getAppVersion: () => Promise.resolve("0.1.0"),
   checkUpdate: () => Promise.resolve("0.2.0"),
   installUpdate: () => Promise.reject(new Error("not available in the demo")),

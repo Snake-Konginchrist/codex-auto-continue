@@ -5,19 +5,22 @@
 mod handler;
 mod logging;
 mod signals;
+mod wake_lock;
 
 use std::process::ExitCode;
 use std::sync::{Arc, PoisonError, RwLock};
 
 use cac_adapter_codex::{CodexClient, CodexCommand};
-use cac_application::Engine;
+use cac_application::{Engine, Ports};
 use cac_domain::SystemClock;
 use cac_ipc::Server;
+use cac_notify::NotificationCenter;
 use cac_platform::{AppPaths, SingleInstance, find_codex};
 use cac_storage::SqliteRepository;
 use tokio::sync::watch;
 
 use crate::handler::Handler;
+use crate::wake_lock::SystemWakeLock;
 
 type BoxError = Box<dyn std::error::Error>;
 
@@ -52,18 +55,26 @@ async fn run() -> Result<(), BoxError> {
         }
     };
 
-    let engine = Arc::new(Engine::new(
-        Arc::new(CodexClient::new(locate)),
-        Arc::new(SqliteRepository::open(&paths.database()).await?),
-        Arc::new(SystemClock),
-        settings,
-    ));
+    let notifications = Arc::new(NotificationCenter::new()?);
+    let ports = Ports {
+        client: Arc::new(CodexClient::new(locate)),
+        repository: Arc::new(SqliteRepository::open(&paths.database()).await?),
+        clock: Arc::new(SystemClock),
+        notifier: Arc::clone(&notifications) as _,
+        wake_lock: Arc::new(SystemWakeLock::default()),
+    };
+    let engine = Arc::new(Engine::new(ports, settings));
 
     let (stop, stopped) = watch::channel(false);
     let stop = Arc::new(stop);
     let server = Server::bind(&paths.ipc_endpoint())?;
-    let handler =
-        Handler::new(Arc::clone(&engine), paths.config_file(), codex_path, Arc::clone(&stop));
+    let handler = Handler {
+        engine: Arc::clone(&engine),
+        notifications,
+        config_file: paths.config_file(),
+        codex_path,
+        stop: Arc::clone(&stop),
+    };
     let ipc = tokio::spawn(server.run(Arc::new(handler)));
     let scheduler = tokio::spawn(cac_application::run(Arc::clone(&engine), stopped.clone()));
     tracing::info!(version = env!("CARGO_PKG_VERSION"), "后台服务已启动");

@@ -3,7 +3,7 @@
  *
  * 用法：node scripts/collect-release.mjs <产物目录> <输出目录>
  *
- * 产物目录下每个子目录对应一个平台。除安装包外，还会生成校验和，以及应用检查更新时读取的
+ * 产物目录下每个子目录对应一次打包任务，其中保留 `target` 之下的目录结构。除安装包外，还会生成校验和，以及应用检查更新时读取的
  * latest.json。缺少任何一个平台都会报错：不完整的 latest.json 会使该平台的用户收不到更新。
  */
 import { createHash } from "node:crypto";
@@ -17,34 +17,44 @@ import { readNotes, readVersion, REPOSITORY } from "./changelog.mjs";
  * 两种 macOS 更新包原本同名，因此统一重新命名。
  */
 const ASSETS = [
-  { from: "macos-arm64/dmg", ext: ".dmg", suffix: "aarch64.dmg" },
-  { from: "macos-x64/dmg", ext: ".dmg", suffix: "x64.dmg" },
+  { from: "macos/aarch64-apple-darwin/release/bundle/dmg", ext: ".dmg", suffix: "aarch64.dmg" },
+  { from: "macos/x86_64-apple-darwin/release/bundle/dmg", ext: ".dmg", suffix: "x64.dmg" },
   {
-    from: "macos-arm64/macos",
+    from: "macos/aarch64-apple-darwin/release/bundle/macos",
     ext: ".app.tar.gz",
     suffix: "aarch64.app.tar.gz",
     platform: "darwin-aarch64",
   },
   {
-    from: "macos-x64/macos",
+    from: "macos/x86_64-apple-darwin/release/bundle/macos",
     ext: ".app.tar.gz",
     suffix: "x64.app.tar.gz",
     platform: "darwin-x86_64",
   },
   {
-    from: "windows-x64/nsis",
+    from: "windows-x64/x86_64-pc-windows-msvc/release/bundle/nsis",
     ext: "-setup.exe",
     suffix: "x64-setup.exe",
     platform: "windows-x86_64",
   },
   {
-    from: "linux-x64/appimage",
+    from: "linux-x64/x86_64-unknown-linux-gnu/release/bundle/appimage",
     ext: ".AppImage",
     suffix: "amd64.AppImage",
     platform: "linux-x86_64",
   },
-  { from: "linux-x64/deb", ext: ".deb", suffix: "amd64.deb", platform: "linux-x86_64-deb" },
-  { from: "linux-x64/rpm", ext: ".rpm", suffix: "x86_64.rpm", platform: "linux-x86_64-rpm" },
+  {
+    from: "linux-x64/x86_64-unknown-linux-gnu/release/bundle/deb",
+    ext: ".deb",
+    suffix: "amd64.deb",
+    platform: "linux-x86_64-deb",
+  },
+  {
+    from: "linux-x64/x86_64-unknown-linux-gnu/release/bundle/rpm",
+    ext: ".rpm",
+    suffix: "x86_64.rpm",
+    platform: "linux-x86_64-rpm",
+  },
 ];
 
 const [source, output] = process.argv.slice(2);

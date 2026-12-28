@@ -9,6 +9,7 @@ export const tauriBackend: Backend = {
   getAutostart: () => invoke("get_autostart"),
   setAutostart: (enabled) => invoke("set_autostart", { enabled }),
   setTrayLabels: ({ open, quit }) => invoke("set_tray_labels", { open, quit }),
+  showNotification: (title, body) => invoke("show_notification", { title, body }),
   getAppVersion: () => getVersion(),
   checkUpdate: async () =>
     (await invoke<{ version: string } | null>("check_update"))?.version ?? null,

@@ -21,6 +21,11 @@ interface SidebarProps {
 export function Sidebar({ page, onNavigate }: SidebarProps) {
   const { t } = useTranslation();
   const status = useService((state) => state.status);
+  const recoveryState = !status?.enabled
+    ? t("service.recoveryOff")
+    : status.hold
+      ? t(`hold.${status.hold}`)
+      : t("service.recoveryOn");
   return (
     <aside className="flex w-60 shrink-0 flex-col gap-6 border-r border-border px-3 py-5">
       <UsagePanel usage={status?.usage ?? null} />
@@ -48,10 +53,10 @@ export function Sidebar({ page, onNavigate }: SidebarProps) {
               aria-hidden
               className={cn(
                 "size-1.5 rounded-full",
-                status.enabled ? "bg-primary" : "bg-muted-foreground/50",
+                status.enabled && !status.hold ? "bg-primary" : "bg-muted-foreground/50",
               )}
             />
-            {status.enabled ? t("service.recoveryOn") : t("service.recoveryOff")}
+            {recoveryState}
           </p>
           {status.codex_version && <p>Codex {status.codex_version}</p>}
         </div>

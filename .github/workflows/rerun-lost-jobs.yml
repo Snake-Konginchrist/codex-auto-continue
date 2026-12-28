@@ -1,0 +1,30 @@
+name: Rerun lost jobs
+
+# GitHub 的 macOS 机器不足时会取消还没有开始的任务，这里自动重新运行它们。
+on:
+  workflow_run:
+    workflows: [CI, Release]
+    types: [completed]
+
+permissions:
+  contents: read
+
+jobs:
+  rerun:
+    name: Rerun jobs that never got a machine
+    # 只由首次运行触发，之后的重试都在同一个任务中进行。
+    if: github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 26 }
+      - run: node scripts/rerun-lost-jobs.mjs "$RUN"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RUN: ${{ github.event.workflow_run.id }}

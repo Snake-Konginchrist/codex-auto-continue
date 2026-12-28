@@ -37,7 +37,14 @@
     "unpause": "다시 감시",
     "watchAll": "모두 감시",
     "nextCheck": "다음 확인까지 {{time}}",
-    "checking": "확인 중"
+    "checking": "확인 중",
+    "options": "옵션",
+    "priority": "우선순위",
+    "priorities": {
+      "high": "높음",
+      "normal": "보통",
+      "low": "낮음"
+    }
   },
   "state": {
     "watching": "감시 중",
@@ -103,7 +110,32 @@
     "maxAttempts": "중단하기 전 시도 횟수",
     "codexPath": "Codex 실행 파일",
     "codexPathHint": "비워 두면 자동으로 찾습니다.",
-    "language": "언어"
+    "language": "언어",
+    "general": "일반",
+    "recovery": "재개",
+    "windows": "사용량 기간",
+    "notifications": "알림",
+    "activeHours": "지정한 시간에만 재개",
+    "activeHoursHint": "그 외 시간에는 대기합니다. 직접 재개한 경우는 제외됩니다.",
+    "activeFrom": "시작",
+    "activeTo": "종료",
+    "reserve": "직접 쓸 사용량 남겨 두기(%)",
+    "reserveHint": "남은 사용량이 이 비율보다 적으면 새 세션을 재개하지 않습니다. 0이면 사용하지 않습니다.",
+    "keepAwake": "컴퓨터 잠자기 방지",
+    "keepAwakeHint": "대기 중이거나 실행 중인 세션이 있을 때만 적용됩니다. 화면은 평소처럼 꺼집니다.",
+    "keepWindows": "사용량 기간 유지",
+    "keepWindowsHint": "사용량 기간은 처음 사용할 때부터 계산됩니다. 아주 짧은 메시지를 자동으로 보내 미리 시작하며, 사용량을 조금 소모합니다.",
+    "keepSession": "보낼 대화",
+    "keepSessionHint": "임시 대화는 기록이 남지 않습니다. 작업 중인 대화는 선택하지 마세요.",
+    "keepSessionTemporary": "임시 대화",
+    "notifyDesktop": "시스템 알림",
+    "notifyDesktopHint": "세션이 끝나거나, 확인이 필요하거나, 재개하지 못했을 때 알립니다.",
+    "pushUrl": "푸시 주소",
+    "pushUrlHint": "Bark, Telegram, Slack, Discord 등에서 받은 주소를 붙여 넣으세요. 대화 내용은 보내지 않습니다.",
+    "test": "테스트 알림",
+    "testHint": "위 설정대로 보냅니다.",
+    "testSend": "보내기",
+    "testSent": "보냈습니다."
   },
   "update": {
     "available": "새 버전 {{version}} 사용 가능",
@@ -115,7 +147,8 @@
     "checkHint": "업데이트는 자동으로 확인합니다.",
     "checking": "확인하는 중…",
     "latest": "최신 버전입니다.",
-    "failed": "업데이트 실패: {{error}}"
+    "failed": "업데이트 실패: {{error}}",
+    "openToInstall": "앱을 열어 설치하세요."
   },
   "tray": {
     "open": "Codex Auto Continue 열기",
@@ -123,5 +156,15 @@
   },
   "common": {
     "dismiss": "닫기"
+  },
+  "hold": {
+    "outside_hours": "허용된 시간을 기다리는 중",
+    "quota_reserve": "사용량을 남겨 두는 중"
+  },
+  "stats": {
+    "period": "최근 30일",
+    "recovered": "재개 성공",
+    "unresolved": "재개 실패",
+    "mostCommon": "가장 흔한 원인"
   }
 }

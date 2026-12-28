@@ -15,6 +15,11 @@ import { type BackendError, toBackendError } from "../api/backend";
 
 const EVENT_LIMIT = 100;
 
+/** 内容没有变化时沿用原来的对象，避免每两秒重新渲染几百个会话。 */
+function keepIfSame<T>(current: T, next: T): T {
+  return JSON.stringify(current) === JSON.stringify(next) ? current : next;
+}
+
 interface ServiceState {
   status: ServiceStatus | null;
   sessions: SessionOverview[];
@@ -52,7 +57,14 @@ export const useService = create<ServiceState>()((set, get) => ({
         backend.call<TaskEvent[]>({ method: "events", params: { limit: EVENT_LIMIT } }),
         backend.call<Settings>({ method: "get_settings" }),
       ]);
-      set({ status, sessions, tasks, events, settings, connectionError: null });
+      set((state) => ({
+        status,
+        sessions: keepIfSame(state.sessions, sessions),
+        tasks: keepIfSame(state.tasks, tasks),
+        events: keepIfSame(state.events, events),
+        settings: keepIfSame(state.settings, settings),
+        connectionError: null,
+      }));
     } catch (error) {
       set({ connectionError: toBackendError(error) });
     }

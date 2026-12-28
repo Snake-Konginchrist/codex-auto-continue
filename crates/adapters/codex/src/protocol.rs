@@ -13,6 +13,7 @@ pub(crate) mod method {
     pub const RATE_LIMITS_READ: &str = "account/rateLimits/read";
     pub const THREAD_LIST: &str = "thread/list";
     pub const THREAD_READ: &str = "thread/read";
+    pub const THREAD_START: &str = "thread/start";
     pub const THREAD_RESUME: &str = "thread/resume";
     pub const TURNS_LIST: &str = "thread/turns/list";
     pub const GOAL_GET: &str = "thread/goal/get";
@@ -59,6 +60,24 @@ pub(crate) struct ThreadWire {
 #[derive(Debug, Deserialize)]
 pub(crate) struct ThreadReadResponse {
     pub thread: ThreadWire,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct ThreadStartResponse {
+    pub thread: ThreadRef,
+}
+
+#[derive(Debug, Deserialize)]
+pub(crate) struct ThreadRef {
+    pub id: String,
+}
+
+/// `turn/completed` 通知的内容。
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct TurnCompleted {
+    pub thread_id: String,
+    pub turn: TurnWire,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]

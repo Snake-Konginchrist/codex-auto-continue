@@ -4,7 +4,9 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+use crate::active_hours::ActiveHours;
 use crate::error::DomainError;
+use crate::session::SessionId;
 
 /// 全部可调参数。凡是可能随客户端版本或套餐变化的数值都放在这里，不写死在业务逻辑中。
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -33,10 +35,24 @@ pub struct Settings {
     pub backoff_max_secs: u64,
     /// 交给其他进程后，等待对方开始执行的最长时间（秒）。
     pub handoff_timeout_secs: u64,
-    /// 每次扫描的最近会话数量。
-    pub discovery_limit: usize,
     /// 手动指定 Codex 可执行文件；为空时自动查找。
     pub codex_path: Option<PathBuf>,
+    /// 只在这段时间内自动恢复；为空表示不限制。
+    pub active_hours: Option<ActiveHours>,
+    /// 任一额度窗口的剩余比例低于该值时，不再自动恢复新的会话。0 表示不保留。
+    pub reserve_percent: u8,
+    /// 额度窗口尚未开始计时时，自动发送一条极短的消息使其开始。会消耗少量额度，默认关闭。
+    pub keep_windows_open: bool,
+    /// 上述消息发送到哪个会话；为空时使用不留记录的临时会话。
+    pub keep_windows_session: Option<SessionId>,
+    /// 有会话等待恢复或正在执行时，阻止电脑自动睡眠。
+    pub keep_awake: bool,
+    /// 在本机显示系统通知。
+    pub notify_desktop: bool,
+    /// 接收推送的地址，例如 Bark 或飞书机器人。其中通常含有密钥，不得写入日志。
+    pub push_url: Option<String>,
+    /// 通知使用的语言，以 BCP 47 标签表示。
+    pub language: String,
 }
 
 impl Default for Settings {
@@ -54,8 +70,15 @@ impl Default for Settings {
             backoff_base_secs: 30,
             backoff_max_secs: 1800,
             handoff_timeout_secs: 180,
-            discovery_limit: 100,
             codex_path: None,
+            active_hours: None,
+            reserve_percent: 0,
+            keep_windows_open: false,
+            keep_windows_session: None,
+            keep_awake: false,
+            notify_desktop: true,
+            push_url: None,
+            language: "en".to_owned(),
         }
     }
 }
@@ -84,9 +107,16 @@ impl Settings {
                 "must not be smaller than backoff_base_secs, which must be positive",
             );
         }
-        if !(1..=500).contains(&self.discovery_limit) {
-            return invalid("discovery_limit", "must be between 1 and 500");
+        if self.reserve_percent > 90 {
+            return invalid("reserve_percent", "must be between 0 and 90");
+        }
+        if self.push_url.as_deref().is_some_and(|url| !is_web_address(url)) {
+            return invalid("push_url", "must start with https:// or http://");
         }
         Ok(())
     }
+}
+
+fn is_web_address(url: &str) -> bool {
+    ["https://", "http://"].iter().any(|scheme| url.len() > scheme.len() && url.starts_with(scheme))
 }

@@ -66,7 +66,11 @@ export function SessionsPage() {
       <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">
         {visible.length === 0 && <p className="py-16 text-center text-muted-foreground">{empty}</p>}
         {groupByProject(visible).map(([project, group]) => (
-          <section key={project} className="mb-5">
+          // 会话可能有几百个，不在屏幕内的分组由浏览器跳过绘制。
+          <section
+            key={project}
+            className="mb-5 [contain-intrinsic-size:auto_300px] [content-visibility:auto]"
+          >
             <h2 className="mb-1.5 text-xs font-medium text-muted-foreground">{project}</h2>
             <ul className="divide-y divide-border rounded-lg border border-border bg-card">
               {group.map((row) => (

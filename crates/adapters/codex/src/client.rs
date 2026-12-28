@@ -1,5 +1,7 @@
 //! 统一客户端接口的 Codex 实现。
 
+use std::collections::HashSet;
+
 use async_trait::async_trait;
 use cac_domain::{
     AgentClient, AgentError, ResumeChannel, ResumeProgress, ResumeReceipt, ResumeRequest,
@@ -8,7 +10,9 @@ use cac_domain::{
 use chrono::Utc;
 use serde_json::{Value, json};
 
+use crate::ephemeral;
 use crate::handoff;
+use crate::identity;
 use crate::mapping;
 use crate::monitor::MonitorConnection;
 use crate::owned::{OwnedRuns, StartError};
@@ -55,29 +59,48 @@ impl AgentClient for CodexClient {
         Ok(mapping::usage(response, Utc::now()))
     }
 
-    async fn list_sessions(&self, limit: usize) -> Result<Vec<SessionSummary>, AgentError> {
-        // 每轮扫描都从列出会话开始，在这里检查可以保证整轮使用同一个版本。
-        self.monitor.renew_if_updated().await;
+    fn account_marker(&self) -> Option<u64> {
+        let command = self.monitor.command().ok()?;
+        identity::account(&command).map(|account| account.marker())
+    }
+
+    async fn send_ephemeral(&self, message: &str) -> Result<(), AgentError> {
+        ephemeral::send(&self.monitor.command()?, message).await
+    }
+
+    async fn list_sessions(&self) -> Result<Vec<SessionSummary>, AgentError> {
+        // 每轮扫描都从列出会话开始，在这里检查可以保证整轮使用同一个版本与账号。
+        self.monitor.renew_if_changed().await;
         let rpc = self.monitor.get().await?;
         let mut sessions = Vec::new();
+        // 翻页期间会话可能因更新而移动位置，导致同一会话出现两次。
+        let mut seen = HashSet::new();
         let mut cursor: Option<String> = None;
-        while sessions.len() < limit {
+        loop {
             let params = json!({
-                "limit": (limit - sessions.len()).min(PAGE_SIZE),
+                "limit": PAGE_SIZE,
                 "cursor": cursor,
                 "sortKey": "updated_at",
                 "sourceKinds": SOURCE_KINDS,
                 // 空列表表示不限制模型提供方，默认只会返回当前提供方的会话。
                 "modelProviders": [],
+                // 只查询索引。否则每次都会逐个检查会话文件，几百个会话就需要十多秒。
+                "useStateDbOnly": true,
             });
             let page: Page<ThreadWire> = rpc.call(method::THREAD_LIST, params).await?;
-            sessions.extend(page.data.into_iter().map(mapping::summary));
+            let known = sessions.len();
+            sessions.extend(
+                page.data
+                    .into_iter()
+                    .map(mapping::summary)
+                    .filter(|new| seen.insert(new.id.clone())),
+            );
             cursor = page.next_cursor;
-            if cursor.is_none() {
-                break;
+            // 整页都没有新会话说明游标不再前进，避免无限循环。
+            if cursor.is_none() || sessions.len() == known {
+                return Ok(sessions);
             }
         }
-        Ok(sessions)
     }
 
     async fn inspect(&self, id: &SessionId) -> Result<SessionSnapshot, AgentError> {

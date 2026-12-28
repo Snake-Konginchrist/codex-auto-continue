@@ -7,7 +7,9 @@
 //! - 会话被桌面端或终端打开：交给持有者自己执行，见 [`handoff`]。
 
 mod client;
+mod ephemeral;
 mod handoff;
+mod identity;
 mod mapping;
 mod monitor;
 mod owned;

@@ -61,6 +61,25 @@ In Codex 0.180.0, `/persistent` selects a reasoning effort named `persistent`. I
 and not a state that stops, so there is nothing to restore. A test confirmed that it is kept when a
 session is loaded again, as long as the caller does not override it. This project never does.
 
+## 4. Listing every session
+
+By default `thread/list` also inspects the session files on every call. For 717 real sessions this took about 14
+seconds, too long to repeat every 30 seconds. With `useStateDbOnly` it answers from the index, in 0.04
+seconds. The default also returned some sessions twice across pages, so duplicates are dropped.
+
+## 5. Usage of another account
+
+An app-server keeps the credentials it read at the start. After switching accounts it goes on reporting the old
+account, so the service reconnects when the credentials file changes.
+
+The windows differ between plans: a `prolite` account returned only a 7-day window as `primary` and no
+`secondary`. The interface shows what the server returns and assumes no fixed windows.
+
+## 6. Starting a usage window
+
+A thread started with `ephemeral` runs a turn but is not stored: it does not appear in `thread/list`. The
+integration tests check this.
+
 ## What the protocol cannot tell
 
 - "Stopped by the user", "the process crashed" and "running in another process" all appear as
@@ -70,6 +89,8 @@ session is loaded again, as long as the caller does not override it. This projec
 
 ## Not verified
 
-- A full cycle on a real account, from a used-up limit through its reset to a resumed session. The
-  account used for testing was at its limit, and detection and reset times were read from it correctly.
-- ChatGPT Desktop picking up a queued message. The test used the same app-server that it runs.
+- Whether ChatGPT Desktop picks up a queued message. A real session that was open in another Codex was resumed
+  through the queue on 2026-12-28 after a usage limit, see [compatibility](../compatibility/matrix.md), but the
+  log does not say which app had it open.
+- How an account with a 5-hour window reports a window that has not started. The service expects no usage and a
+  reset time one full window away.

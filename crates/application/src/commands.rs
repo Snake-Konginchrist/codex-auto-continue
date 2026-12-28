@@ -62,7 +62,7 @@ impl Engine {
     /// 立即尝试恢复，跳过剩余的等待时间。
     ///
     /// 这是用户的明确要求，因此也适用于不会自动恢复的中断原因；
-    /// 但额度仍未恢复时依旧会继续等待，因为此时发送请求必然失败。
+    /// 并且不受时间段与额度保留的限制；但额度仍未恢复时依旧会继续等待，因为此时发送请求必然失败。
     pub async fn recover_now(&self, id: &SessionId) -> Result<Task, EngineError> {
         self.watch(id).await?;
         let snapshot = self.fresh_snapshot(id).await?;
@@ -76,7 +76,9 @@ impl Engine {
                 }
                 task.reset_to_watching(now)?;
                 task.failed_turn_id = snapshot.last_turn.map(|turn| turn.id);
-                Ok(task.wait(category, now, now)?)
+                task.wait(category, now, now)?;
+                task.manual = true;
+                Ok(())
             })
             .await?;
         self.wake.notify_one();

@@ -37,7 +37,14 @@
     "unpause": "Surveiller à nouveau",
     "watchAll": "Tout surveiller",
     "nextCheck": "prochaine vérification dans {{time}}",
-    "checking": "vérification en cours"
+    "checking": "vérification en cours",
+    "options": "Options",
+    "priority": "Priorité",
+    "priorities": {
+      "high": "Haute",
+      "normal": "Normale",
+      "low": "Basse"
+    }
   },
   "state": {
     "watching": "Surveillée",
@@ -105,7 +112,32 @@
     "maxAttempts": "Essais avant de vous solliciter",
     "codexPath": "Exécutable Codex",
     "codexPathHint": "Laissez vide pour le trouver automatiquement.",
-    "language": "Langue"
+    "language": "Langue",
+    "general": "Général",
+    "recovery": "Reprise",
+    "windows": "Fenêtres d’utilisation",
+    "notifications": "Notifications",
+    "activeHours": "Reprendre seulement à certaines heures",
+    "activeHoursHint": "En dehors de ces heures, les sessions attendent, sauf si vous les reprenez vous-même.",
+    "activeFrom": "De",
+    "activeTo": "À",
+    "reserve": "Utilisation à garder pour vous (%)",
+    "reserveHint": "En dessous de ce seuil, aucune nouvelle session n’est reprise. 0 désactive l’option.",
+    "keepAwake": "Empêcher la mise en veille",
+    "keepAwakeHint": "Seulement si des sessions attendent ou s’exécutent. L’écran peut toujours s’éteindre.",
+    "keepWindows": "Garder les fenêtres d’utilisation actives",
+    "keepWindowsHint": "Une fenêtre ne démarre qu’à la première utilisation. Un message très court la lance plus tôt et consomme un peu de votre quota.",
+    "keepSession": "Envoyer à",
+    "keepSessionHint": "Une conversation temporaire ne laisse aucune trace. N’en choisissez pas une en cours d’utilisation.",
+    "keepSessionTemporary": "Conversation temporaire",
+    "notifyDesktop": "Notifications système",
+    "notifyDesktopHint": "Quand une session se termine, a besoin de vous ou n’a pas pu être reprise.",
+    "pushUrl": "Adresse de push",
+    "pushUrlHint": "Collez l’adresse fournie par Bark, Telegram, Slack, Discord, etc. Le contenu n’est jamais envoyé.",
+    "test": "Notification de test",
+    "testHint": "Utilise les options ci-dessus.",
+    "testSend": "Envoyer",
+    "testSent": "Envoyée."
   },
   "update": {
     "available": "La version {{version}} est disponible",
@@ -117,7 +149,8 @@
     "checkHint": "Les mises à jour sont recherchées automatiquement.",
     "checking": "Recherche…",
     "latest": "Vous avez la dernière version.",
-    "failed": "Échec de la mise à jour : {{error}}"
+    "failed": "Échec de la mise à jour : {{error}}",
+    "openToInstall": "Ouvrez l’application pour l’installer."
   },
   "tray": {
     "open": "Ouvrir Codex Auto Continue",
@@ -125,5 +158,15 @@
   },
   "common": {
     "dismiss": "Fermer"
+  },
+  "hold": {
+    "outside_hours": "En attente des heures autorisées",
+    "quota_reserve": "Quota réservé conservé"
+  },
+  "stats": {
+    "period": "30 derniers jours",
+    "recovered": "Reprises",
+    "unresolved": "Non reprises",
+    "mostCommon": "Cause la plus fréquente"
   }
 }

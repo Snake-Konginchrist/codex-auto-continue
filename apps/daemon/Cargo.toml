@@ -14,6 +14,7 @@ cac-application.workspace = true
 cac-config.workspace = true
 cac-domain.workspace = true
 cac-ipc.workspace = true
+cac-notify.workspace = true
 cac-platform.workspace = true
 cac-storage.workspace = true
 serde.workspace = true

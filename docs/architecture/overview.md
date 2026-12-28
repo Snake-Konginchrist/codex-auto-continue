@@ -12,6 +12,7 @@ flowchart LR
         E[Engine] --> P[Recovery policy]
         E --> S[(SQLite)]
         E --> A[Codex adapter]
+        E --> N[Notifications]
     end
     A -->|read state, queue messages| M[Monitor app-server]
     A -->|run a closed session| O[One app-server per session]
@@ -20,14 +21,19 @@ flowchart LR
 
 ## One scheduling pass
 
-The engine makes a pass every 30 seconds, and right after a user action.
+The engine makes a pass every 30 seconds, right after a user action, and within about 3 seconds after you
+switch Codex accounts.
 
-1. **Monitor.** List recent sessions and read those that changed. An interruption with a
+1. **Monitor.** List all sessions and read those that changed. An interruption with a
    recoverable cause gets a time for its next check.
 2. **Track.** Look at sessions being resumed. Only an observed new turn that ends normally counts as
    a success.
-3. **Dispatch.** For sessions whose time has come, check usage, read the session again, then resume
+3. **Keep usage windows running**, if the user turned it on and a window has not started.
+4. **Dispatch.** For sessions whose time has come, check usage, read the session again, then resume
    it if a slot is free.
+
+Outside the chosen hours, or when less usage is left than the user wants to keep, step 4 is on hold. Sessions
+stay due and the interface shows the reason. A recovery that the user asks for is not held back.
 
 ## Task states
 
@@ -61,6 +67,27 @@ Codex lets one process write to a session at a time and guards this with a lock.
 
 The adapter tries the first channel. If Codex refuses to load a session that can be read, it uses
 the second.
+
+## Switching accounts
+
+An app-server reads the credentials once, when it starts. The adapter therefore watches the size and dates
+of `auth.json`, never its contents, and reconnects when they change. The engine then drops the cached usage
+and checks every session that waits for quota again. If Codex keeps credentials in the system keychain, there
+is no such file, and a switch is not noticed.
+
+## Usage windows
+
+A window that has not started shows no usage and a reset time that is always one full window away. The engine
+then sends one short message in an ephemeral thread, which Codex does not store. If the user chose a session,
+the message goes there, but only while that session is idle: after an error it would hide the interruption,
+and with an active goal it would start autonomous work. Two messages are at least 15 minutes apart, and the
+pause doubles up to 5 hours while no window appears to start.
+
+## Notifications
+
+The engine reports only final results, through the `Notifier` port. `crates/notify` shows them on the computer
+and, if an address is set, sends them out without the session title. Sending happens in the background and
+cannot delay or fail a recovery.
 
 ## Concurrency
 

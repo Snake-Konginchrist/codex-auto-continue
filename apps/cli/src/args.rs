@@ -58,6 +58,10 @@ pub enum Command {
         #[arg(long, short = 'n', default_value_t = 30)]
         limit: u32,
     },
+    /// Show recovery results of the last 30 days.
+    Stats,
+    /// Send a test notification using the current settings.
+    TestNotification,
     /// Show all settings, or change one.
     Config {
         /// Setting to change, for example `auto_enroll`.

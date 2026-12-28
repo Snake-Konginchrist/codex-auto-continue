@@ -1,7 +1,7 @@
 //! 端口：业务层所依赖的外部能力。具体实现位于 adapters、storage 等 crate。
 
 use async_trait::async_trait;
-use chrono::{DateTime, Utc};
+use chrono::{DateTime, Local, NaiveTime, Utc};
 
 use crate::error::{AgentError, StorageError};
 use crate::event::TaskEvent;
@@ -19,8 +19,16 @@ pub trait AgentClient: Send + Sync {
     /// 查询账户额度。
     async fn usage(&self) -> Result<UsageSnapshot, AgentError>;
 
-    /// 按更新时间倒序列出最近的会话。
-    async fn list_sessions(&self, limit: usize) -> Result<Vec<SessionSummary>, AgentError>;
+    /// 当前登录账号的标记，切换账号后随之改变；无法得知时返回空。
+    ///
+    /// 只读取本地文件的属性，不访问网络，也不读取凭据，因此可以频繁调用。
+    fn account_marker(&self) -> Option<u64>;
+
+    /// 在临时会话中发送一条消息并等待答复，不会留下会话记录。
+    async fn send_ephemeral(&self, message: &str) -> Result<(), AgentError>;
+
+    /// 按更新时间倒序列出全部会话。
+    async fn list_sessions(&self) -> Result<Vec<SessionSummary>, AgentError>;
 
     /// 读取单个会话的执行状态。只读，不会加载或占用会话。
     async fn inspect(&self, id: &SessionId) -> Result<SessionSnapshot, AgentError>;
@@ -56,6 +64,17 @@ pub trait TaskRepository: Send + Sync {
 /// 时钟。抽象出来是为了让调度逻辑可以在测试中使用固定时间。
 pub trait Clock: Send + Sync {
     fn now(&self) -> DateTime<Utc>;
+
+    /// 用户所在时区的当前时间，用于判断允许恢复的时间段。
+    fn local_time(&self) -> NaiveTime {
+        self.now().with_timezone(&Local).time()
+    }
+}
+
+/// 阻止电脑自动睡眠的能力。
+pub trait WakeLock: Send + Sync {
+    /// 重复设置为相同的值没有副作用。
+    fn set(&self, active: bool);
 }
 
 /// 系统时钟。

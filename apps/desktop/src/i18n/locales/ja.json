@@ -37,7 +37,14 @@
     "unpause": "監視を再開",
     "watchAll": "すべて監視",
     "nextCheck": "次の確認まで {{time}}",
-    "checking": "確認中"
+    "checking": "確認中",
+    "options": "オプション",
+    "priority": "優先度",
+    "priorities": {
+      "high": "高",
+      "normal": "標準",
+      "low": "低"
+    }
   },
   "state": {
     "watching": "監視中",
@@ -103,7 +110,32 @@
     "maxAttempts": "中止するまでの試行回数",
     "codexPath": "Codex の実行ファイル",
     "codexPathHint": "空欄の場合は自動で検索します。",
-    "language": "言語"
+    "language": "言語",
+    "general": "一般",
+    "recovery": "再開",
+    "windows": "使用枠",
+    "notifications": "通知",
+    "activeHours": "指定した時間帯だけ再開する",
+    "activeHoursHint": "時間外は待機します。手動で再開した場合を除きます。",
+    "activeFrom": "開始",
+    "activeTo": "終了",
+    "reserve": "自分用に残す使用枠（%）",
+    "reserveHint": "残りがこの割合を下回ると、新しいセッションを再開しません。0 で無効になります。",
+    "keepAwake": "スリープを防ぐ",
+    "keepAwakeHint": "待機中または実行中のセッションがある間だけ有効です。画面は通常どおり消えます。",
+    "keepWindows": "使用枠の計測を続ける",
+    "keepWindowsHint": "使用枠は最初に使った時点から計測されます。ごく短いメッセージを自動で送って早めに開始します。使用枠を少し消費します。",
+    "keepSession": "送信先",
+    "keepSessionHint": "一時的な会話は記録が残りません。作業中の会話は選ばないでください。",
+    "keepSessionTemporary": "一時的な会話",
+    "notifyDesktop": "システム通知",
+    "notifyDesktopHint": "セッションの完了、対応が必要なとき、再開できなかったときに通知します。",
+    "pushUrl": "プッシュ通知の URL",
+    "pushUrlHint": "Bark、Telegram、Slack、Discord などの URL を貼り付けます。会話の内容は送信しません。",
+    "test": "テスト通知",
+    "testHint": "上の設定で送信します。",
+    "testSend": "送信",
+    "testSent": "送信しました。"
   },
   "update": {
     "available": "バージョン {{version}} を利用できます",
@@ -115,7 +147,8 @@
     "checkHint": "更新は自動で確認されます。",
     "checking": "確認しています…",
     "latest": "最新バージョンです。",
-    "failed": "更新に失敗: {{error}}"
+    "failed": "更新に失敗: {{error}}",
+    "openToInstall": "アプリを開いてインストールできます。"
   },
   "tray": {
     "open": "Codex Auto Continue を開く",
@@ -123,5 +156,15 @@
   },
   "common": {
     "dismiss": "閉じる"
+  },
+  "hold": {
+    "outside_hours": "再開できる時間帯を待っています",
+    "quota_reserve": "使用枠を残しています"
+  },
+  "stats": {
+    "period": "過去 30 日間",
+    "recovered": "再開に成功",
+    "unresolved": "再開できず",
+    "mostCommon": "最も多い原因"
   }
 }

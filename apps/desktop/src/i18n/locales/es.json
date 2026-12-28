@@ -37,7 +37,14 @@
     "unpause": "Volver a vigilar",
     "watchAll": "Vigilar todas",
     "nextCheck": "próxima comprobación en {{time}}",
-    "checking": "comprobando"
+    "checking": "comprobando",
+    "options": "Opciones",
+    "priority": "Prioridad",
+    "priorities": {
+      "high": "Alta",
+      "normal": "Normal",
+      "low": "Baja"
+    }
   },
   "state": {
     "watching": "Vigilada",
@@ -105,7 +112,32 @@
     "maxAttempts": "Intentos antes de avisarte",
     "codexPath": "Ejecutable de Codex",
     "codexPathHint": "Déjalo vacío para encontrarlo automáticamente.",
-    "language": "Idioma"
+    "language": "Idioma",
+    "general": "General",
+    "recovery": "Reanudación",
+    "windows": "Periodos de uso",
+    "notifications": "Notificaciones",
+    "activeHours": "Reanudar solo a ciertas horas",
+    "activeHoursHint": "Fuera de ese horario las sesiones esperan, salvo que las reanudes tú.",
+    "activeFrom": "Desde",
+    "activeTo": "Hasta",
+    "reserve": "Uso reservado para ti (%)",
+    "reserveHint": "Si queda menos, no se reanudan sesiones nuevas. 0 lo desactiva.",
+    "keepAwake": "Evitar que el equipo se suspenda",
+    "keepAwakeHint": "Solo mientras haya sesiones en espera o en ejecución. La pantalla puede apagarse.",
+    "keepWindows": "Mantener activos los periodos de uso",
+    "keepWindowsHint": "Un periodo empieza con el primer uso. Un mensaje muy corto lo inicia antes y consume un poco de tu cuota.",
+    "keepSession": "Enviar a",
+    "keepSessionHint": "Una conversación temporal no deja rastro. No elijas una en la que estés trabajando.",
+    "keepSessionTemporary": "Conversación temporal",
+    "notifyDesktop": "Notificaciones del sistema",
+    "notifyDesktopHint": "Cuando una sesión termina, te necesita o no se pudo reanudar.",
+    "pushUrl": "Dirección push",
+    "pushUrlHint": "Pega la dirección de Bark, Telegram, Slack, Discord y otros. Nunca se envía el contenido.",
+    "test": "Notificación de prueba",
+    "testHint": "Usa las opciones de arriba.",
+    "testSend": "Enviar",
+    "testSent": "Enviada."
   },
   "update": {
     "available": "La versión {{version}} está disponible",
@@ -117,7 +149,8 @@
     "checkHint": "Las actualizaciones se buscan automáticamente.",
     "checking": "Buscando…",
     "latest": "Tienes la última versión.",
-    "failed": "No se pudo actualizar: {{error}}"
+    "failed": "No se pudo actualizar: {{error}}",
+    "openToInstall": "Abre la aplicación para instalarla."
   },
   "tray": {
     "open": "Abrir Codex Auto Continue",
@@ -125,5 +158,15 @@
   },
   "common": {
     "dismiss": "Cerrar"
+  },
+  "hold": {
+    "outside_hours": "Esperando el horario permitido",
+    "quota_reserve": "Conservando el uso reservado"
+  },
+  "stats": {
+    "period": "Últimos 30 días",
+    "recovered": "Reanudadas",
+    "unresolved": "Sin reanudar",
+    "mostCommon": "Causa más frecuente"
   }
 }

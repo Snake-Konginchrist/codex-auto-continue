@@ -9,6 +9,8 @@ repository.workspace = true
 
 [dependencies]
 directories.workspace = true
+keepawake = "0.6"
+notify-rust = "4"
 thiserror.workspace = true
 
 [lints]

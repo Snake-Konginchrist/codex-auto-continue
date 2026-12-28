@@ -27,6 +27,9 @@ export type TaskState =
   | "paused"
   | "needs_attention";
 
+/** 恢复条件已满足，但不在允许的时间段内，或需要保留额度。 */
+export type Hold = "outside_hours" | "quota_reserve";
+
 export type ResumeChannel = "owned" | "handed_off";
 
 export interface UsageWindow {
@@ -51,6 +54,8 @@ export interface ServiceStatus {
   usage: UsageSnapshot | null;
   last_error: string | null;
   last_scan_at: string | null;
+  /** 按用户的设置暂缓自动恢复的原因。 */
+  hold: Hold | null;
 }
 
 export interface SessionSummary {
@@ -113,16 +118,38 @@ export interface Settings {
   backoff_base_secs: number;
   backoff_max_secs: number;
   handoff_timeout_secs: number;
-  discovery_limit: number;
   codex_path: string | null;
+  /** 本地时间，例如 `22:00-08:00`；为空表示不限制。 */
+  active_hours: string | null;
+  reserve_percent: number;
+  keep_windows_open: boolean;
+  /** 保持窗口的消息发往哪个会话；为空时使用临时会话。 */
+  keep_windows_session: string | null;
+  keep_awake: boolean;
+  notify_desktop: boolean;
+  push_url: string | null;
+  language: string;
+}
+
+/** 最近 30 天的恢复统计。 */
+export interface RecoveryStats {
+  recovered: number;
+  unresolved: number;
+  /** 按次数从多到少排列。 */
+  interruptions: { category: FailureCategory; count: number }[];
 }
 
 /** 可发送给后台服务的请求。 */
 export type ServiceRequest =
-  | { method: "status" | "sessions" | "tasks" | "get_settings" }
+  | { method: "status" | "sessions" | "tasks" | "get_settings" | "stats" | "test_notification" }
   | { method: "events"; params: { limit: number } }
   | {
       method: "watch" | "unwatch" | "pause" | "unpause" | "recover";
       params: { session_id: string };
+    }
+  | {
+      method: "configure";
+      /** 省略的字段保持不变，空消息表示使用默认消息。 */
+      params: { session_id: string; patch: { message?: string; priority?: number } };
     }
   | { method: "save_settings"; params: { settings: Settings } };

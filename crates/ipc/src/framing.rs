@@ -7,7 +7,9 @@ use serde::de::DeserializeOwned;
 use tokio::io::{AsyncBufRead, AsyncBufReadExt, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 
 /// 单条消息的大小上限，防止异常的对端耗尽内存。
-const MAX_MESSAGE_BYTES: u64 = 4 * 1024 * 1024;
+///
+/// 列表包含全部会话，一万个会话大约需要 4 MiB，因此留有充足的余量。
+const MAX_MESSAGE_BYTES: u64 = 32 * 1024 * 1024;
 
 /// 读取一条消息。对端正常关闭连接时返回 `None`。
 pub(crate) async fn read<T: DeserializeOwned>(

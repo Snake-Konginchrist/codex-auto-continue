@@ -2,7 +2,7 @@
 
 [简体中文](matrix.zh-CN.md)
 
-As of version 0.1.0, December 2026.
+As of version 0.2.0, December 2026.
 
 ## Systems
 
@@ -21,16 +21,38 @@ background service and start at login may not work after you close the app.
 
 In-app updates have been rehearsed on macOS with test builds. They were not tried on Linux or Windows.
 
+## New in 0.2.0
+
+| Feature                       | macOS (arm64)                                                      | Windows and Linux                         |
+| ----------------------------- | ------------------------------------------------------------------ | ----------------------------------------- |
+| Listing every session         | Tested, with 721 real sessions and with 105 in an integration test | Tested in CI on Linux only                |
+| Noticing an account switch    | Tested with a simulated app-server                                 | Same test in CI on Linux only             |
+| Keeping usage windows running | The message was tested with a mock model server                    | The message is tested in CI on Linux only |
+| System notifications          | The system accepted one; that it appeared was not checked          | Not tried                                 |
+| Preventing sleep              | Written, not tried                                                 | Not tried                                 |
+| Push services                 | Tested with a local server, never with a real account              | Automated tests in CI                     |
+
+**Keeping windows running has not been tried on an account with a 5-hour window.** The account used for
+development has only a 7-day window, which had already started. How such an account reports a window that has
+not started is an assumption.
+
 ## Codex
 
-| Codex                                  | State                                                                            |
-| -------------------------------------- | -------------------------------------------------------------------------------- |
-| CLI 0.180.0                            | All integration tests pass                                                       |
-| ChatGPT Desktop with 0.180.0-alpha.5.1 | Its sessions and usage are read correctly. Resuming inside the app was not tried |
-| Older versions                         | Not tried. Goals, the queue and `ordinaryUsageAllowed` may be missing            |
+| Codex                                  | State                                                                                          |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| CLI 0.180.0                            | All integration tests pass                                                                     |
+| ChatGPT Desktop with 0.180.0-alpha.5.1 | Its sessions and usage are read correctly. Not known whether it has picked up a queued message |
+| Older versions                         | Not tried. Goals, the queue and `ordinaryUsageAllowed` may be missing                          |
 
 The queue needs the experimental interface of the app-server. If Codex removes or changes it, sessions
 that are open elsewhere can no longer be resumed, while closed sessions are not affected.
+
+### Used for real
+
+On 2026-12-28, version 0.1.0 resumed a real session on macOS. A usage limit had stopped its native goal, and
+the session was open in another Codex. About two hours later the service reactivated the goal through the
+queue. The other Codex went on within about 30 seconds and finished 4 minutes later. This is taken from the
+service log, which does not say which app had the session open.
 
 ## Accounts
 

@@ -3,20 +3,25 @@
 use std::sync::{Arc, Mutex};
 
 use async_trait::async_trait;
-use cac_application::Engine;
+use cac_application::{Engine, Ports};
 use cac_domain::{
-    AgentClient, AgentError, Clock, Goal, GoalStatus, ResumeChannel, ResumeProgress, ResumeReceipt,
-    ResumeRequest, SessionId, SessionSnapshot, SessionSummary, Settings, Task, Turn, TurnOutcome,
-    UsageSnapshot, UsageWindow,
+    AgentClient, AgentError, Clock, Goal, GoalStatus, Notice, Notifier, ResumeChannel,
+    ResumeProgress, ResumeReceipt, ResumeRequest, SessionId, SessionSnapshot, SessionSummary,
+    Settings, Task, Turn, TurnOutcome, UsageSnapshot, UsageWindow, WakeLock,
 };
 use cac_storage::SqliteRepository;
-use chrono::{DateTime, TimeDelta, Utc};
+use chrono::{DateTime, NaiveTime, TimeDelta, Utc};
 
 pub struct FakeClock(Mutex<DateTime<Utc>>);
 
 impl Clock for FakeClock {
     fn now(&self) -> DateTime<Utc> {
         *self.0.lock().unwrap()
+    }
+
+    /// 固定使用 UTC，使结果与运行测试的电脑无关。
+    fn local_time(&self) -> NaiveTime {
+        self.now().time()
     }
 }
 
@@ -30,6 +35,13 @@ pub struct World {
     pub resume_fails: bool,
     pub resumed: Vec<ResumeRequest>,
     pub withdrawn: usize,
+    pub used_percent: i32,
+    pub account: u64,
+    /// 默认为很早的时间，使缓存总是过期，测试能立即看到额度变化。
+    pub fetched_at: DateTime<Utc>,
+    pub ephemeral: usize,
+    pub notices: Vec<Notice>,
+    pub awake: bool,
 }
 
 pub struct FakeClient(pub Mutex<World>);
@@ -42,7 +54,7 @@ impl AgentClient for FakeClient {
 
     async fn usage(&self) -> Result<UsageSnapshot, AgentError> {
         let world = self.0.lock().unwrap();
-        let used_percent = if world.allowed == Some(false) { 100 } else { 10 };
+        let used_percent = if world.allowed == Some(false) { 100 } else { world.used_percent };
         Ok(UsageSnapshot {
             allowed: world.allowed,
             windows: vec![UsageWindow {
@@ -51,14 +63,22 @@ impl AgentClient for FakeClient {
                 resets_at: Some(world.resets_at),
             }],
             plan: None,
-            // 固定为很早的时间，使缓存总是过期，测试能立即看到额度变化。
-            fetched_at: DateTime::UNIX_EPOCH,
+            fetched_at: world.fetched_at,
         })
     }
 
-    async fn list_sessions(&self, limit: usize) -> Result<Vec<SessionSummary>, AgentError> {
+    fn account_marker(&self) -> Option<u64> {
+        Some(self.0.lock().unwrap().account)
+    }
+
+    async fn send_ephemeral(&self, _: &str) -> Result<(), AgentError> {
+        self.0.lock().unwrap().ephemeral += 1;
+        Ok(())
+    }
+
+    async fn list_sessions(&self) -> Result<Vec<SessionSummary>, AgentError> {
         let world = self.0.lock().unwrap();
-        Ok(world.sessions.iter().take(limit).map(|session| session.summary.clone()).collect())
+        Ok(world.sessions.iter().map(|session| session.summary.clone()).collect())
     }
 
     async fn inspect(&self, id: &SessionId) -> Result<SessionSnapshot, AgentError> {
@@ -97,6 +117,18 @@ impl AgentClient for FakeClient {
     }
 
     async fn shutdown(&self) {}
+}
+
+impl Notifier for FakeClient {
+    fn notify(&self, _: &Settings, notice: Notice) {
+        self.0.lock().unwrap().notices.push(notice);
+    }
+}
+
+impl WakeLock for FakeClient {
+    fn set(&self, active: bool) {
+        self.0.lock().unwrap().awake = active;
+    }
 }
 
 pub fn start() -> DateTime<Utc> {
@@ -144,8 +176,21 @@ impl Lab {
             resume_fails: false,
             resumed: Vec::new(),
             withdrawn: 0,
+            used_percent: 10,
+            account: 1,
+            fetched_at: DateTime::UNIX_EPOCH,
+            ephemeral: 0,
+            notices: Vec::new(),
+            awake: false,
         })));
-        let engine = Engine::new(client.clone(), Arc::new(repository), clock.clone(), settings);
+        let ports = Ports {
+            client: client.clone(),
+            repository: Arc::new(repository),
+            clock: clock.clone(),
+            notifier: client.clone(),
+            wake_lock: client.clone(),
+        };
+        let engine = Engine::new(ports, settings);
         Self { engine, client, clock, _dir: dir }
     }
 

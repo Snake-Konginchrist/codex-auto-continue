@@ -25,6 +25,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             commands::get_autostart,
             commands::set_autostart,
             commands::set_tray_labels,
+            commands::show_notification,
             update::check_update,
             update::install_update,
         ])

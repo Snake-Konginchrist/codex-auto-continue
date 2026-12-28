@@ -37,7 +37,14 @@
     "unpause": "重新监视",
     "watchAll": "全部监视",
     "nextCheck": "下次检查 {{time}}",
-    "checking": "正在检查"
+    "checking": "正在检查",
+    "options": "选项",
+    "priority": "优先级",
+    "priorities": {
+      "high": "高",
+      "normal": "普通",
+      "low": "低"
+    }
   },
   "state": {
     "watching": "监视中",
@@ -103,7 +110,32 @@
     "maxAttempts": "放弃前的尝试次数",
     "codexPath": "Codex 可执行文件",
     "codexPathHint": "留空则自动查找。",
-    "language": "语言"
+    "language": "语言",
+    "general": "通用",
+    "recovery": "恢复",
+    "windows": "额度窗口",
+    "notifications": "通知",
+    "activeHours": "只在指定时间恢复",
+    "activeHoursHint": "其他时间会一直等待，你手动恢复的除外。",
+    "activeFrom": "开始时间",
+    "activeTo": "结束时间",
+    "reserve": "为自己保留的额度（%）",
+    "reserveHint": "剩余额度低于该比例时，不再恢复新的会话。0 表示不保留。",
+    "keepAwake": "防止电脑睡眠",
+    "keepAwakeHint": "仅在有会话等待或执行时生效，屏幕仍会正常关闭。",
+    "keepWindows": "保持额度窗口",
+    "keepWindowsHint": "窗口从第一次使用时才开始计时。开启后会自动发送一条极短的消息，让它提前开始，会消耗少量额度。",
+    "keepSession": "发送到",
+    "keepSessionHint": "临时对话不会留下记录。请不要选择正在使用的对话。",
+    "keepSessionTemporary": "临时对话",
+    "notifyDesktop": "系统通知",
+    "notifyDesktopHint": "会话执行完毕、需要你处理或无法恢复时提醒。",
+    "pushUrl": "推送地址",
+    "pushUrlHint": "粘贴 Bark、飞书、企业微信、钉钉、Telegram 等提供的地址。不会发送对话内容。",
+    "test": "测试通知",
+    "testHint": "按上面的设置发送。",
+    "testSend": "发送",
+    "testSent": "已发送。"
   },
   "update": {
     "available": "新版本 {{version}} 可用",
@@ -115,7 +147,8 @@
     "checkHint": "应用会自动检查更新。",
     "checking": "正在检查…",
     "latest": "已是最新版本。",
-    "failed": "更新失败：{{error}}"
+    "failed": "更新失败：{{error}}",
+    "openToInstall": "打开应用即可安装。"
   },
   "tray": {
     "open": "打开 Codex Auto Continue",
@@ -123,5 +156,15 @@
   },
   "common": {
     "dismiss": "关闭"
+  },
+  "hold": {
+    "outside_hours": "等待允许恢复的时间",
+    "quota_reserve": "正在保留额度"
+  },
+  "stats": {
+    "period": "最近 30 天",
+    "recovered": "恢复成功",
+    "unresolved": "未能恢复",
+    "mostCommon": "最常见的原因"
   }
 }

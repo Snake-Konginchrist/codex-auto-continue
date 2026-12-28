@@ -1,6 +1,6 @@
 //! 请求与响应的数据结构。
 
-use cac_domain::{SessionId, Settings, UsageSnapshot};
+use cac_domain::{Hold, SessionId, Settings, UsageSnapshot};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -38,6 +38,10 @@ pub enum Request {
         session_id: SessionId,
         patch: TaskPatch,
     },
+    /// 最近 30 天的恢复统计。
+    Stats,
+    /// 按当前设置发送一条测试通知。
+    TestNotification,
     GetSettings,
     SaveSettings {
         settings: Settings,
@@ -71,4 +75,6 @@ pub struct StatusReply {
     pub usage: Option<UsageSnapshot>,
     pub last_error: Option<String>,
     pub last_scan_at: Option<DateTime<Utc>>,
+    /// 按用户的设置暂缓自动恢复的原因。
+    pub hold: Option<Hold>,
 }
