@@ -15,6 +15,8 @@ pub enum Request {
     Status,
     Sessions,
     Tasks,
+    /// 当前账号可以使用的模型。
+    Models,
     Events {
         limit: u32,
     },
@@ -44,7 +46,8 @@ pub enum Request {
     TestNotification,
     GetSettings,
     SaveSettings {
-        settings: Settings,
+        /// 体积远大于其他请求，因此放在堆上。
+        settings: Box<Settings>,
     },
     Shutdown,
 }

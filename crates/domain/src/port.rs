@@ -3,6 +3,7 @@
 use async_trait::async_trait;
 use chrono::{DateTime, Local, NaiveTime, Utc};
 
+use crate::agent_model::AgentModel;
 use crate::error::{AgentError, StorageError};
 use crate::event::TaskEvent;
 use crate::resume::{ResumeProgress, ResumeReceipt, ResumeRequest};
@@ -24,8 +25,11 @@ pub trait AgentClient: Send + Sync {
     /// 只读取本地文件的属性，不访问网络，也不读取凭据，因此可以频繁调用。
     fn account_marker(&self) -> Option<u64>;
 
-    /// 在临时会话中发送一条消息并等待答复，不会留下会话记录。
-    async fn send_ephemeral(&self, message: &str) -> Result<(), AgentError>;
+    /// 列出当前账号可以使用的模型。
+    async fn models(&self) -> Result<Vec<AgentModel>, AgentError>;
+
+    /// 在临时会话中发送一条消息并等待答复，不会留下会话记录。未指定模型时使用默认模型。
+    async fn send_ephemeral(&self, message: &str, model: Option<&str>) -> Result<(), AgentError>;
 
     /// 按更新时间倒序列出全部会话。
     async fn list_sessions(&self) -> Result<Vec<SessionSummary>, AgentError>;

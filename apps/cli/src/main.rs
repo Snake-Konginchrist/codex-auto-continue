@@ -34,6 +34,8 @@ pub enum CliError {
     Ambiguous(String),
     #[error("unknown setting \"{0}\", run `config` to list them")]
     UnknownSetting(String),
+    #[error("invalid value for {key}: {reason}")]
+    InvalidValue { key: String, reason: serde_json::Error },
     #[error("the background service did not start, see {0}")]
     StartTimeout(String),
 }

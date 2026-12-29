@@ -1,4 +1,4 @@
-//! 允许自动恢复的时间段。
+//! 一天中的时间段，用于限制自动恢复与保持额度窗口。
 
 use std::fmt;
 use std::str::FromStr;
@@ -31,17 +31,13 @@ impl FromStr for ActiveHours {
     type Err = DomainError;
 
     fn from_str(text: &str) -> Result<Self, Self::Err> {
-        let invalid = || DomainError::InvalidSetting {
-            field: "active_hours",
-            reason: "expected two different times such as 22:00-08:00".to_owned(),
-        };
-        let (start, end) = text.split_once('-').ok_or_else(invalid)?;
+        let (start, end) = text.split_once('-').ok_or(DomainError::InvalidHours)?;
         let parse = |part: &str| NaiveTime::parse_from_str(part.trim(), "%H:%M");
         let (Ok(start), Ok(end)) = (parse(start), parse(end)) else {
-            return Err(invalid());
+            return Err(DomainError::InvalidHours);
         };
         if start == end {
-            return Err(invalid());
+            return Err(DomainError::InvalidHours);
         }
         Ok(Self { start, end })
     }

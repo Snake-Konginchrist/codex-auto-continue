@@ -3,30 +3,33 @@ import { useTranslation } from "react-i18next";
 
 import { SettingRow } from "../../components/SettingRow";
 import { TextField } from "./fields";
-import type { SectionProps } from "./section-props";
 
-/** 首次开启时使用的时间段：夜间恢复，白天的额度留给自己。 */
-const DEFAULT_HOURS = "22:00-08:00";
+interface HoursRowProps {
+  id: string;
+  label: string;
+  hint: string;
+  /** 例如 `22:00-08:00`；为空表示不限制。 */
+  hours: string | null;
+  /** 首次开启时使用的时间段。 */
+  initial: string;
+  onChange: (hours: string | null) => void;
+}
 
-export function ActiveHoursRow({ settings, save }: SectionProps) {
+/** 一天中的时间段，可以整体关闭。 */
+export function HoursRow({ id, label, hint, hours, initial, onChange }: HoursRowProps) {
   const { t } = useTranslation();
-  const hours = settings.active_hours;
   const [start = "", end = ""] = hours?.split("-") ?? [];
   // 清空输入框或两端相同都不是有效的时间段，忽略后会还原为当前值。
   const commit = (from: string, to: string) => {
-    if (from && to && from !== to) void save({ active_hours: `${from}-${to}` });
+    if (from && to && from !== to) onChange(`${from}-${to}`);
   };
   return (
-    <SettingRow
-      id="active-hours"
-      label={t("settings.activeHours")}
-      hint={t("settings.activeHoursHint")}
-    >
+    <SettingRow id={id} label={label} hint={hint}>
       <div className="flex shrink-0 items-center gap-2">
         {hours && (
           <>
             <TextField
-              id="active-from"
+              id={`${id}-from`}
               type="time"
               className="w-auto"
               label={t("settings.activeFrom")}
@@ -35,7 +38,7 @@ export function ActiveHoursRow({ settings, save }: SectionProps) {
             />
             <span aria-hidden>–</span>
             <TextField
-              id="active-to"
+              id={`${id}-to`}
               type="time"
               className="w-auto"
               label={t("settings.activeTo")}
@@ -45,9 +48,9 @@ export function ActiveHoursRow({ settings, save }: SectionProps) {
           </>
         )}
         <Switch
-          id="active-hours"
+          id={id}
           checked={hours !== null}
-          onCheckedChange={(limited) => void save({ active_hours: limited ? DEFAULT_HOURS : null })}
+          onCheckedChange={(limited) => onChange(limited ? initial : null)}
         />
       </div>
     </SettingRow>

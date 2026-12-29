@@ -30,7 +30,10 @@ Codex in ChatGPT Desktop, and it can put a stopped `/goal` back into its autonom
 - **Tells you the result** with a system notification or a
   [push to your phone](docs/guides/notifications.md).
 - **Keeps usage windows running**, if you turn it on. A window starts with its first use, so a very short
-  message starts the next one as soon as the last one ends, and the limit resets earlier when you need it.
+  message starts the next one as soon as the last one ends, and the limit resets earlier when you need it. You
+  choose the hours, the model, the text and the conversation.
+- **Can be operated by other agents.** A [skill](docs/guides/agent-skill.md) lets an agent you reach from your phone
+  check and continue sessions.
 - **Keeps the computer awake** while sessions wait or run, if you turn it on.
 
 It leaves a session alone when you stopped it yourself, when a goal is paused or complete, or when
@@ -89,6 +92,10 @@ Other options are off until you choose them: the hours in which sessions may be 
 allowance to keep, usage windows, keeping the computer awake and the push address. **Resume now** ignores the
 hours and the reserve, because you asked for it.
 
+**Usage windows** in Settings decides when and how a new window is started:
+
+![Settings for keeping usage windows running: hours, conversation, model and message](docs/images/settings.jpg)
+
 ## Use the command line
 
 The desktop app includes the `codex-auto-continue` program. On macOS it is in
@@ -109,6 +116,7 @@ codex-auto-continue status
 | `watch`, `unwatch`, `pause`, `unpause`     | Choose what is resumed                       |
 | `recover <id>`                             | Check now instead of waiting                 |
 | `set <id> --message <text> --priority <n>` | Options for one session                      |
+| `models`                                   | Models your account can use                  |
 | `log`                                      | What happened, and when                      |
 | `stats`                                    | Results of the last 30 days                  |
 | `test-notification`                        | Check the notification settings              |
@@ -160,6 +168,7 @@ in the [security policy](SECURITY.md).
 ## Documentation
 
 - [Notifications](docs/guides/notifications.md)
+- [Use it from another agent](docs/guides/agent-skill.md)
 - [Architecture](docs/architecture/overview.md)
 - [How recovery was researched and verified](docs/research/findings.md)
 - [Related projects](docs/research/related-projects.md)
@@ -172,6 +181,11 @@ in the [security policy](SECURITY.md).
 Made by 斯黄 ([Snake-Konginchrist](https://github.com/Snake-Konginchrist)), [snakekongin.com](https://snakekongin.com).
 Report problems and suggest features in [Issues](https://github.com/Snake-Konginchrist/codex-auto-continue/issues).
 The **About** page of the app has the same links.
+
+## Support
+
+The app is free. If it is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/snake_konginchrist) or
+[Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin).
 
 ## Thanks
 

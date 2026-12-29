@@ -5,6 +5,27 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.0] - 2026-12-30
+
+### Added
+
+- More options for keeping usage windows running: the hours in which it may send, the model of the temporary
+  conversation, and the text of the message. The model falls back to the Codex default when your account can no
+  longer use it.
+- `codex-auto-continue models` lists the models your account can use.
+- A [skill](https://github.com/Snake-Konginchrist/codex-auto-continue/blob/main/docs/guides/agent-skill.md) that teaches
+  other agents to check and continue sessions, for example from your phone.
+- Links to support the author, on the About page and in the README.
+
+### Changed
+
+- Settings now says that keeping usage windows running needs automatic recovery to be on.
+
+### Fixed
+
+- On macOS, a second icon appeared in the Dock after an in-app update. The version you update from does the restart, so
+  you may see it once more when you update to 0.3.0.
+
 ## [0.2.0] - 2026-12-28
 
 ### Added

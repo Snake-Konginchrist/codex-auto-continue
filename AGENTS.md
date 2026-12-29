@@ -30,6 +30,7 @@ TypeScript stays on 6.0 until `typescript-eslint` supports a newer version.
 | `apps/desktop`                   | Desktop client                                                | ipc, platform         |
 | `packages/shared`, `packages/ui` | Shared front-end types, helpers and components                | nothing in `apps`     |
 | `tests`                          | Integration tests with a real Codex                           | adapter, domain       |
+| `skills`                         | Skill that teaches other agents to use the command line       | nothing internal      |
 
 ## Design rules
 

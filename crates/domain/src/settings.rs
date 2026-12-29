@@ -45,6 +45,12 @@ pub struct Settings {
     pub keep_windows_open: bool,
     /// 上述消息发送到哪个会话；为空时使用不留记录的临时会话。
     pub keep_windows_session: Option<SessionId>,
+    /// 只在这段时间内保持额度窗口；为空表示不限制。与自动恢复的时间段互不影响。
+    pub keep_windows_hours: Option<ActiveHours>,
+    /// 临时会话使用的模型；为空时使用 Codex 的默认模型。
+    pub keep_windows_model: Option<String>,
+    /// 保持额度窗口时发送的内容。内容并不重要，越短消耗越少。
+    pub keep_windows_message: String,
     /// 有会话等待恢复或正在执行时，阻止电脑自动睡眠。
     pub keep_awake: bool,
     /// 在本机显示系统通知。
@@ -75,6 +81,9 @@ impl Default for Settings {
             reserve_percent: 0,
             keep_windows_open: false,
             keep_windows_session: None,
+            keep_windows_hours: None,
+            keep_windows_model: None,
+            keep_windows_message: "Reply with OK and nothing else.".to_owned(),
             keep_awake: false,
             notify_desktop: true,
             push_url: None,
@@ -91,6 +100,9 @@ impl Settings {
         };
         if self.resume_message.trim().is_empty() {
             return invalid("resume_message", "must not be empty");
+        }
+        if self.keep_windows_message.trim().is_empty() {
+            return invalid("keep_windows_message", "must not be empty");
         }
         if self.max_concurrent == 0 {
             return invalid("max_concurrent", "must be at least 1");

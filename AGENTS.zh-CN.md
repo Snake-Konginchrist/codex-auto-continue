@@ -30,6 +30,7 @@
 | `apps/desktop`                   | 桌面客户端                                   | ipc、platform         |
 | `packages/shared`、`packages/ui` | 前端共享的类型、工具与组件                   | 不得依赖 `apps`       |
 | `tests`                          | 使用真实 Codex 的集成测试                    | adapter、domain       |
+| `skills`                         | 教其他 agent 使用命令行的 skill              | 不依赖内部模块        |
 
 ## 设计原则
 

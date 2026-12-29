@@ -23,7 +23,8 @@
 - **配合你的安排。** 可以只在指定时间段内恢复，也可以为自己保留一部分额度。
 - **主动告诉你结果。** 显示系统通知，或[推送到手机](docs/guides/notifications.zh-CN.md)。
 - **保持额度窗口计时**（需要开启）。窗口从第一次使用时才开始计时，因此上一个窗口结束后，会立即用一条极短的消息开启下一个，
-  等你真正需要时能更早重置。
+  等你真正需要时能更早重置。时间段、模型、消息内容和所用的对话都可以自己选择。
+- **可以由其他 agent 操作。** 通过 [skill](docs/guides/agent-skill.zh-CN.md)，你能从手机上让 agent 查看并继续会话。
 - **防止电脑睡眠**（需要开启）。只在有会话等待恢复或正在执行时生效。
 
 以下情况不会自动恢复：你自己停止的会话，已暂停或已完成的目标，以及达到消费上限、登录失效、被策略拦截或对话过长。
@@ -73,6 +74,10 @@ pnpm bundle
 其他选项默认关闭，由你自行开启：允许恢复的时间段、保留的额度比例、保持额度窗口、防止睡眠和推送地址。
 **立即恢复**是你的明确要求，因此不受时间段和额度保留的限制。
 
+设置中的**额度窗口**决定何时、以何种方式开启新的窗口：
+
+![保持额度窗口的设置：时间段、对话、模型与消息内容](docs/images/settings.zh-CN.jpg)
+
 ## 使用命令行
 
 桌面端已包含 `codex-auto-continue` 程序，在 macOS 上位于
@@ -93,6 +98,7 @@ codex-auto-continue status
 | `watch`、`unwatch`、`pause`、`unpause`     | 选择要恢复哪些会话                  |
 | `recover <id>`                             | 立即检查，不再等待                  |
 | `set <id> --message <文本> --priority <n>` | 单独设置某个会话                    |
+| `models`                                   | 查看当前账号可以使用的模型          |
 | `log`                                      | 查看发生过什么                      |
 | `stats`                                    | 查看最近 30 天的恢复结果            |
 | `test-notification`                        | 检查通知设置                        |
@@ -135,6 +141,7 @@ codex-auto-continue config reserve_percent 20
 ## 文档
 
 - [通知](docs/guides/notifications.zh-CN.md)
+- [用其他 agent 操作](docs/guides/agent-skill.zh-CN.md)
 - [架构](docs/architecture/overview.zh-CN.md)
 - [恢复机制的调研与验证](docs/research/findings.zh-CN.md)
 - [相关项目](docs/research/related-projects.zh-CN.md)
@@ -146,6 +153,11 @@ codex-auto-continue config reserve_percent 20
 
 斯黄（[Snake-Konginchrist](https://github.com/Snake-Konginchrist)），个人网站 [snakekongin.com](https://snakekongin.com)。
 问题和建议请提交到 [Issues](https://github.com/Snake-Konginchrist/codex-auto-continue/issues)，应用的**关于**页中也有这些链接。
+
+## 赞赏
+
+本应用免费使用。如果它对你有帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snake_konginchrist) 或
+[Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin) 支持后续开发。
 
 ## 致谢
 

@@ -88,6 +88,9 @@ let settings: Settings = {
   reserve_percent: 0,
   keep_windows_open: false,
   keep_windows_session: null,
+  keep_windows_hours: null,
+  keep_windows_model: null,
+  keep_windows_message: "Reply with OK and nothing else.",
   keep_awake: false,
   notify_desktop: true,
   push_url: null,
@@ -117,7 +120,7 @@ function status() {
   });
   return {
     protocol: 1,
-    version: "0.2.0",
+    version: "0.3.0",
     enabled: settings.enabled,
     codex_version: "0.180.0",
     usage: {
@@ -147,6 +150,11 @@ function respond(request: ServiceRequest): unknown {
       }));
     case "tasks":
       return tasks;
+    case "models":
+      return [
+        { id: "gpt-6.3-astra", name: "GPT-6.3-Astra" },
+        { id: "gpt-6-luna", name: "GPT-6-Luna" },
+      ];
     case "events":
       return events;
     case "stats":
@@ -197,7 +205,7 @@ export const demoBackend: Backend = {
   setTrayLabels: () => Promise.resolve(),
   showNotification: () => Promise.resolve(),
   openLink: () => Promise.resolve(),
-  getAppVersion: () => Promise.resolve("0.2.0"),
-  checkUpdate: () => Promise.resolve("0.3.0"),
+  getAppVersion: () => Promise.resolve("0.3.0"),
+  checkUpdate: () => Promise.resolve("0.4.0"),
   installUpdate: () => Promise.reject(new Error("not available in the demo")),
 };

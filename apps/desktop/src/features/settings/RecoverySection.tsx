@@ -3,9 +3,12 @@ import { useTranslation } from "react-i18next";
 
 import { SettingRow } from "../../components/SettingRow";
 import { SettingSection } from "../../components/SettingSection";
-import { ActiveHoursRow } from "./ActiveHoursRow";
 import { NumberField, TextField } from "./fields";
+import { HoursRow } from "./HoursRow";
 import type { SectionProps } from "./section-props";
+
+/** 首次限制时使用的时间段：夜间恢复，白天的额度留给自己。 */
+const NIGHT = "22:00-08:00";
 
 export function RecoverySection({ settings, save }: SectionProps) {
   const { t } = useTranslation();
@@ -36,7 +39,14 @@ export function RecoverySection({ settings, save }: SectionProps) {
           onCommit={(resume_message) => void save({ resume_message })}
         />
       </SettingRow>
-      <ActiveHoursRow settings={settings} save={save} />
+      <HoursRow
+        id="active-hours"
+        label={t("settings.activeHours")}
+        hint={t("settings.activeHoursHint")}
+        hours={settings.active_hours}
+        initial={NIGHT}
+        onChange={(active_hours) => void save({ active_hours })}
+      />
       <SettingRow id="reserve" label={t("settings.reserve")} hint={t("settings.reserveHint")}>
         <NumberField
           id="reserve"

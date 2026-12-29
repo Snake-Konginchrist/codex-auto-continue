@@ -2,7 +2,7 @@
 
 [简体中文](matrix.zh-CN.md)
 
-As of version 0.2.0, December 2026.
+As of version 0.3.0, December 2026.
 
 ## Systems
 
@@ -20,6 +20,14 @@ On Linux, prefer the `deb` or `rpm` package. The programs in an AppImage are onl
 background service and start at login may not work after you close the app.
 
 In-app updates have been rehearsed on macOS with test builds. They were not tried on Linux or Windows.
+
+## New in 0.3.0
+
+| Feature                                  | macOS (arm64)                                                                                     | Windows and Linux                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------- |
+| Hours, model and text of window messages | Tested with a mock model server; the list of models was read from a real account                  | Tested in CI, the model on Linux only |
+| No second Dock icon after an update      | The order of exit and start is tested. A real update to a later version has not been possible yet | Not affected                          |
+| Skill for other agents                   | The read-only commands were run against the installed app. No agent on a phone has been tried     | Not tried                             |
 
 ## New in 0.2.0
 

@@ -5,7 +5,7 @@ use std::sync::{Arc, Mutex};
 use async_trait::async_trait;
 use cac_application::{Engine, Ports};
 use cac_domain::{
-    AgentClient, AgentError, Clock, Goal, GoalStatus, Notice, Notifier, ResumeChannel,
+    AgentClient, AgentError, AgentModel, Clock, Goal, GoalStatus, Notice, Notifier, ResumeChannel,
     ResumeProgress, ResumeReceipt, ResumeRequest, SessionId, SessionSnapshot, SessionSummary,
     Settings, Task, Turn, TurnOutcome, UsageSnapshot, UsageWindow, WakeLock,
 };
@@ -39,7 +39,8 @@ pub struct World {
     pub account: u64,
     /// 默认为很早的时间，使缓存总是过期，测试能立即看到额度变化。
     pub fetched_at: DateTime<Utc>,
-    pub ephemeral: usize,
+    /// 临时会话收到的消息与使用的模型。
+    pub ephemeral: Vec<(String, Option<String>)>,
     pub notices: Vec<Notice>,
     pub awake: bool,
 }
@@ -71,8 +72,12 @@ impl AgentClient for FakeClient {
         Some(self.0.lock().unwrap().account)
     }
 
-    async fn send_ephemeral(&self, _: &str) -> Result<(), AgentError> {
-        self.0.lock().unwrap().ephemeral += 1;
+    async fn models(&self) -> Result<Vec<AgentModel>, AgentError> {
+        Ok(vec![AgentModel { id: "small".into(), name: "Small".into() }])
+    }
+
+    async fn send_ephemeral(&self, message: &str, model: Option<&str>) -> Result<(), AgentError> {
+        self.0.lock().unwrap().ephemeral.push((message.into(), model.map(Into::into)));
         Ok(())
     }
 
@@ -179,7 +184,7 @@ impl Lab {
             used_percent: 10,
             account: 1,
             fetched_at: DateTime::UNIX_EPOCH,
-            ephemeral: 0,
+            ephemeral: Vec::new(),
             notices: Vec::new(),
             awake: false,
         })));

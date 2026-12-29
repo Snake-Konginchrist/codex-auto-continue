@@ -4,6 +4,7 @@
 //! 从而避免循环依赖，也便于将来接入其他 AI Agent。
 
 pub mod active_hours;
+pub mod agent_model;
 pub mod error;
 pub mod event;
 pub mod failure;
@@ -19,6 +20,7 @@ pub mod task_state;
 pub mod usage;
 
 pub use active_hours::ActiveHours;
+pub use agent_model::AgentModel;
 pub use error::{AgentError, DomainError, StorageError};
 pub use event::{EventKind, TaskEvent};
 pub use failure::FailureCategory;

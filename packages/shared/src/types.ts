@@ -125,10 +125,21 @@ export interface Settings {
   keep_windows_open: boolean;
   /** 保持窗口的消息发往哪个会话；为空时使用临时会话。 */
   keep_windows_session: string | null;
+  /** 只在这段时间内保持窗口；为空表示不限制。 */
+  keep_windows_hours: string | null;
+  /** 临时会话使用的模型；为空时使用默认模型。 */
+  keep_windows_model: string | null;
+  keep_windows_message: string;
   keep_awake: boolean;
   notify_desktop: boolean;
   push_url: string | null;
   language: string;
+}
+
+/** 当前账号可以使用的一个模型。 */
+export interface AgentModel {
+  id: string;
+  name: string;
 }
 
 /** 最近 30 天的恢复统计。 */
@@ -141,7 +152,8 @@ export interface RecoveryStats {
 
 /** 可发送给后台服务的请求。 */
 export type ServiceRequest =
-  | { method: "status" | "sessions" | "tasks" | "get_settings" | "stats" | "test_notification" }
+  | { method: "status" | "sessions" | "tasks" | "models" | "get_settings" }
+  | { method: "stats" | "test_notification" }
   | { method: "events"; params: { limit: number } }
   | {
       method: "watch" | "unwatch" | "pause" | "unpause" | "recover";

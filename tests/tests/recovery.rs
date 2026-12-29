@@ -143,12 +143,19 @@ async fn ephemeral_message_uses_the_model_but_leaves_no_session() {
     let lab = lab!();
     lab.model.behave(Behavior::Answer);
     let before = lab.model.request_count();
-    lab.client.send_ephemeral("KEEP-MARKER").await.unwrap();
+    lab.client.send_ephemeral("KEEP-MARKER", None).await.unwrap();
     assert!(lab.model.saw_text(before, "KEEP-MARKER"));
     assert!(lab.client.list_sessions().await.unwrap().is_empty());
 
+    // 选择的模型必须真正用于请求，而不只是被接受。
+    let models = lab.client.models().await.unwrap();
+    let chosen = models.last().unwrap().id.clone();
+    let before = lab.model.request_count();
+    lab.client.send_ephemeral("KEEP-MARKER", Some(&chosen)).await.unwrap();
+    assert!(lab.model.saw_text(before, &format!("\"model\":\"{chosen}\"")));
+
     lab.model.behave(Behavior::UsageLimit);
-    assert!(lab.client.send_ephemeral("KEEP-MARKER").await.is_err());
+    assert!(lab.client.send_ephemeral("KEEP-MARKER", None).await.is_err());
     lab.client.shutdown().await;
 }
 

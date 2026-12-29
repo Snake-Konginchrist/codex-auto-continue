@@ -51,5 +51,14 @@ pub async fn install_update(
         service::ensure_running(&client).await?;
         return Err(error);
     }
-    app.restart()
+    // 无法安排重新打开时，退回到框架自带的方式。
+    match cac_platform::relaunch_after_exit() {
+        Ok(true) => app.exit(0),
+        Ok(false) => app.restart(),
+        Err(error) => {
+            eprintln!("cannot schedule the relaunch: {error}");
+            app.restart();
+        }
+    }
+    Ok(())
 }

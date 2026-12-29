@@ -4,8 +4,8 @@ use std::collections::HashSet;
 
 use async_trait::async_trait;
 use cac_domain::{
-    AgentClient, AgentError, ResumeChannel, ResumeProgress, ResumeReceipt, ResumeRequest,
-    SessionId, SessionSnapshot, SessionSummary, UsageSnapshot,
+    AgentClient, AgentError, AgentModel, ResumeChannel, ResumeProgress, ResumeReceipt,
+    ResumeRequest, SessionId, SessionSnapshot, SessionSummary, UsageSnapshot,
 };
 use chrono::Utc;
 use serde_json::{Value, json};
@@ -17,7 +17,8 @@ use crate::mapping;
 use crate::monitor::MonitorConnection;
 use crate::owned::{OwnedRuns, StartError};
 use crate::protocol::{
-    GoalGetResponse, Page, RateLimitsResponse, ThreadReadResponse, ThreadWire, TurnWire, method,
+    GoalGetResponse, ModelWire, Page, RateLimitsResponse, ThreadReadResponse, ThreadWire, TurnWire,
+    method,
 };
 use crate::rpc::{CodexCommand, RpcClient};
 
@@ -64,8 +65,15 @@ impl AgentClient for CodexClient {
         identity::account(&command).map(|account| account.marker())
     }
 
-    async fn send_ephemeral(&self, message: &str) -> Result<(), AgentError> {
-        ephemeral::send(&self.monitor.command()?, message).await
+    async fn models(&self) -> Result<Vec<AgentModel>, AgentError> {
+        // 数量很少，默认的一页就能包含全部，因此不翻页。
+        let page: Page<ModelWire> =
+            self.monitor.get().await?.call(method::MODEL_LIST, json!({})).await?;
+        Ok(page.data.into_iter().map(mapping::model).collect())
+    }
+
+    async fn send_ephemeral(&self, message: &str, model: Option<&str>) -> Result<(), AgentError> {
+        ephemeral::send(&self.monitor.command()?, message, model).await
     }
 
     async fn list_sessions(&self) -> Result<Vec<SessionSummary>, AgentError> {

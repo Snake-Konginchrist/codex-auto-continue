@@ -417,7 +417,7 @@ dependencies = [
 
 [[package]]
 name = "cac-adapter-codex"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "cac-domain",
@@ -431,7 +431,7 @@ dependencies = [
 
 [[package]]
 name = "cac-application"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "cac-domain",
@@ -446,7 +446,7 @@ dependencies = [
 
 [[package]]
 name = "cac-config"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-domain",
  "tempfile",
@@ -456,7 +456,7 @@ dependencies = [
 
 [[package]]
 name = "cac-desktop"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-ipc",
  "cac-platform",
@@ -472,7 +472,7 @@ dependencies = [
 
 [[package]]
 name = "cac-domain"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "chrono",
@@ -482,7 +482,7 @@ dependencies = [
 
 [[package]]
 name = "cac-integration-tests"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-adapter-codex",
  "cac-domain",
@@ -494,7 +494,7 @@ dependencies = [
 
 [[package]]
 name = "cac-ipc"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "cac-domain",
@@ -511,7 +511,7 @@ dependencies = [
 
 [[package]]
 name = "cac-notify"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-domain",
  "cac-platform",
@@ -525,7 +525,7 @@ dependencies = [
 
 [[package]]
 name = "cac-platform"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "directories",
  "keepawake",
@@ -536,7 +536,7 @@ dependencies = [
 
 [[package]]
 name = "cac-recovery"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-domain",
  "chrono",
@@ -544,7 +544,7 @@ dependencies = [
 
 [[package]]
 name = "cac-storage"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "cac-domain",
@@ -753,7 +753,7 @@ checksum = "0c9ea0ac24bc397ab3c98583a3c9ba74fa56b09a4449bbe172b9b1ddb016027a"
 
 [[package]]
 name = "codex-auto-continue"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "cac-domain",
  "cac-ipc",
@@ -768,7 +768,7 @@ dependencies = [
 
 [[package]]
 name = "codex-auto-continue-daemon"
-version = "0.2.0"
+version = "0.3.0"
 dependencies = [
  "async-trait",
  "cac-adapter-codex",

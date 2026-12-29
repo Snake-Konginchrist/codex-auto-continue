@@ -1,6 +1,6 @@
 //! 终端输出格式。
 
-use cac_domain::{RecoveryStats, SessionOverview, Settings, Task, TaskEvent};
+use cac_domain::{AgentModel, RecoveryStats, SessionOverview, Settings, Task, TaskEvent};
 use cac_ipc::StatusReply;
 use chrono::{DateTime, Local, Utc};
 use serde::Serialize;
@@ -84,6 +84,12 @@ pub fn events(events: &[TaskEvent]) {
             short(event.session_id.as_str()),
             event.kind
         );
+    }
+}
+
+pub fn models(models: &[AgentModel]) {
+    for model in models {
+        println!("{:<22} {}", model.id, model.name);
     }
 }
 

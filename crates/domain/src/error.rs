@@ -15,6 +15,9 @@ pub enum DomainError {
     /// 配置项取值不合理。
     #[error("invalid setting {field}: {reason}")]
     InvalidSetting { field: &'static str, reason: String },
+    /// 无法识别的时间段。多项设置使用时间段，因此不包含设置名称。
+    #[error("expected two different times such as 22:00-08:00")]
+    InvalidHours,
 }
 
 /// 与外部 Agent 客户端交互时的错误。

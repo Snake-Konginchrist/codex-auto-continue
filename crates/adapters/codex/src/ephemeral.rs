@@ -14,9 +14,13 @@ use crate::rpc::{CodexCommand, Notification, RpcClient};
 
 const TURN_TIMEOUT: Duration = Duration::from_secs(60);
 
-pub(crate) async fn send(command: &CodexCommand, message: &str) -> Result<(), AgentError> {
+pub(crate) async fn send(
+    command: &CodexCommand,
+    message: &str,
+    model: Option<&str>,
+) -> Result<(), AgentError> {
     let (rpc, mut notifications) = RpcClient::connect(command).await?;
-    let result = run(&rpc, &mut notifications, message).await;
+    let result = run(&rpc, &mut notifications, message, model).await;
     rpc.close().await;
     result
 }
@@ -25,9 +29,12 @@ async fn run(
     rpc: &RpcClient,
     notifications: &mut mpsc::UnboundedReceiver<Notification>,
     message: &str,
+    model: Option<&str>,
 ) -> Result<(), AgentError> {
     let params = json!({
         "ephemeral": true,
+        // 空值表示使用用户在 Codex 中设置的默认模型。
+        "model": model,
         // 使用与任何项目无关的目录，避免读取用户的项目说明而增加消耗。
         "cwd": std::env::temp_dir(),
         "disableImplicitProjectTrust": true,

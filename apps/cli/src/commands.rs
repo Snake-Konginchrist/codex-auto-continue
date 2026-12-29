@@ -1,6 +1,8 @@
 //! 各子命令的执行。
 
-use cac_domain::{RecoveryStats, SessionId, SessionOverview, Settings, Task, TaskEvent};
+use cac_domain::{
+    AgentModel, RecoveryStats, SessionId, SessionOverview, Settings, Task, TaskEvent,
+};
 use cac_ipc::{IpcClient, Request, StatusReply, TaskPatch};
 use cac_platform::AppPaths;
 use serde_json::Value;
@@ -59,6 +61,10 @@ pub async fn run(cli: Cli) -> Result<(), CliError> {
             let events: Vec<TaskEvent> = client.call(&Request::Events { limit }).await?;
             output::show(json, &events, |events| output::events(events))
         }
+        Command::Models => {
+            let models: Vec<AgentModel> = client.call(&Request::Models).await?;
+            output::show(json, &models, |models| output::models(models))
+        }
         Command::Stats => {
             let stats: RecoveryStats = client.call(&Request::Stats).await?;
             output::show(json, &stats, output::stats)
@@ -92,7 +98,9 @@ async fn config(
     let mut settings: Settings = client.call(&Request::GetSettings).await?;
     if let Some((key, value)) = change {
         settings = client
-            .call(&Request::SaveSettings { settings: with_setting(&settings, &key, &value)? })
+            .call(&Request::SaveSettings {
+                settings: Box::new(with_setting(&settings, &key, &value)?),
+            })
             .await?;
     }
     output::show(json, &settings, output::settings)
@@ -109,7 +117,8 @@ fn with_setting(settings: &Settings, key: &str, value: &str) -> Result<Settings,
     } else {
         serde_json::from_str(value).unwrap_or_else(|_| Value::String(value.to_owned()))
     };
-    Ok(serde_json::from_value(encoded)?)
+    serde_json::from_value(encoded)
+        .map_err(|reason| CliError::InvalidValue { key: key.to_owned(), reason })
 }
 
 #[cfg(test)]

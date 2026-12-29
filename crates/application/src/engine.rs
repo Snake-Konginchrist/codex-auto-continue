@@ -3,9 +3,9 @@
 use std::sync::Arc;
 
 use cac_domain::{
-    AgentClient, AgentError, Clock, EventKind, Hold, Notice, NoticeKind, Notifier, RecoveryStats,
-    SessionId, SessionOverview, SessionSnapshot, Settings, Task, TaskEvent, TaskRepository,
-    UsageSnapshot, WakeLock,
+    AgentClient, AgentError, AgentModel, Clock, EventKind, Hold, Notice, NoticeKind, Notifier,
+    RecoveryStats, SessionId, SessionOverview, SessionSnapshot, Settings, Task, TaskEvent,
+    TaskRepository, UsageSnapshot, WakeLock,
 };
 use cac_recovery::{Assessment, assess, hold_reason};
 use chrono::{DateTime, TimeDelta, Utc};
@@ -101,6 +101,11 @@ impl Engine {
 
     pub async fn events(&self, limit: u32) -> Result<Vec<TaskEvent>, EngineError> {
         Ok(self.repository.recent_events(limit).await?)
+    }
+
+    /// 当前账号可以使用的模型。
+    pub async fn models(&self) -> Result<Vec<AgentModel>, EngineError> {
+        Ok(self.client.models().await?)
     }
 
     /// 最近一段时间的恢复统计。

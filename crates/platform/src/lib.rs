@@ -7,6 +7,7 @@ mod codex_locator;
 mod launcher;
 mod notification;
 mod paths;
+mod relaunch;
 mod wake_lock;
 
 pub use autostart::{Autostart, AutostartError};
@@ -14,4 +15,5 @@ pub use codex_locator::find_codex;
 pub use launcher::{LaunchError, SingleInstance, find_daemon, spawn_daemon};
 pub use notification::show_notification;
 pub use paths::{AppPaths, PathError};
+pub use relaunch::relaunch_after_exit;
 pub use wake_lock::SleepBlocker;

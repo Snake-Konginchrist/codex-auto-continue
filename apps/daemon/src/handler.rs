@@ -41,6 +41,7 @@ impl Handler {
             Request::Status => encode(self.status().await),
             Request::Sessions => encode(engine.sessions().await?),
             Request::Tasks => encode(engine.tasks().await?),
+            Request::Models => encode(engine.models().await?),
             Request::Events { limit } => encode(engine.events(limit).await?),
             Request::Watch { session_id } => encode(engine.watch(&session_id).await?),
             Request::Unwatch { session_id } => encode(engine.unwatch(&session_id).await?),
@@ -56,7 +57,7 @@ impl Handler {
                 encode(self.notifications.test(&engine.settings().await).await?)
             }
             Request::GetSettings => encode(engine.settings().await),
-            Request::SaveSettings { settings } => encode(self.save_settings(settings).await?),
+            Request::SaveSettings { settings } => encode(self.save_settings(*settings).await?),
             Request::Shutdown => {
                 // 没有接收者说明服务已在停止过程中。
                 let _ = self.stop.send(true);

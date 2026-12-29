@@ -2,15 +2,12 @@
 
 use cac_domain::{
     AgentError, GoalStatus, Hold, ResumeMode, ResumeProgress, ResumeReceipt, ResumeRequest,
-    SessionId, SessionSnapshot,
+    SessionId, SessionSnapshot, Settings,
 };
 use cac_recovery::{Assessment, assess, has_idle_window};
 use chrono::{DateTime, TimeDelta, Utc};
 
 use crate::engine::Engine;
-
-/// 窗口从第一次使用时开始计时，内容并不重要，越短消耗越少。
-const MESSAGE: &str = "Reply with OK and nothing else.";
 
 /// 两次发送之间的最短间隔。服务端更新额度需要时间，过早重复只会浪费额度。
 const MIN_INTERVAL_MINUTES: i64 = 15;
@@ -47,6 +44,10 @@ impl Engine {
         if !settings.enabled || !settings.keep_windows_open || hold == Some(Hold::QuotaReserve) {
             return;
         }
+        let local_time = self.clock.local_time();
+        if settings.keep_windows_hours.is_some_and(|hours| !hours.contains(local_time)) {
+            return;
+        }
         let Some(usage) = self.status().await.usage else { return };
         let now = self.clock.now();
         {
@@ -60,7 +61,7 @@ impl Engine {
             }
             keeper.sent(now);
         }
-        match self.send_keep_message(settings.keep_windows_session.as_ref(), now).await {
+        match self.send_keep_message(&settings, now).await {
             Ok(()) => tracing::info!("已使额度窗口开始计时"),
             Err(error) => tracing::warn!(%error, "未能使额度窗口开始计时"),
         }
@@ -69,31 +70,44 @@ impl Engine {
 
     async fn send_keep_message(
         &self,
-        session: Option<&SessionId>,
+        settings: &Settings,
         now: DateTime<Utc>,
     ) -> Result<(), AgentError> {
         self.withdraw_queued().await?;
-        let Some(id) = session else {
-            return self.client.send_ephemeral(MESSAGE).await;
+        let Some(id) = &settings.keep_windows_session else {
+            return self.send_temporary(settings).await;
         };
         // 会话可能已被删除，此时与其他不适合的情况一样改用临时会话。
         let turn_id = match self.client.inspect(id).await {
             Ok(snapshot) if can_take_message(&snapshot) => snapshot.last_turn.map(|turn| turn.id),
             _ => {
                 tracing::info!(session = %id, "指定的会话目前不适合接收消息，改用临时会话");
-                return self.client.send_ephemeral(MESSAGE).await;
+                return self.send_temporary(settings).await;
             }
         };
         let request = ResumeRequest {
             session_id: id.clone(),
             mode: ResumeMode::Message,
-            message: MESSAGE.to_owned(),
+            message: settings.keep_windows_message.clone(),
             idempotency_key: format!("cac-keep-{}", now.timestamp()),
             baseline_turn_id: turn_id,
         };
         let receipt = self.client.resume(request).await?;
         self.keeper.lock().await.queued = Some((id.clone(), receipt));
         Ok(())
+    }
+
+    /// 模型只用于临时会话：在用户的会话中更换模型会影响之后的每一轮。
+    async fn send_temporary(&self, settings: &Settings) -> Result<(), AgentError> {
+        let mut model = settings.keep_windows_model.as_deref();
+        if let Some(chosen) = model {
+            // 切换账号或套餐后，原来选择的模型可能不再可用。
+            if !self.client.models().await?.iter().any(|known| known.id == chosen) {
+                tracing::info!(model = chosen, "选择的模型目前不可用，改用默认模型");
+                model = None;
+            }
+        }
+        self.client.send_ephemeral(&settings.keep_windows_message, model).await
     }
 
     /// 会话在别处打开但对方没有响应时，上一条消息仍在排队。先撤回，避免越积越多。

@@ -1,14 +1,15 @@
 //! 协议数据到领域模型的转换，集中处理 Codex 特有的取值。
 
 use cac_domain::{
-    FailureCategory, Goal, GoalStatus, SessionId, SessionSummary, Turn, TurnOutcome, UsageSnapshot,
-    UsageWindow,
+    AgentModel, FailureCategory, Goal, GoalStatus, SessionId, SessionSummary, Turn, TurnOutcome,
+    UsageSnapshot, UsageWindow,
 };
 use chrono::{DateTime, Utc};
 use serde_json::Value;
 
 use crate::protocol::{
-    GoalStatusWire, GoalWire, RateLimitsResponse, ThreadWire, TurnStatusWire, TurnWire, WindowWire,
+    GoalStatusWire, GoalWire, ModelWire, RateLimitsResponse, ThreadWire, TurnStatusWire, TurnWire,
+    WindowWire,
 };
 
 /// 列表中标题的最大字符数。
@@ -21,6 +22,10 @@ pub(crate) fn version(user_agent: &str) -> String {
         .and_then(|(_, rest)| rest.split_whitespace().next())
         .unwrap_or(user_agent)
         .to_owned()
+}
+
+pub(crate) fn model(model: ModelWire) -> AgentModel {
+    AgentModel { id: model.model, name: model.display_name }
 }
 
 pub(crate) fn summary(thread: ThreadWire) -> SessionSummary {

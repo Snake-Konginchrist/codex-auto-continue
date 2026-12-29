@@ -72,16 +72,16 @@ async fn starts_idle_windows_without_repeating_too_often() {
     idle_window(&lab, 0);
     lab.advance(0).await;
     lab.advance(60).await;
-    assert_eq!(lab.world(|world| world.ephemeral), 1);
+    assert_eq!(lab.world(|world| world.ephemeral.len()), 1);
 
     // 窗口已经开始：重置时间不再后移，即使用量仍显示为 0 也不发送。
     lab.world(|world| world.fetched_at = start() + TimeDelta::minutes(30));
     lab.advance(1800).await;
-    assert_eq!(lab.world(|world| world.ephemeral), 1);
+    assert_eq!(lab.world(|world| world.ephemeral.len()), 1);
 
     idle_window(&lab, 310);
     lab.advance(16_800).await;
-    assert_eq!(lab.world(|world| world.ephemeral), 2);
+    assert_eq!(lab.world(|world| world.ephemeral.len()), 2);
 }
 
 #[tokio::test]
@@ -104,7 +104,34 @@ async fn sends_to_the_chosen_session_only_while_it_is_idle() {
         lab.world(|world| world.allowed = Some(true));
         idle_window(&lab, 0);
         lab.advance(0).await;
-        assert_eq!((resumed(&lab), lab.world(|world| world.ephemeral)), (expected, 1 - expected));
+        assert_eq!(
+            (resumed(&lab), lab.world(|world| world.ephemeral.len())),
+            (expected, 1 - expected)
+        );
+    }
+}
+
+#[tokio::test]
+async fn keeps_windows_with_the_chosen_hours_model_and_message() {
+    // 测试的起始时间是 08:00。模型不可用时改用默认模型，而不是一直失败。
+    for (model, used) in [("small", Some("small")), ("gone", None)] {
+        let settings = Settings {
+            keep_windows_open: true,
+            keep_windows_hours: Some("09:00-18:00".parse().unwrap()),
+            keep_windows_model: Some(model.into()),
+            keep_windows_message: "hi".into(),
+            ..Settings::default()
+        };
+        let lab = Lab::new(vec![session("a", "t1", TurnOutcome::Completed)], settings).await;
+        lab.world(|world| world.allowed = Some(true));
+        idle_window(&lab, 0);
+        lab.advance(0).await;
+        assert!(lab.world(|world| world.ephemeral.is_empty()));
+
+        idle_window(&lab, 60);
+        lab.advance(3600).await;
+        let sent = lab.world(|world| world.ephemeral.clone());
+        assert_eq!(sent, [("hi".to_owned(), used.map(str::to_owned))]);
     }
 }
 

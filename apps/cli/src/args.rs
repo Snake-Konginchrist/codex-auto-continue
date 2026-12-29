@@ -58,6 +58,8 @@ pub enum Command {
         #[arg(long, short = 'n', default_value_t = 30)]
         limit: u32,
     },
+    /// List the models your account can use.
+    Models,
     /// Show recovery results of the last 30 days.
     Stats,
     /// Send a test notification using the current settings.

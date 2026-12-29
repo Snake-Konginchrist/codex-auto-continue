@@ -81,7 +81,18 @@ A window that has not started shows no usage and a reset time that is always one
 then sends one short message in an ephemeral thread, which Codex does not store. If the user chose a session,
 the message goes there, but only while that session is idle: after an error it would hide the interruption,
 and with an active goal it would start autonomous work. Two messages are at least 15 minutes apart, and the
-pause doubles up to 5 hours while no window appears to start.
+pause doubles up to 5 hours while no window appears to start. The user can limit the hours, which are separate from
+the hours for resuming, and change the text.
+
+A chosen model applies only to the ephemeral thread, because changing the model of a real session would affect its later
+turns. The engine compares it with the list from `model/list` before each message and uses the default if the
+account cannot use it any more.
+
+## Restart after an update
+
+On macOS, a small shell process waits until the desktop app has exited and then opens the new version. If both ran at the
+same time, macOS would treat them as two apps and add a second Dock icon next to the pinned one. The other systems
+use the restart of Tauri.
 
 ## Notifications
 

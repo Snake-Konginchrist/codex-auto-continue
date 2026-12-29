@@ -10,6 +10,7 @@ use serde_json::Value;
 pub(crate) mod method {
     pub const INITIALIZE: &str = "initialize";
     pub const INITIALIZED: &str = "initialized";
+    pub const MODEL_LIST: &str = "model/list";
     pub const RATE_LIMITS_READ: &str = "account/rateLimits/read";
     pub const THREAD_LIST: &str = "thread/list";
     pub const THREAD_READ: &str = "thread/read";
@@ -38,6 +39,14 @@ pub(crate) struct Page<T> {
     pub data: Vec<T>,
     #[serde(default)]
     pub next_cursor: Option<String>,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub(crate) struct ModelWire {
+    /// 发起执行时使用的名称。
+    pub model: String,
+    pub display_name: String,
 }
 
 #[derive(Debug, Deserialize)]
