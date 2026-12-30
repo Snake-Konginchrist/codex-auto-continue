@@ -15,17 +15,30 @@ Codex Auto Continue。只要有一个能从手机上使用的 agent，你不在�
 
 ## 安装
 
-把文件夹复制到 agent 读取 skill 的位置，然后新建一个对话：
+skill 只有一个文件，放到 agent 读取 skill 的位置，然后新建一个对话即可。
+
+Claude Code，macOS 或 Linux：
 
 ```bash
-git clone --depth 1 https://github.com/Snake-Konginchrist/codex-auto-continue.git
-mkdir -p ~/.claude/skills ~/.agents/skills
-cp -R codex-auto-continue/skills/codex-auto-continue ~/.claude/skills/
-cp -R codex-auto-continue/skills/codex-auto-continue ~/.agents/skills/
+mkdir -p ~/.claude/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.claude/skills/codex-auto-continue/SKILL.md
 ```
 
-Claude Code 读取 `~/.claude/skills`，Codex 读取 `~/.agents/skills`。在 Windows 上，这些文件夹位于 `%USERPROFILE%` 中。
-skill 更新后需要重新复制。
+Codex，macOS 或 Linux：
+
+```bash
+mkdir -p ~/.agents/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.agents/skills/codex-auto-continue/SKILL.md
+```
+
+Windows 请在 PowerShell 中运行。下面用于 Claude Code；用于 Codex 时，把 `.claude` 换成 `.agents`：
+
+```powershell
+mkdir -Force "$HOME\.claude\skills\codex-auto-continue"
+iwr https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -OutFile "$HOME\.claude\skills\codex-auto-continue\SKILL.md"
+```
+
+再次运行同样的命令即可更新 skill。
 
 ## 可以怎么说
 
@@ -40,4 +53,4 @@ skill 更新后需要重新复制。
 
 ## 测试情况
 
-只读的命令已在 macOS（arm64）上用 0.2.0 版本运行过。Windows 和 Linux 的路径来自安装包的规则，没有实际试过。尚未在手机上通过远程 agent 试用。
+只读的命令已在 macOS（arm64）上用 0.2.0 版本运行过。Windows 和 Linux 的路径来自安装包的规则，没有实际试过，PowerShell 命令也没有试过。尚未在手机上通过远程 agent 试用。

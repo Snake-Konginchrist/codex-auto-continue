@@ -18,17 +18,30 @@ Do not use Codex itself for this with the same account: when its usage is exhaus
 
 ## Install
 
-Copy the folder to where your agent looks for skills, then start a new conversation:
+The skill is one file. Put it where your agent looks for skills, then start a new conversation.
+
+Claude Code, on macOS or Linux:
 
 ```bash
-git clone --depth 1 https://github.com/Snake-Konginchrist/codex-auto-continue.git
-mkdir -p ~/.claude/skills ~/.agents/skills
-cp -R codex-auto-continue/skills/codex-auto-continue ~/.claude/skills/
-cp -R codex-auto-continue/skills/codex-auto-continue ~/.agents/skills/
+mkdir -p ~/.claude/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.claude/skills/codex-auto-continue/SKILL.md
 ```
 
-Claude Code reads `~/.claude/skills`, and Codex reads `~/.agents/skills`. On Windows these folders are in
-`%USERPROFILE%`. Copy the folder again after an update.
+Codex, on macOS or Linux:
+
+```bash
+mkdir -p ~/.agents/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.agents/skills/codex-auto-continue/SKILL.md
+```
+
+On Windows, in PowerShell. This is for Claude Code; for Codex, write `.agents` instead of `.claude`:
+
+```powershell
+mkdir -Force "$HOME\.claude\skills\codex-auto-continue"
+iwr https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -OutFile "$HOME\.claude\skills\codex-auto-continue\SKILL.md"
+```
+
+Run the same commands again to update the skill.
 
 ## What you can say
 
@@ -45,4 +58,4 @@ technical barriers: an agent that can run commands on your computer can do every
 ## What was tested
 
 The commands that only read were run on macOS (arm64) with version 0.2.0. The paths for Windows and Linux come from the installers and
-were not tried. No remote agent on a phone has been tried yet.
+were not tried, and neither were the PowerShell commands. No remote agent on a phone has been tried yet.

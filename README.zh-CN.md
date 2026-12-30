@@ -112,6 +112,30 @@ codex-auto-continue config active_hours 22:00-08:00
 codex-auto-continue config reserve_percent 20
 ```
 
+## 为其他 agent 安装 skill
+
+装上 skill 后，Claude Code 等 agent 可以替你查看 Codex 额度，并继续中断的会话。如果你能从手机上使用这个 agent，就不必守在电脑旁。
+agent 需要运行在使用 Codex 的那台电脑上。
+
+skill 只有一个文件，放到 agent 读取 skill 的位置，然后新建一个对话即可。
+
+Claude Code，macOS 或 Linux：
+
+```bash
+mkdir -p ~/.claude/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.claude/skills/codex-auto-continue/SKILL.md
+```
+
+Codex，macOS 或 Linux：
+
+```bash
+mkdir -p ~/.agents/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.agents/skills/codex-auto-continue/SKILL.md
+```
+
+之后就可以直接说“有哪些 Codex 会话中断了？”或“等额度恢复后继续它”。Windows 的安装方法、如何更新以及使用限制见
+[详细说明](docs/guides/agent-skill.zh-CN.md)。
+
 ## 恢复目标与发送消息的区别
 
 | 会话                       | 没有在别处打开                     | 正在桌面端或终端中打开                     |

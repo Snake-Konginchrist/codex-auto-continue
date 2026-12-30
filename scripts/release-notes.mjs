@@ -6,7 +6,7 @@
  * 标签或更新日志与 Cargo.toml 中的版本号不一致时报错，避免发布名称与应用内显示的版本不同。
  * 省略标签时只核对更新日志。
  */
-import { readNotes, readVersion, REPOSITORY } from "./changelog.mjs";
+import { joinWrappedLines, readNotes, readVersion, REPOSITORY } from "./changelog.mjs";
 
 // 发布页统一使用英文；文件名由 collect-release.mjs 决定。
 const INSTALLERS = [
@@ -41,4 +41,4 @@ const tag = process.argv[2];
 if (tag && tag !== `v${version}`) throw new Error(`Tag ${tag} does not match version ${version}`);
 
 const changelog = `**Full changelog**: ${REPOSITORY}/blob/v${version}/CHANGELOG.md`;
-console.log([readNotes(version), downloads(version), changelog].join("\n\n"));
+console.log([readNotes(version), joinWrappedLines(downloads(version)), changelog].join("\n\n"));

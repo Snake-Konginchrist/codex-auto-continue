@@ -131,6 +131,31 @@ codex-auto-continue config active_hours 22:00-08:00
 codex-auto-continue config reserve_percent 20
 ```
 
+## Install the skill for other agents
+
+With the skill, an agent such as Claude Code can check your Codex usage and continue interrupted sessions for you. If you
+can reach that agent from your phone, you do not need to be at the computer. The agent has to run on the computer where
+Codex runs.
+
+The skill is one file. Put it where your agent looks for skills, then start a new conversation.
+
+Claude Code, on macOS or Linux:
+
+```bash
+mkdir -p ~/.claude/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.claude/skills/codex-auto-continue/SKILL.md
+```
+
+Codex, on macOS or Linux:
+
+```bash
+mkdir -p ~/.agents/skills/codex-auto-continue
+curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-continue/main/skills/codex-auto-continue/SKILL.md -o ~/.agents/skills/codex-auto-continue/SKILL.md
+```
+
+Then ask, for example, "Which Codex sessions were interrupted?" or "Continue it when usage returns". The
+[guide](docs/guides/agent-skill.md) covers Windows, updates and limits.
+
 ## Goals and messages are different
 
 | Session                          | Not open anywhere                                | Open in ChatGPT Desktop or a terminal                                  |

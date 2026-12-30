@@ -25,8 +25,39 @@ function section(file, version) {
   return body.join("\n").trim();
 }
 
+/** 单独成行的内容：列表项、标题、表格与引用。 */
+const STARTS_BLOCK = /^\s*([-*+] |\d+\. |#|\||>)/;
+/** 之后的文字不能接在同一行的内容：标题与表格。 */
+const ENDS_BLOCK = /^\s*(#|\|)/;
+
+/**
+ * 把手动折行的文字接回一行。
+ *
+ * 普通文档会忽略段落中的换行，发布页却会原样显示，使句子从中间断开。代码块保持原样。
+ */
+export function joinWrappedLines(markdown) {
+  const lines = [];
+  let inCode = false;
+  for (const line of markdown.split("\n")) {
+    const isFence = line.trimStart().startsWith("```");
+    const previous = lines.at(-1) ?? "";
+    const continues =
+      !inCode &&
+      !isFence &&
+      line.trim() !== "" &&
+      previous.trim() !== "" &&
+      !previous.trimStart().startsWith("```") &&
+      !STARTS_BLOCK.test(line) &&
+      !ENDS_BLOCK.test(previous);
+    if (continues) lines[lines.length - 1] = `${previous.trimEnd()} ${line.trim()}`;
+    else lines.push(line);
+    if (isFence) inCode = !inCode;
+  }
+  return lines.join("\n");
+}
+
 /** 返回英文说明，同时确认所有语言的更新日志都已包含该版本。 */
 export function readNotes(version) {
   const [notes] = CHANGELOGS.map((file) => section(file, version));
-  return notes;
+  return joinWrappedLines(notes);
 }
