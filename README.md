@@ -209,7 +209,7 @@ The **About** page of the app has the same links.
 
 ## Support
 
-The app is free. If it is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/snake_konginchrist) or
+The app is free. If it is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/snakekongin) or
 [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin).
 
 ## Thanks

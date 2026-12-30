@@ -180,7 +180,7 @@ curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-conti
 
 ## 赞赏
 
-本应用免费使用。如果它对你有帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snake_konginchrist) 或
+本应用免费使用。如果它对你有帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snakekongin) 或
 [Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin) 支持后续开发。
 
 ## 致谢
