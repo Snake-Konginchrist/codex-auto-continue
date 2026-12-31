@@ -2,7 +2,7 @@
 
 [简体中文](matrix.zh-CN.md)
 
-As of version 0.3.0, December 2026.
+As of version 0.3.1, January 2027.
 
 ## Systems
 

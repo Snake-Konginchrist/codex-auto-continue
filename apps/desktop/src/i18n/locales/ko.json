@@ -185,6 +185,8 @@
     "website": "제작자 웹사이트",
     "github": "제작자 GitHub",
     "source": "소스 코드",
-    "open": "열기"
+    "open": "열기",
+    "wechat": "WeChat 후원 코드",
+    "wechatHint": "WeChat으로 스캔하면 개발자를 후원할 수 있습니다."
   }
 }

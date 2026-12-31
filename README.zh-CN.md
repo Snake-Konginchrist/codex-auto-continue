@@ -180,13 +180,35 @@ curl -fsSL https://raw.githubusercontent.com/Snake-Konginchrist/codex-auto-conti
 
 ## 赞赏
 
-本应用免费使用。如果它对你有帮助，欢迎通过 [Ko-fi](https://ko-fi.com/snakekongin) 或
-[Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin) 支持后续开发。
+本应用免费使用。如果它对你有帮助，欢迎通过 Ko-fi 或 Buy Me a Coffee 支持后续开发，也可以用微信扫一扫赞赏码。
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://ko-fi.com/snakekongin"><img src="https://ko-fi.com/img/githubbutton_sm.svg" width="220" alt="通过 Ko-fi 赞赏" /></a>
+      <br /><br />
+      <a href="https://www.buymeacoffee.com/snakekongin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="220" alt="通过 Buy Me a Coffee 赞赏" /></a>
+    </td>
+    <td align="center">
+      <img src="apps/desktop/src/features/about/wechat-reward.jpg" width="240" alt="微信赞赏码" />
+    </td>
+  </tr>
+</table>
 
 ## 致谢
 
 本项目的灵感来自 [CodexReset](https://github.com/boyso/codex-reset)，代码为独立编写。其他提供过帮助的项目列在
 [相关项目](docs/research/related-projects.zh-CN.md)中。
+
+## 星标历史
+
+<a href="https://www.star-history.com/?repos=Snake-Konginchrist%2Fcodex-auto-continue&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left" />
+    <img alt="Codex Auto Continue 的星标历史" src="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left" />
+  </picture>
+</a>
 
 ## 许可证
 

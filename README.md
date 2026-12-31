@@ -209,14 +209,37 @@ The **About** page of the app has the same links.
 
 ## Support
 
-The app is free. If it is useful to you, you can support its development on [Ko-fi](https://ko-fi.com/snakekongin) or
-[Buy Me a Coffee](https://www.buymeacoffee.com/snakekongin).
+The app is free. If it is useful to you, you can support its development on Ko-fi or Buy Me a Coffee, or scan the code
+with WeChat.
+
+<table align="center">
+  <tr>
+    <td align="center">
+      <a href="https://ko-fi.com/snakekongin"><img src="https://ko-fi.com/img/githubbutton_sm.svg" width="220" alt="Support me on Ko-fi" /></a>
+      <br /><br />
+      <a href="https://www.buymeacoffee.com/snakekongin"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" width="220" alt="Buy Me a Coffee" /></a>
+    </td>
+    <td align="center">
+      <img src="apps/desktop/src/features/about/wechat-reward.jpg" width="240" alt="WeChat reward code" />
+    </td>
+  </tr>
+</table>
 
 ## Thanks
 
 [CodexReset](https://github.com/boyso/codex-reset) inspired this project. The code here is written
 independently. Other projects that helped are listed under
 [related projects](docs/research/related-projects.md).
+
+## Star history
+
+<a href="https://www.star-history.com/?repos=Snake-Konginchrist%2Fcodex-auto-continue&type=date&legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left" />
+    <img alt="Star history of Codex Auto Continue" src="https://api.star-history.com/chart?repos=Snake-Konginchrist/codex-auto-continue&type=date&legend=top-left" />
+  </picture>
+</a>
 
 ## License
 

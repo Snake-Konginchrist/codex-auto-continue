@@ -84,6 +84,11 @@ mod tests {
         let first = SingleInstance::acquire(&path).unwrap();
         assert!(matches!(SingleInstance::acquire(&path), Err(LaunchError::AlreadyRunning)));
         drop(first);
-        assert!(SingleInstance::acquire(&path).is_ok());
+        // 同时运行的其他测试会创建子进程，子进程在执行新程序之前短暂持有继承来的锁，因此允许稍等。
+        let released = (0..100).any(|_| {
+            std::thread::sleep(std::time::Duration::from_millis(20));
+            SingleInstance::acquire(&path).is_ok()
+        });
+        assert!(released);
     }
 }

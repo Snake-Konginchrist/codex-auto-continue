@@ -5,6 +5,17 @@
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [0.3.1] - 2027-01-01
+
+### Added
+
+- A WeChat reward code on the About page.
+
+### Fixed
+
+- The Ko-fi link on the About page opened an old address.
+- **Resume now** refused a session that no error had interrupted, but still added it to the watched sessions.
+
 ## [0.3.0] - 2026-12-30
 
 ### Added

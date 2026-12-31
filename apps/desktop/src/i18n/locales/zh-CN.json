@@ -185,6 +185,8 @@
     "website": "作者网站",
     "github": "作者的 GitHub",
     "source": "项目源码",
-    "open": "打开"
+    "open": "打开",
+    "wechat": "微信赞赏码",
+    "wechatHint": "用微信扫一扫赞赏作者。"
   }
 }

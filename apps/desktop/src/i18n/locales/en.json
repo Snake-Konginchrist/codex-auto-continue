@@ -186,6 +186,8 @@
     "website": "Author's website",
     "github": "Author on GitHub",
     "source": "Source code",
-    "open": "Open"
+    "open": "Open",
+    "wechat": "WeChat reward code",
+    "wechatHint": "Scan it with WeChat to support the author."
   }
 }

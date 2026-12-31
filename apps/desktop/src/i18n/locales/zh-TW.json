@@ -185,6 +185,8 @@
     "website": "作者網站",
     "github": "作者的 GitHub",
     "source": "專案原始碼",
-    "open": "開啟"
+    "open": "開啟",
+    "wechat": "微信讚賞碼",
+    "wechatHint": "用微信掃一掃贊助作者。"
   }
 }

@@ -120,7 +120,7 @@ function status() {
   });
   return {
     protocol: 1,
-    version: "0.3.0",
+    version: "0.3.1",
     enabled: settings.enabled,
     codex_version: "0.180.0",
     usage: {
@@ -205,7 +205,7 @@ export const demoBackend: Backend = {
   setTrayLabels: () => Promise.resolve(),
   showNotification: () => Promise.resolve(),
   openLink: () => Promise.resolve(),
-  getAppVersion: () => Promise.resolve("0.3.0"),
+  getAppVersion: () => Promise.resolve("0.3.1"),
   checkUpdate: () => Promise.resolve("0.4.0"),
   installUpdate: () => Promise.reject(new Error("not available in the demo")),
 };

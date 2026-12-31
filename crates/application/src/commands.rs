@@ -64,11 +64,12 @@ impl Engine {
     /// 这是用户的明确要求，因此也适用于不会自动恢复的中断原因；
     /// 并且不受时间段与额度保留的限制；但额度仍未恢复时依旧会继续等待，因为此时发送请求必然失败。
     pub async fn recover_now(&self, id: &SessionId) -> Result<Task, EngineError> {
-        self.watch(id).await?;
         let snapshot = self.fresh_snapshot(id).await?;
         let Assessment::Failed(category) = assess(&snapshot) else {
             return Err(EngineError::NotInterrupted(id.clone()));
         };
+        // 确认可以恢复之后才加入监视，否则被拒绝的会话以后会在用户不知情时自动恢复。
+        self.watch(id).await?;
         let task = self
             .modify(id, |task, now| {
                 if task.state.is_in_flight() {

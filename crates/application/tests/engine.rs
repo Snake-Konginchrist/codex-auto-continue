@@ -195,4 +195,6 @@ async fn recover_now_requires_an_interrupted_session() {
     let lab = Lab::new(vec![session("a", "t1", TurnOutcome::Completed)], Settings::default()).await;
     let result = lab.engine.recover_now(&SessionId::new("a")).await;
     assert!(matches!(result, Err(EngineError::NotInterrupted(_))));
+    // 被拒绝的会话不能因此留在监视列表中。
+    assert!(lab.engine.tasks().await.unwrap().is_empty());
 }

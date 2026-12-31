@@ -187,6 +187,8 @@
     "website": "Sitio web del autor",
     "github": "El autor en GitHub",
     "source": "Código fuente",
-    "open": "Abrir"
+    "open": "Abrir",
+    "wechat": "Código de apoyo de WeChat",
+    "wechatHint": "Escanéalo con WeChat para apoyar al autor."
   }
 }
